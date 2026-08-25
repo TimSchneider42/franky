@@ -1313,3 +1313,56 @@ def test_set_ee_and_k_from_affine():
         state = wait_for_frames(robot, np.eye(4), ne_t_ee.matrix)
         np.testing.assert_allclose(ee_frame(state).matrix, np.eye(4), atol=1e-9)
         np.testing.assert_allclose(state.EE_T_K.matrix, ne_t_ee.matrix, atol=1e-9)
+
+
+# ---------------------------------------------------------------------------
+# Test 12 – Analytical IK uses the connected robot's limits and tool
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.timeout(20)
+def test_robot_inverse_kinematics():
+    """
+    Solve IK through Robot for poses on which the FR3 and Panda joint limits
+    disagree, and move to the solution nearest to the current configuration.
+    """
+    kin = franky.kinematics
+
+    def contains(solutions, q):
+        return any(np.allclose(solution, q, atol=1e-5) for solution in solutions)
+
+    with sim_server_context() as robot_server:
+        robot = make_robot(robot_server.hostname)
+        np.testing.assert_array_equal(robot.joint_position_limits, kin.FR3_JOINT_LIMITS)
+        np.testing.assert_array_equal(
+            kin.IKOptions().joint_limits, robot.joint_position_limits
+        )
+
+        f_t_ee = robot.state.F_T_EE
+        fr3_only = np.array([0.2, -0.6, 0.3, -1.9, 0.4, 4.0, 0.7])
+        panda_only = np.array([0.2, -0.6, 0.3, -1.9, 0.4, 0.3, 0.7])
+        fr3_pose = kin.forward_kinematics(fr3_only, f_t_ee)
+        panda_pose = kin.forward_kinematics(panda_only, f_t_ee)
+
+        assert contains(robot.inverse_kinematics(fr3_pose, 0.7), fr3_only)
+        assert not contains(robot.inverse_kinematics(panda_pose, 0.7), panda_only)
+
+        # Explicit limits win.
+        panda = kin.IKOptions(joint_limits=kin.PANDA_JOINT_LIMITS)
+        assert contains(
+            robot.inverse_kinematics(panda_pose, 0.7, options=panda), panda_only
+        )
+        assert not contains(
+            robot.inverse_kinematics(fr3_pose, 0.7, options=panda), fr3_only
+        )
+
+        q_start = robot.current_joint_positions
+        target = robot.current_pose.end_effector_pose.matrix.copy()
+        target[0, 3] += 0.05
+        q_goal = robot.inverse_kinematics_nearest(franky.Affine(target))
+        assert q_goal is not None
+        assert q_goal[6] == pytest.approx(q_start[6], abs=1e-6)
+        robot.move(franky.JointMotion(q_goal))
+        np.testing.assert_allclose(
+            robot.current_pose.end_effector_pose.matrix, target, atol=CART_ATOL
+        )

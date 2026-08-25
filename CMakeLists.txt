@@ -128,7 +128,8 @@ if (BUILD_PYTHON_MODULE)
                 COMMENT "Generating Python stubs..."
                 DEPENDS _franky-lib
         )
-        install(FILES "$<TARGET_FILE_DIR:_franky-lib>/_franky.pyi" DESTINATION "${STUBS_INSTALL_DIR}" OPTIONAL)
+        install(DIRECTORY "$<TARGET_FILE_DIR:_franky-lib>/_franky" DESTINATION "${STUBS_INSTALL_DIR}"
+                FILES_MATCHING PATTERN "*.pyi")
 
         add_custom_target(_franky
                 DEPENDS _franky-lib
