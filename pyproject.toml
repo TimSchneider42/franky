@@ -37,6 +37,7 @@ experimental = true
 cmake.version = ">=3.11"
 build.targets = ["_franky"]
 wheel.packages = ["franky"]
+wheel.license-files = ["LICENSE", "third_party/nanogeofik/LICENSE"]
 sdist.exclude = [".github", "doc", "docker", "docker-compose.yml"]
 
 [tool.scikit-build.cmake.define]
