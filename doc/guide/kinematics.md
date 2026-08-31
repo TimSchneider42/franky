@@ -1,10 +1,10 @@
 # Analytical Kinematics
 
-`franky.kinematics` uses nominal Franka geometry and works offline. For forward kinematics that accounts for an individual robot's calibration, use `robot.model`.
+`franky.kinematics` uses nominal Franka geometry and works offline. For forward kinematics and Jacobians that account for an individual robot's calibration, use `robot.model`.
 
 Run the examples in order. Angles are in radians and distances in meters.
 
-## Forward kinematics
+## Forward kinematics and Jacobians
 
 Start with a joint configuration and compute the flange pose relative to the robot base.
 
@@ -16,7 +16,15 @@ q = np.array([0, -np.pi / 4, 0, -3 * np.pi / 4, 0, np.pi / 2, np.pi / 4])
 pose = kin.forward_kinematics(q)
 ```
 
-To work at a tool tip, pass the same flange-to-tool transform as `f_t_ee` to forward and inverse kinematics.
+To work at a tool tip, pass the same flange-to-tool transform as `f_t_ee` to forward kinematics, inverse kinematics, and the Jacobian.
+
+The geometric Jacobian maps joint velocities to linear and angular velocity in the base frame. For example, rotate only joint 1 at 0.1 rad/s.
+
+```python
+dq = np.array([0.1, 0, 0, 0, 0, 0, 0])
+twist = kin.jacobian(q) @ dq
+linear, angular = twist[:3], twist[3:]  # m/s, rad/s
+```
 
 ## Inverse kinematics
 

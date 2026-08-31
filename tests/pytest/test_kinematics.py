@@ -110,3 +110,24 @@ def test_swivel_nearest_considers_all_ten_solutions():
     )
     assert valid.all()
     np.testing.assert_allclose(batch, solutions, atol=1e-8, rtol=0)
+
+
+@pytest.mark.parametrize(
+    "f_t_ee",
+    [Affine(), TOOL, Affine([0.0, 0.0, 0.0], [0.0, np.sin(0.55), 0.0, np.cos(0.55)])],
+    ids=["flange", "tool", "rotation-only"],
+)
+def test_jacobian_matches_finite_differences(f_t_ee):
+    h = 1e-6
+    expected = np.empty((6, 7))
+    for j, step in enumerate(h * np.eye(7)):
+        plus = kin.forward_kinematics(Q + step, f_t_ee).matrix
+        minus = kin.forward_kinematics(Q - step, f_t_ee).matrix
+        expected[:3, j] = (plus[:3, 3] - minus[:3, 3]) / (2 * h)
+
+        # Extract base-frame angular velocity from the rotation over the 2h step.
+        delta = plus[:3, :3] @ minus[:3, :3].T
+        skew = (delta - delta.T) / (4 * h)
+        expected[3:, j] = [skew[2, 1], skew[0, 2], skew[1, 0]]
+
+    np.testing.assert_allclose(kin.jacobian(Q, f_t_ee), expected, atol=ATOL, rtol=0)
