@@ -20,7 +20,7 @@ jobs:
     with:
       # The wheel is only used to generate the Python API reference, so a single build
       # configuration matching the Python version used below suffices
-      libfranka-version: 0.21.2
+      libfranka-version: 0.21.3
       manylinux-version: manylinux_2_28_x86_64
       python-versions: cp312-cp312
 

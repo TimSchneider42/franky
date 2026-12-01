@@ -58,7 +58,7 @@ If real-time is not listed in your groups, try rebooting.
 
 ## Installing franky
 
-To start using franky with Python and the latest libfranka *0.21.2*, just install it via
+To start using franky with Python and the latest libfranka *0.21.3*, just install it via
 
 ```bash
 pip install franky-control
@@ -72,12 +72,12 @@ pip install franky-control --extra-index-url "https://timschneider42.github.io/f
 ```
 
 If you need a specific libfranka version, we provide wheels for versions *0.7.1*, *0.8.0*, *0.9.2*, *0.12.1*, *0.13.3*,
-*0.14.2*, *0.17.0*, and *0.21.2*.
+*0.14.2*, *0.17.0*, and *0.21.3*.
 They can be installed via
 
 ```bash
 # You can replace the libfranka version by any of the supported versions denoted above
-pip install franky-control --extra-index-url "https://timschneider42.github.io/franky/whl/libfranka-0.21.2/"
+pip install franky-control --extra-index-url "https://timschneider42.github.io/franky/whl/libfranka-0.21.3/"
 ```
 
 ## Development Builds
