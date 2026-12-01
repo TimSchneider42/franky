@@ -18,6 +18,11 @@ control cycle, for example for manual guidance, teleoperation, or virtual
 fixtures. In Python, the recommended interface for these use cases is
 `JointImpedanceTracker` or `CartesianImpedanceTracker`.
 
+The Cartesian impedance controllers also implement the feature set of the
+[CRISP controllers](https://github.com/utiasDSL/crisp_controllers), such as
+operational space control and reference filtering; see
+[Operational Space Control and CRISP Features](#operational-space-control-and-crisp-features).
+
 When using the tracking motions directly, references and gains are updated at
 runtime through `set_reference()` and `set_gains()`, which validate their
 inputs and forward them to the control loop. The corresponding

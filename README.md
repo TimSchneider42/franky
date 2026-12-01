@@ -55,6 +55,7 @@ the [simulation](https://timschneider42.github.io/franky/guide/simulation.html) 
 
 - **[Torque control](https://timschneider42.github.io/franky/guide/torque-control.html)**: [Direct torque control](https://timschneider42.github.io/franky/guide/torque-control.html) and [Impedance control](https://timschneider42.github.io/franky/guide/impedance-control.html).
   Command joint torques directly, or use franky's built-in [Cartesian](https://timschneider42.github.io/franky/guide/impedance-control.html#cartesian-impedance-control) and [joint](https://timschneider42.github.io/franky/guide/impedance-control.html#joint-impedance-control) impedance controllers.
+  The Cartesian impedance controller implements the feature set of the [CRISP controllers](https://github.com/utiasDSL/crisp_controllers) ([operational space control, reference filtering, nullspace projection, and more](https://timschneider42.github.io/franky/guide/impedance-control.html#operational-space-control-and-crisp-features)) for deploying learned policies and teleoperation.
 
 - **[Real-time control from Python and C++](https://timschneider42.github.io/franky/guide/realtime-motions.html)**
   Need to change the target while the robot’s moving? No problem. franky replans trajectories on the fly so that you can preempt motions anytime.
