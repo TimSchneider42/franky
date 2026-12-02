@@ -3,7 +3,8 @@
 
 Links are deduplicated and checked concurrently, but requests to the same host are
 serialized and spaced out to avoid rate limiting; if a host responds with HTTP 429
-anyway, the request is retried with backoff (honoring Retry-After).
+anyway, or with a transient 502/503/504 (github.com answers bursts with 503 as well),
+the request is retried with backoff (honoring Retry-After).
 
 The documentation of master is deployed to the root of the GitHub Pages site, while the
 documentation of other branches is deployed to branches/<name>/ (see documentation.yml).
@@ -36,6 +37,7 @@ USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/1
 TIMEOUT = 10.0
 MAX_ATTEMPTS = 4
 HOST_REQUEST_GAP = 0.5
+RETRY_STATUSES = {429, 502, 503, 504}
 
 _host_locks: dict[str, threading.Lock] = {}
 _host_locks_lock = threading.Lock()
@@ -106,7 +108,7 @@ def check_url(url: str):
                 time.sleep(wait)
             result, headers = _request(url)
             _last_request_time[host] = time.monotonic()
-            if result != 429:
+            if result not in RETRY_STATUSES:
                 break
             if attempt < MAX_ATTEMPTS - 1:
                 # Sleep while still holding the lock to pause all requests to this host
