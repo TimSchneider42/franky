@@ -75,7 +75,7 @@ class CartesianImpedanceTracker:
 
     For low-rate or discontinuous target sources (learned policies, teleoperation), pass
     ``filters`` (an :class:`ImpedanceFilterParams`) to smooth the target pose and torques,
-    matching the behaviour of the CRISP controllers. ``use_operational_space``,
+    like the CRISP controllers do. ``use_operational_space``,
     ``use_local_frame``, and ``nullspace_projector_type`` select the corresponding
     control-law variants.
 
@@ -704,8 +704,8 @@ def CRISPTracker(robot: Robot, **kwargs) -> CartesianImpedanceTracker:
     """Create a :class:`CartesianImpedanceTracker` preconfigured like the CRISP controllers.
 
     The defaults follow CRISP's default Cartesian impedance configuration for Franka robots
-    (``default_cartesian_impedance.yaml`` of `crisp_py <https://github.com/utiasDSL/crisp_py>`_)
-    and the built-in defaults of `crisp_controllers <https://github.com/utiasDSL/crisp_controllers>`_
+    (``default_cartesian_impedance.yaml`` of `crisp_py <https://github.com/learnsyslab/crisp_py>`_)
+    and the built-in defaults of `crisp_controllers <https://github.com/learnsyslab/crisp_controllers>`_
     for everything it leaves unset:
 
     - stiffness 600 N/m / 30 Nm/rad with damping 60 Ns/m / 10 Nms/rad,

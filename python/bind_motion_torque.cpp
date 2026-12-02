@@ -794,7 +794,7 @@ The optional posture_task adds a secondary joint-posture objective (a PostureTas
 The controller reads target gains each cycle and exponentially
 interpolates toward them with the given time constant, allowing smooth runtime stiffness changes.
 
-use_operational_space switches from classical Cartesian impedance control to operational space control, shaping the stiffness/damping terms with the task-space inertia. use_local_frame expresses the error and stiffness axes in the end-effector frame instead of the base frame. nullspace_projector_type selects how secondary-task torques are kept out of the Cartesian task, and filters configures exponential smoothing of the target pose, the measured joint state, and the output torque. Together with a filtered target pose, this controller matches the feature set of the CRISP controllers for learning-based policies and teleoperation.)doc",
+use_operational_space switches from classical Cartesian impedance control to operational space control, shaping the stiffness/damping terms with the task-space inertia. use_local_frame expresses the error and stiffness axes in the end-effector frame instead of the base frame. nullspace_projector_type selects how secondary-task torques are kept out of the Cartesian task, and filters configures exponential smoothing of the target pose, the measured joint state, and the output torque. Together with a filtered target pose, this controller provides the main features of the CRISP controllers' Cartesian controller for learning-based policies and teleoperation.)doc",
           "translational_stiffness"_a = 500,
           "rotational_stiffness"_a = 50,
           "force_constraints"_a = std::nullopt,

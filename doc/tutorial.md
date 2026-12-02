@@ -8,7 +8,7 @@ Its chapters are now maintained under [`doc/guide/`](guide/index.md):
 * [Robot and robot state](guide/robot.md)
 * [Trajectory control](guide/trajectory-control.md)
 * [Impedance control](guide/impedance-control.md)
-* [Deploying learned policies (CRISP)](guide/policy-deployment.md)
+* [Deploying learned policies (CRISP-style)](guide/policy-deployment.md)
 * [Executing motions](guide/executing-motions.md)
 * [Real-time reactions](guide/reactions.md)
 * [Real-time motions](guide/realtime-motions.md)

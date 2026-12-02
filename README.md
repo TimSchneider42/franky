@@ -28,7 +28,7 @@
 
 Got a trained policy or a teleoperation device? Stream its targets to a real Franka robot straight from Python: no ROS,
 no real-time programming, just `pip install`.
-franky ships compliant [CRISP](https://github.com/utiasDSL/crisp_controllers)-style controllers for your policies
+franky ships compliant [CRISP](https://github.com/learnsyslab/crisp_controllers)-style controllers for your policies
 and time-optimal [Ruckig](https://github.com/pantor/ruckig) trajectories for everything else.
 Under the hood, it exposes all of [libfranka](https://frankarobotics.github.io/docs/doc/libfranka/docs/index.html)
 in Python and C++.
@@ -49,7 +49,7 @@ Then unlock the brakes in the web interface and activate FCI.
 ### 🤖 Deploy a learned policy
 
 `CRISPTracker` runs a compliant Cartesian impedance controller at 1 kHz in the background, configured like the
-[CRISP controllers](https://github.com/utiasDSL/crisp_controllers)
+[CRISP controllers](https://github.com/learnsyslab/crisp_controllers)
 ([San José Pro et al., 2025](https://arxiv.org/abs/2509.06819)).
 Stream one end-effector target per policy step:
 
@@ -122,7 +122,7 @@ Seeing server version mismatch errors? See [Server Version Mismatch?](#-server-v
   No more endless hours setting up ROS, juggling packages, or untangling dependencies. Just `pip install`, no ROS at all.
 
 - **[Deploy learned policies and teleoperate the real robot](#-deploy-a-learned-policy)**
-  A compliant controller configured like the [CRISP controllers](https://github.com/utiasDSL/crisp_controllers) follows end-effector targets from your policy or teleoperation device.
+  A compliant controller configured like the [CRISP controllers](https://github.com/learnsyslab/crisp_controllers) follows end-effector targets from your policy or teleoperation device.
 
 - **[Trajectory control](https://timschneider42.github.io/franky/guide/trajectory-control.html)**: [Cartesian position](https://timschneider42.github.io/franky/guide/trajectory-control.html#cartesian-position-control), [Cartesian velocity](https://timschneider42.github.io/franky/guide/trajectory-control.html#cartesian-velocity-control), [Joint position](https://timschneider42.github.io/franky/guide/trajectory-control.html#joint-position-control), and [Joint velocity](https://timschneider42.github.io/franky/guide/trajectory-control.html#joint-velocity-control) control.
   franky's trajectory controllers use [Ruckig](https://github.com/pantor/ruckig) to generate smooth, time-optimal trajectories while respecting velocity, acceleration, and jerk limits.
