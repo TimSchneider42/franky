@@ -10,7 +10,9 @@ franky.IncompatibleVersionException: libfranka: Incompatible library version (se
 
 then your Franka robot is either not on the most recent firmware version, or you are using the older Franka Panda
 model.
-In any case, it's no big deal; just follow our [instructions](installation.md#installing-franky) to install the appropriate franky wheels.
+In any case, it's no big deal; see [Troubleshooting](troubleshooting.md#server-version-mismatch) for how to install the
+matching franky wheels.
+For other errors, such as reflexes or connection problems, see [Troubleshooting](troubleshooting.md) as well.
 
 ## Can I use CUDA jointly with franky?
 

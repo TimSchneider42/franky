@@ -34,6 +34,7 @@ The Python docstrings of the `franka.*` entities are extracted from the headers 
 
 getting-started/installation
 getting-started/docker
+getting-started/troubleshooting
 getting-started/faq
 ```
 
