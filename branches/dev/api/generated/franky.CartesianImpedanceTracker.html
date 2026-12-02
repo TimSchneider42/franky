@@ -214,7 +214,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP-Style Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -403,7 +403,7 @@ orthogonal knobs (see <a class="reference internal" href="#franky.CartesianImped
 <code class="docutils literal notranslate"><span class="pre">posture_task</span></code>/<code class="docutils literal notranslate"><span class="pre">manipulability_task</span></code> to add nullspace objectives.</p>
 <p>For low-rate or discontinuous target sources (learned policies, teleoperation), pass
 <code class="docutils literal notranslate"><span class="pre">filters</span></code> (an <a class="reference internal" href="franky.ImpedanceFilterParams.html#franky.ImpedanceFilterParams" title="franky.ImpedanceFilterParams"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImpedanceFilterParams</span></code></a>) to smooth the target pose and torques,
-matching the behaviour of the CRISP controllers. <code class="docutils literal notranslate"><span class="pre">use_operational_space</span></code>,
+like the CRISP controllers do. <code class="docutils literal notranslate"><span class="pre">use_operational_space</span></code>,
 <code class="docutils literal notranslate"><span class="pre">use_local_frame</span></code>, and <code class="docutils literal notranslate"><span class="pre">nullspace_projector_type</span></code> select the corresponding
 control-law variants.</p>
 <p>Example:</p>

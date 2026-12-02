@@ -214,7 +214,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP-Style Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -397,8 +397,8 @@
 <span class="sig-prename descclassname"><span class="pre">franky.</span></span><span class="sig-name descname"><span class="pre">CRISPTracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">robot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.Robot.html#franky.Robot" title="franky.robot.Robot"><span class="pre">Robot</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="franky.CartesianImpedanceTracker.html#franky.CartesianImpedanceTracker" title="franky.tracker.CartesianImpedanceTracker"><span class="pre">CartesianImpedanceTracker</span></a></span></span><a class="headerlink" href="#franky.CRISPTracker" title="Link to this definition">¶</a></dt>
 <dd><p>Create a <a class="reference internal" href="franky.CartesianImpedanceTracker.html#franky.CartesianImpedanceTracker" title="franky.CartesianImpedanceTracker"><code class="xref py py-class docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code></a> preconfigured like the CRISP controllers.</p>
 <p>The defaults follow CRISP’s default Cartesian impedance configuration for Franka robots
-(<code class="docutils literal notranslate"><span class="pre">default_cartesian_impedance.yaml</span></code> of <a class="reference external" href="https://github.com/utiasDSL/crisp_py">crisp_py</a>)
-and the built-in defaults of <a class="reference external" href="https://github.com/utiasDSL/crisp_controllers">crisp_controllers</a>
+(<code class="docutils literal notranslate"><span class="pre">default_cartesian_impedance.yaml</span></code> of <a class="reference external" href="https://github.com/learnsyslab/crisp_py">crisp_py</a>)
+and the built-in defaults of <a class="reference external" href="https://github.com/learnsyslab/crisp_controllers">crisp_controllers</a>
 for everything it leaves unset:</p>
 <ul class="simple">
 <li><p>stiffness 600 N/m / 30 Nm/rad with damping 60 Ns/m / 10 Nms/rad,</p></li>

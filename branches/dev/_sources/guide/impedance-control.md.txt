@@ -18,8 +18,8 @@ control cycle, for example for manual guidance, teleoperation, or virtual
 fixtures. In Python, the recommended interface for these use cases is
 `JointImpedanceTracker` or `CartesianImpedanceTracker`.
 
-The Cartesian impedance controllers also implement the feature set of the
-[CRISP controllers](https://github.com/utiasDSL/crisp_controllers), such as
+The Cartesian impedance controllers also implement the main features of the Cartesian controller of the
+[CRISP controllers](https://github.com/learnsyslab/crisp_controllers), such as
 operational space control and reference filtering; see
 [Operational Space Control and CRISP Features](#operational-space-control-and-crisp-features)
 and the [Deploying Learned Policies](policy-deployment.md) tutorial.
@@ -238,10 +238,11 @@ when the reference jumps.
 
 ## Operational Space Control and CRISP Features
 
-The Cartesian impedance controller implements the full feature set of the
-[CRISP controllers](https://github.com/utiasDSL/crisp_controllers)
+The Cartesian impedance controller implements the main features of the Cartesian controller of the
+[CRISP controllers](https://github.com/learnsyslab/crisp_controllers)
 ([San José Pro et al., 2025](https://arxiv.org/abs/2509.06819)) for deploying
-learning-based policies and teleoperation. All of the following options are
+learning-based policies and teleoperation; friction compensation and CRISP's other
+controllers are not included. All of the following options are
 available on `CartesianImpedanceMotion`, `CartesianImpedanceTrackingMotion`,
 and `CartesianImpedanceTracker`.
 
