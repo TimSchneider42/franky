@@ -756,6 +756,51 @@ def test_cartesian_impedance_posture_target_stream():
 
 
 # ---------------------------------------------------------------------------
+# Test 8j - CRISPTracker preset
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.timeout(30)
+def test_crisp_tracker():
+    """
+    CRISPTracker must apply CRISP's default gains, read the joint limits from the
+    URDF, and reach a streamed Cartesian target.
+    """
+    offset = np.array([0.05, -0.03, 0.02])
+    with sim_server_context() as robot_server:
+        robot = make_robot(robot_server.hostname)
+        initial_pose = robot.current_cartesian_state.pose.end_effector_pose
+        target_matrix = initial_pose.matrix.copy()
+        target_matrix[:3, 3] += offset
+
+        lower, upper = franky.tracker._urdf_joint_limits(robot.model_urdf)
+        assert np.all(lower < upper)
+
+        with franky.CRISPTracker(robot, period=0.01) as tracker:
+            gains = tracker.motion.get_gains()
+            np.testing.assert_allclose(
+                np.diag(gains.stiffness), [600.0, 600.0, 600.0, 30.0, 30.0, 30.0]
+            )
+            np.testing.assert_allclose(
+                np.diag(gains.damping), [60.0, 60.0, 60.0, 10.0, 10.0, 10.0]
+            )
+            for _ in range(300):
+                if not tracker.tick():
+                    break
+                tracker.set_target(franky.Affine(target_matrix))
+
+        actual_translation = np.array(
+            robot.current_cartesian_state.pose.end_effector_pose.translation
+        ).flatten()
+        np.testing.assert_allclose(
+            actual_translation,
+            target_matrix[:3, 3],
+            atol=CART_ATOL,
+            err_msg="Position out of tolerance for CRISPTracker",
+        )
+
+
+# ---------------------------------------------------------------------------
 # Test 8b - Simple torque control
 # ---------------------------------------------------------------------------
 

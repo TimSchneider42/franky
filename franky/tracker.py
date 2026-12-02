@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import math
 import time as _time
+import warnings
+from xml.etree import ElementTree
 from typing import Optional, Union
 
 import numpy as np
@@ -668,3 +671,99 @@ class JointImpedanceTracker:
                 return False
             raise
         return False
+
+
+#: CRISP's control period [s]; its filter coefficients are per-step EMA weights at this rate.
+_CRISP_DT = 0.001
+
+
+def _crisp_time_constant(alpha: float) -> float:
+    """Convert a CRISP EMA weight on the previous value into a franky filter time constant."""
+    return -_CRISP_DT / math.log(alpha)
+
+
+def _urdf_joint_limits(urdf: str):
+    """Return (lower, upper) limits of the first seven revolute joints, or None if unavailable."""
+    try:
+        joints = [
+            joint.find("limit")
+            for joint in ElementTree.fromstring(urdf).iter("joint")
+            if joint.get("type") == "revolute"
+        ]
+        limits = [
+            (float(lim.get("lower")), float(lim.get("upper"))) for lim in joints[:7]
+        ]
+    except (ElementTree.ParseError, AttributeError, TypeError, ValueError):
+        return None
+    if len(limits) != 7:
+        return None
+    return np.array([lo for lo, _ in limits]), np.array([up for _, up in limits])
+
+
+def CRISPTracker(robot: Robot, **kwargs) -> CartesianImpedanceTracker:
+    """Create a :class:`CartesianImpedanceTracker` preconfigured like the CRISP controllers.
+
+    The defaults follow CRISP's default Cartesian impedance configuration for Franka robots
+    (``default_cartesian_impedance.yaml`` of `crisp_py <https://github.com/utiasDSL/crisp_py>`_)
+    and the built-in defaults of `crisp_controllers <https://github.com/utiasDSL/crisp_controllers>`_
+    for everything it leaves unset:
+
+    - stiffness 600 N/m / 30 Nm/rad with damping 60 Ns/m / 10 Nms/rad,
+    - error clipping at 0.1 m / 0.5 rad, expressed in the end-effector frame,
+    - Coriolis compensation, no operational space control, kinematic nullspace projector,
+    - a posture task holding the start configuration (stiffness 5, at most 5 Nm),
+    - torque rate limit of 0.5 Nm per cycle and joint-limit repulsion within 0.1 rad of the
+      limits read from :attr:`Robot.model_urdf`,
+    - CRISP's light exponential filters on the target pose, joint state, and output torque.
+
+    CRISP's friction compensation uses a model franky does not implement, so friction
+    compensation stays off. Any keyword argument of :class:`CartesianImpedanceTracker`
+    overrides the corresponding default; pass ``posture_task=None`` to disable the posture
+    task. Passing ``gains`` replaces the default stiffness and damping. The default damping is
+    fixed, so when changing the stiffness, also pass ``damping`` (or :data:`CRITICAL`).
+
+    Example::
+
+        with CRISPTracker(robot, period=0.05) as tracker:
+            while tracker.tick():
+                tracker.set_target(policy_action())
+    """
+    defaults = dict(
+        translational_stiffness=600.0,
+        rotational_stiffness=30.0,
+        damping=[60.0, 60.0, 60.0, 10.0, 10.0, 10.0],
+        translational_error_clip=np.full(3, 0.1),
+        rotational_error_clip=np.full(3, 0.5),
+        posture_task=PostureTask(
+            np.array(robot.current_joint_state.position), stiffness=5.0, max_torque=5.0
+        ),
+        nullspace_projector_type=NullspaceProjectorType.Kinematic,
+        use_operational_space=False,
+        task_inertia_regularization=0.01,
+        use_local_frame=True,
+        compensate_coriolis=True,
+        max_delta_tau=0.5,
+        joint_limit_activation_distance=0.1,
+        joint_limit_max_torque=5.0,
+        filters=ImpedanceFilterParams(
+            target_pose_time_constant=_crisp_time_constant(0.1),
+            q_time_constant=_crisp_time_constant(0.5),
+            dq_time_constant=_crisp_time_constant(0.5),
+            output_torque_time_constant=_crisp_time_constant(0.5),
+        ),
+    )
+    if "lower_joint_limits" not in kwargs and "upper_joint_limits" not in kwargs:
+        limits = _urdf_joint_limits(robot.model_urdf)
+        if limits is None:
+            warnings.warn(
+                "Could not read joint limits from the robot's URDF; joint-limit repulsion is "
+                "disabled. Pass lower_joint_limits and upper_joint_limits to enable it.",
+                stacklevel=2,
+            )
+        else:
+            defaults["lower_joint_limits"], defaults["upper_joint_limits"] = limits
+    if kwargs.get("gains") is not None:
+        for key in ("translational_stiffness", "rotational_stiffness", "damping"):
+            defaults.pop(key)
+    defaults.update(kwargs)
+    return CartesianImpedanceTracker(robot, **defaults)
