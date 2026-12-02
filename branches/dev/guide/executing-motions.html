@@ -203,6 +203,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -396,6 +397,8 @@
 <p>Every motion and waypoint type allows for adapting the dynamics (velocity, acceleration, and jerk) by setting the respective
 <code class="docutils literal notranslate"><span class="pre">relative_dynamics_factor</span></code> parameter.
 This parameter can also be set for the robot globally, as shown below, or in the <code class="docutils literal notranslate"><span class="pre">robot.move</span></code> command.
+The global factor defaults to 0.05, so that new code starts slowly.
+Impedance and torque control motions are not affected by relative dynamics factors.
 Crucially, relative dynamics factors on different layers (robot, move command, and motion) do not override each other
 but rather get multiplied.
 Hence, a relative dynamics factor on a motion can only reduce the dynamics of the robot and never increase them.</p>
@@ -409,8 +412,8 @@ Other motions with it are likely to lead to a discontinuity error and might be d
 <section id="the-move-command">
 <h2>The Move Command<a class="headerlink" href="#the-move-command" title="Link to this heading">¶</a></h2>
 <p>The real robot can be moved by applying a motion to the robot using <code class="docutils literal notranslate"><span class="pre">move</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before moving the robot, set an appropriate dynamics factor. We start small:</span>
-<span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="mf">0.05</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The robot's dynamics factor defaults to 0.05. Once your code works, you can raise it:</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="mf">0.2</span>
 <span class="c1"># or alternatively, to control the scaling of velocity, acceleration, and jerk limits</span>
 <span class="c1"># separately:</span>
 <span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="n">RelativeDynamicsFactor</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">)</span>

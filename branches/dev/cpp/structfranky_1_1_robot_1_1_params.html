@@ -90,7 +90,7 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a232bd0323512dd23a1e6003c906eb328" id="r_a232bd0323512dd23a1e6003c906eb328"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classfranky_1_1_relative_dynamics_factor.html">RelativeDynamicsFactor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a232bd0323512dd23a1e6003c906eb328">relative_dynamics_factor</a> {1.0}</td></tr>
+<tr class="memitem:a232bd0323512dd23a1e6003c906eb328" id="r_a232bd0323512dd23a1e6003c906eb328"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classfranky_1_1_relative_dynamics_factor.html">RelativeDynamicsFactor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a232bd0323512dd23a1e6003c906eb328">relative_dynamics_factor</a> {0.05}</td></tr>
 <tr class="memdesc:a232bd0323512dd23a1e6003c906eb328"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relative dynamics factor for the robot.  <br /></td></tr>
 <tr class="memitem:ac52be6b32e29563c8bb6576679bcbfa5" id="r_ac52be6b32e29563c8bb6576679bcbfa5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac52be6b32e29563c8bb6576679bcbfa5">default_torque_threshold</a> {20.0}</td></tr>
 <tr class="memdesc:ac52be6b32e29563c8bb6576679bcbfa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default torque threshold for collision behavior.  <br /></td></tr>
@@ -357,13 +357,13 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classfranky_1_1_relative_dynamics_factor.html">RelativeDynamicsFactor</a> franky::Robot::Params::relative_dynamics_factor {1.0}</td>
+          <td class="memname"><a class="el" href="classfranky_1_1_relative_dynamics_factor.html">RelativeDynamicsFactor</a> franky::Robot::Params::relative_dynamics_factor {0.05}</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Relative dynamics factor for the robot. </p>
-<p>The maximum velocity, acceleration and jerk of the robot are scaled by the factors specified here. </p>
+<p>The maximum velocity, acceleration and jerk of the robot are scaled by the factors specified here. Defaults to 0.05, so that new code starts slowly. </p>
 
 </div>
 </div>

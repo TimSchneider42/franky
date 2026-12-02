@@ -64,7 +64,7 @@ To start using franky with Python and the latest libfranka *0.21.3*, just instal
 pip install franky-control
 ```
 
-If you need `franky` for a specific robot server version, you can install the corresponding wheel by adding an `--extra-index-url` specifying your robot's server version. `franky` supports Robot Server versions 2 through 10.
+If you need `franky` for a specific robot server version, you can install the corresponding wheel by adding an `--extra-index-url` specifying your robot's server version. `franky` supports Robot Server versions 3 through 10; see [Troubleshooting](troubleshooting.md#server-version-mismatch) for how to find your robot's server version.
 
 ```bash
 # Replace 10 with your robot server version

@@ -203,6 +203,7 @@
 <ul class="current">
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -442,7 +443,7 @@ sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>franky-control
 </pre></div>
 </div>
-<p>If you need <code class="docutils literal notranslate"><span class="pre">franky</span></code> for a specific robot server version, you can install the corresponding wheel by adding an <code class="docutils literal notranslate"><span class="pre">--extra-index-url</span></code> specifying your robot’s server version. <code class="docutils literal notranslate"><span class="pre">franky</span></code> supports Robot Server versions 2 through 10.</p>
+<p>If you need <code class="docutils literal notranslate"><span class="pre">franky</span></code> for a specific robot server version, you can install the corresponding wheel by adding an <code class="docutils literal notranslate"><span class="pre">--extra-index-url</span></code> specifying your robot’s server version. <code class="docutils literal notranslate"><span class="pre">franky</span></code> supports Robot Server versions 3 through 10; see <a class="reference internal" href="troubleshooting.html#server-version-mismatch"><span class="std std-ref">Troubleshooting</span></a> for how to find your robot’s server version.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Replace 10 with your robot server version</span>
 pip<span class="w"> </span>install<span class="w"> </span>franky-control<span class="w"> </span>--extra-index-url<span class="w"> </span><span class="s2">"https://timschneider42.github.io/franky/whl/by-robot-server-version/10/"</span>
 </pre></div>

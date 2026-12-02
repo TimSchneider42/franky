@@ -203,6 +203,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -400,8 +401,9 @@ Moreover, we added methods to adapt the dynamic limits of the robot for all moti
 <span class="c1"># Recover from errors</span>
 <span class="n">robot</span><span class="o">.</span><span class="n">recover_from_errors</span><span class="p">()</span>
 
-<span class="c1"># Set velocity, acceleration, and jerk to 5% of the maximum</span>
-<span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="c1"># Trajectory motions are limited to 5% of the maximum velocity, acceleration, and jerk by</span>
+<span class="c1"># default (relative_dynamics_factor = 0.05), so new code starts slowly. Raise it once your code works:</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="mf">0.2</span>
 
 <span class="c1"># Alternatively, you can define each constraint individually</span>
 <span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="n">RelativeDynamicsFactor</span><span class="p">(</span>
