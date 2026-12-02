@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['impedancemotion_0',['ImpedanceMotion',['../namespacefranky.html#acd331cc368787daa5fdb6fbe19974ed9',1,'franky']]],
-  ['inertiamatrix_1',['InertiaMatrix',['../namespacefranky.html#a8a9efbf8236e66eddcf3cff612abd921',1,'franky']]]
+  ['impedancemotion_0',['ImpedanceMotion',['../namespacefranky.html#aea04e05f4bd12a38b225c1f84fda582c',1,'franky']]],
+  ['inertiamatrix_1',['InertiaMatrix',['../namespacefranky.html#af9da2f77de240ee01cd4d3c4e05f5283',1,'franky']]]
 ];

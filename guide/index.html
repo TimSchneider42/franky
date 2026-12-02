@@ -6,8 +6,8 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="🧮 Geometry" href="geometry.html"><link rel="prev" title="❓ FAQ" href="../getting-started/faq.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>📚 Guide - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>📚 Guide - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="../index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -187,7 +187,7 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -199,6 +199,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -209,6 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -284,13 +286,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -382,7 +387,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="guide">
-<h1>📚 Guide<a class="headerlink" href="#guide" title="Link to this heading">¶</a></h1>
+<span id="-guide"></span><h1>📚 Guide<a class="headerlink" href="#guide" title="Link to this heading">¶</a></h1>
 <p>franky comes with both a C++ and Python API that differ only regarding real-time capability.
 We will introduce both languages next to each other.
 In your C++ project, just include <code class="docutils literal notranslate"><span class="pre">include</span> <span class="pre">&lt;franky.hpp&gt;</span></code> and link the library.
@@ -394,7 +399,7 @@ As a first example, only four lines of code are needed for simple robotic motion
 <span class="c1">// Connect to the robot with the FCI IP address</span>
 <span class="n">Robot</span><span class="w"> </span><span class="n">robot</span><span class="p">(</span><span class="s">"10.90.90.1"</span><span class="p">);</span>
 
-<span class="c1">// Reduce velocity and acceleration of the robot</span>
+<span class="c1">// Limit velocity, acceleration, and jerk to 5% (the default)</span>
 <span class="n">robot</span><span class="p">.</span><span class="n">setRelativeDynamicsFactor</span><span class="p">(</span><span class="mf">0.05</span><span class="p">);</span>
 
 <span class="c1">// Move the end-effector 20cm in positive x-direction</span>
@@ -435,6 +440,7 @@ types, how to implement real-time reactions and changing waypoints in real time,
 <li class="toctree-l1"><a class="reference internal" href="impedance-control.html">🫨 Impedance Control</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="impedance-control.html#joint-impedance-control">Joint Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="impedance-control.html#cartesian-impedance-control">Cartesian Impedance Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="impedance-control.html#operational-space-control-and-crisp-features">Operational Space Control and CRISP Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="impedance-control.html#ending-a-torque-motion">Ending a Torque Motion</a></li>
 </ul>
 </li>
@@ -443,6 +449,10 @@ types, how to implement real-time reactions and changing waypoints in real time,
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html#initial-torque">Initial Torque</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html#safety-limits">Safety Limits</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html#ending-the-motion">Ending the Motion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html#adjusting-the-defaults">Adjusting the defaults</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="executing-motions.html">🎬 Executing Motions</a><ul>
@@ -512,7 +522,7 @@ types, how to implement real-time reactions and changing waypoints in real time,
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../_static/documentation_options.js?v=20623aea"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

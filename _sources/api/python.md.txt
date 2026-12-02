@@ -155,13 +155,16 @@ See the [Impedance Control](../guide/impedance-control.md) chapter of the guide 
    CartesianImpedanceMotion
    CartesianImpedanceTrackingMotion
    CartesianImpedanceTracker
+   CRISPTracker
    CRITICAL
    CartesianImpedanceGains
    CartesianImpedanceParams
    CartesianImpedanceMotionParams
    NullspaceGains
+   NullspaceProjectorType
    PostureTask
    ManipulabilityTask
+   ImpedanceFilterParams
    FrictionCompensationParams
    TorqueSafetyParams
    TorqueStopMotion

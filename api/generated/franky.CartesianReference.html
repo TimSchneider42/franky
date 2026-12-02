@@ -6,8 +6,8 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.JointReference" href="franky.JointReference.html"><link rel="prev" title="franky.ReferenceType" href="franky.ReferenceType.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>franky.CartesianReference - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>franky.CartesianReference - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="../../index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -187,7 +187,7 @@
     <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -199,6 +199,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -209,6 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -284,13 +286,16 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -390,7 +395,7 @@
 <p>Cartesian impedance reference expressed in the base frame.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="franky.CartesianReference.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self:</span> <span class="pre">franky._franky.CartesianReference,</span> <span class="pre">target:</span> <span class="pre">franky._franky.Affine</span> <span class="pre">=</span> <span class="pre">Affine(t=[0</span> <span class="pre">0</span> <span class="pre">0],</span> <span class="pre">q=[0</span> <span class="pre">0</span> <span class="pre">0</span> <span class="pre">1]),</span> <span class="pre">target_twist:</span> <span class="pre">franky._franky.Twist</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">target_acceleration:</span> <span class="pre">franky._franky.TwistAcceleration</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.CartesianReference.__init__" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#franky.CartesianReference" title="franky._franky.CartesianReference"><span class="pre">franky._franky.CartesianReference</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.Affine.html#franky.Affine" title="franky._franky.Affine"><span class="pre">franky._franky.Affine</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">_franky.Affine()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_twist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.Twist.html#franky.Twist" title="franky._franky.Twist"><span class="pre">franky._franky.Twist</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_acceleration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.TwistAcceleration.html#franky.TwistAcceleration" title="franky._franky.TwistAcceleration"><span class="pre">franky._franky.TwistAcceleration</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_wrench</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.ArrayLike</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.float64</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'[6,</span> <span class="pre">1]'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.CartesianReference.__init__" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -412,6 +417,16 @@ target_acceleration before mapping through J^T.</p>
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">target_twist</span></span><a class="headerlink" href="#franky.CartesianReference.target_twist" title="Link to this definition">¶</a></dt>
 <dd><p>Desired end-effector twist in the base frame.</p>
 <p>When present, the damping term acts on twist error rather than resisting all motion toward zero.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="franky.CartesianReference.target_wrench">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">target_wrench</span></span><a class="headerlink" href="#franky.CartesianReference.target_wrench" title="Link to this definition">¶</a></dt>
+<dd><p>Feedforward wrench [N, Nm] the end effector should exert on the environment, expressed in the base
+frame and ordered [x, y, z, rx, ry, rz].</p>
+<p>When present, the controller adds J^T * target_wrench to the commanded torque. Unlike
+force_constraints, this term adds to the impedance wrench instead of replacing it, so the end
+effector keeps tracking the target while pushing.</p>
 </dd></dl>
 
 </dd></dl>
@@ -479,6 +494,7 @@ target_acceleration before mapping through J^T.</p>
 <li><a class="reference internal" href="#franky.CartesianReference.target"><code class="docutils literal notranslate"><span class="pre">target</span></code></a></li>
 <li><a class="reference internal" href="#franky.CartesianReference.target_acceleration"><code class="docutils literal notranslate"><span class="pre">target_acceleration</span></code></a></li>
 <li><a class="reference internal" href="#franky.CartesianReference.target_twist"><code class="docutils literal notranslate"><span class="pre">target_twist</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianReference.target_wrench"><code class="docutils literal notranslate"><span class="pre">target_wrench</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -492,7 +508,7 @@ target_acceleration before mapping through J^T.</p>
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../../_static/documentation_options.js?v=20623aea"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -9,7 +9,7 @@ var searchData=
   ['default_5ftorque_5fthreshold_6',['default_torque_threshold',['../structfranky_1_1_robot_1_1_params.html#ac52be6b32e29563c8bb6576679bcbfa5',1,'franky::Robot::Params']]],
   ['defaultcartesianimpedancedamping_7',['defaultCartesianImpedanceDamping',['../namespacefranky.html#a05e648e2a5cf4fe379d14a74ec206735',1,'franky']]],
   ['defaultcartesianimpedancestiffness_8',['defaultCartesianImpedanceStiffness',['../namespacefranky.html#af08ad2d549bc7bc9f5f7223ad4e192e0',1,'franky']]],
-  ['defaultjointimpedancedamping_9',['defaultjointimpedancedamping',['../namespacefranky.html#aff6dd8d5ecb3f23f21576f7da3301482',1,'franky::defaultJointImpedanceDamping(const Vector7d &amp;stiffness)'],['../namespacefranky.html#a27bdd27b4660f3e4f087f046bb99a077',1,'franky::defaultJointImpedanceDamping()']]],
+  ['defaultjointimpedancedamping_9',['defaultJointImpedanceDamping',['../namespacefranky.html#aff6dd8d5ecb3f23f21576f7da3301482',1,'franky::defaultJointImpedanceDamping(const Vector7d &amp;stiffness)'],['../namespacefranky.html#a27bdd27b4660f3e4f087f046bb99a077',1,'franky::defaultJointImpedanceDamping()']]],
   ['defaultjointimpedancestiffness_10',['defaultJointImpedanceStiffness',['../namespacefranky.html#a901a193c7ec8f7ae4da9e83a4b6eefd6',1,'franky']]],
   ['degrees_5fof_5ffreedoms_11',['degrees_of_freedoms',['../classfranky_1_1_robot.html#aba9f9254a1af4fea2af758c450399c4c',1,'franky::Robot']]],
   ['delbow_5fc_12',['delbow_c',['../structfranky_1_1_robot_state.html#a3a38c0c7040b305f2d00c2388e0e451c',1,'franky::RobotState']]],
@@ -19,11 +19,12 @@ var searchData=
   ['dq_16',['dq',['../structfranky_1_1_joint_reference.html#a15998ceb85c31357571fa1cb34835381',1,'franky::JointReference::dq'],['../structfranky_1_1_robot_state.html#ae63f90261417b37a6c731076ce4d5cc6',1,'franky::RobotState::dq']]],
   ['dq_5fd_17',['dq_d',['../structfranky_1_1_robot_state.html#a3712f4da986dac8f09fa2af356a81fb9',1,'franky::RobotState']]],
   ['dq_5fest_18',['dq_est',['../structfranky_1_1_robot_state.html#aaea1aa7f342609aa0d8b4e917bf2c47e',1,'franky::RobotState']]],
-  ['dtau_5fj_19',['dtau_J',['../structfranky_1_1_robot_state.html#a7691ba4f68ee2c2c88138faa319156f5',1,'franky::RobotState']]],
-  ['dtheta_20',['dtheta',['../structfranky_1_1_robot_state.html#a80fbf260b9bbb1d9df330522b2f76568',1,'franky::RobotState']]],
-  ['dynamics_5flimit_2ecpp_21',['dynamics_limit.cpp',['../dynamics__limit_8cpp.html',1,'']]],
-  ['dynamics_5flimit_2ehpp_22',['dynamics_limit.hpp',['../dynamics__limit_8hpp.html',1,'']]],
-  ['dynamicslimit_23',['dynamicslimit',['../classfranky_1_1_dynamics_limit.html#a344e2c223138ec679d26af30e5fdd9e5',1,'franky::DynamicsLimit::DynamicsLimit(const std::string &amp;desc, const LimitType &amp;max_val, const std::shared_ptr&lt; std::mutex &gt; &amp;write_mutex, const std::function&lt; bool()&gt; &amp;can_write_condition)'],['../classfranky_1_1_dynamics_limit.html#addd366f6d40b581abd6463ca61cfd2c5',1,'franky::DynamicsLimit::DynamicsLimit(std::string desc, const LimitType &amp;max_val, const std::shared_ptr&lt; std::mutex &gt; &amp;write_mutex, const std::function&lt; bool()&gt; &amp;can_write_condition, const LimitType &amp;default_val)'],['../classfranky_1_1_dynamics_limit.html',1,'franky::DynamicsLimit&lt; LimitType &gt;']]],
-  ['dynamicslimit_3c_20double_20_3e_24',['DynamicsLimit&lt; double &gt;',['../classfranky_1_1_dynamics_limit.html',1,'franky']]],
-  ['dynamicslimit_3c_20vector7d_20_3e_25',['DynamicsLimit&lt; Vector7d &gt;',['../classfranky_1_1_dynamics_limit.html',1,'franky']]]
+  ['dq_5ftime_5fconstant_19',['dq_time_constant',['../structfranky_1_1_impedance_filter_params.html#a4e1ccf43d4a55620f524ed3ffce30017',1,'franky::ImpedanceFilterParams']]],
+  ['dtau_5fj_20',['dtau_J',['../structfranky_1_1_robot_state.html#a7691ba4f68ee2c2c88138faa319156f5',1,'franky::RobotState']]],
+  ['dtheta_21',['dtheta',['../structfranky_1_1_robot_state.html#a80fbf260b9bbb1d9df330522b2f76568',1,'franky::RobotState']]],
+  ['dynamics_5flimit_2ecpp_22',['dynamics_limit.cpp',['../dynamics__limit_8cpp.html',1,'']]],
+  ['dynamics_5flimit_2ehpp_23',['dynamics_limit.hpp',['../dynamics__limit_8hpp.html',1,'']]],
+  ['dynamicslimit_24',['DynamicsLimit',['../classfranky_1_1_dynamics_limit.html',1,'franky::DynamicsLimit&lt; LimitType &gt;'],['../classfranky_1_1_dynamics_limit.html#a344e2c223138ec679d26af30e5fdd9e5',1,'franky::DynamicsLimit::DynamicsLimit(const std::string &amp;desc, const LimitType &amp;max_val, const std::shared_ptr&lt; std::mutex &gt; &amp;write_mutex, const std::function&lt; bool()&gt; &amp;can_write_condition)'],['../classfranky_1_1_dynamics_limit.html#addd366f6d40b581abd6463ca61cfd2c5',1,'franky::DynamicsLimit::DynamicsLimit(std::string desc, const LimitType &amp;max_val, const std::shared_ptr&lt; std::mutex &gt; &amp;write_mutex, const std::function&lt; bool()&gt; &amp;can_write_condition, const LimitType &amp;default_val)']]],
+  ['dynamicslimit_3c_20double_20_3e_25',['DynamicsLimit&lt; double &gt;',['../classfranky_1_1_dynamics_limit.html',1,'franky']]],
+  ['dynamicslimit_3c_20vector7d_20_3e_26',['DynamicsLimit&lt; Vector7d &gt;',['../classfranky_1_1_dynamics_limit.html',1,'franky']]]
 ];

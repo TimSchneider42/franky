@@ -11,8 +11,9 @@ robot = Robot("10.90.90.1")
 # Recover from errors
 robot.recover_from_errors()
 
-# Set velocity, acceleration, and jerk to 5% of the maximum
-robot.relative_dynamics_factor = 0.05
+# Trajectory motions are limited to 5% of the maximum velocity, acceleration, and jerk by
+# default (relative_dynamics_factor = 0.05), so new code starts slowly. Raise it once your code works:
+robot.relative_dynamics_factor = 0.2
 
 # Alternatively, you can define each constraint individually
 robot.relative_dynamics_factor = RelativeDynamicsFactor(

@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="❓ FAQ" href="faq.html"><link rel="prev" title="⚙️ Installation" href="installation.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="🩺 Troubleshooting" href="troubleshooting.html"><link rel="prev" title="⚙️ Installation" href="installation.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>🐋 Using Docker - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>🐋 Using Docker - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="../index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -187,7 +187,7 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -199,6 +199,7 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -209,6 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -284,13 +286,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -382,7 +387,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="using-docker">
-<h1>🐋 Using Docker<a class="headerlink" href="#using-docker" title="Link to this heading">¶</a></h1>
+<span id="-using-docker"></span><h1>🐋 Using Docker<a class="headerlink" href="#using-docker" title="Link to this heading">¶</a></h1>
 <p>To use franky within Docker we provide
 a <a class="reference external" href="https://github.com/TimSchneider42/franky/blob/master/docker/run/Dockerfile">Dockerfile</a> and
 accompanying <a class="reference external" href="https://github.com/TimSchneider42/franky/blob/master/docker-compose.yml">docker-compose</a> file.</p>
@@ -391,7 +396,7 @@ accompanying <a class="reference external" href="https://github.com/TimSchneider
 docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>franky-run
 </pre></div>
 </div>
-<p>To use another version of libfranka than the default (0.21.2), add a build argument:</p>
+<p>To use another version of libfranka than the default (0.21.3), add a build argument:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>build<span class="w"> </span>franky-run<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">LIBFRANKA_VERSION</span><span class="o">=</span><span class="m">0</span>.9.2
 </pre></div>
 </div>
@@ -409,12 +414,12 @@ RT capabilities of the processes run from within it.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="faq.html">
+          <a class="next-page" href="troubleshooting.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">❓ FAQ</div>
+                <div class="title">🩺 Troubleshooting</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -453,7 +458,7 @@ RT capabilities of the processes run from within it.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../_static/documentation_options.js?v=20623aea"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

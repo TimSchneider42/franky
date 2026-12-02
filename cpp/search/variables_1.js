@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['damping_0',['damping',['../structfranky_1_1_posture_task.html#a6e9946c7aab2c21f708616225b06d3a1',1,'franky::PostureTask::damping'],['../structfranky_1_1_manipulability_task.html#afb184fcec02b3289e3d9a2dd2128f6d9',1,'franky::ManipulabilityTask::damping'],['../structfranky_1_1_cartesian_impedance_base_1_1_params.html#a035bec61dcbb82edd997384712b21bef',1,'franky::CartesianImpedanceBase::Params::damping'],['../structfranky_1_1_joint_impedance_gains.html#adc13e390e030da3cdfc1521878eb3570',1,'franky::JointImpedanceGains::damping'],['../structfranky_1_1_joint_impedance_params.html#a051c606ac74f1db53788fff248d3d790',1,'franky::JointImpedanceParams::damping'],['../structfranky_1_1_torque_stop_params.html#af22543d79b652af487541d7406967534',1,'franky::TorqueStopParams::damping'],['../structfranky_1_1_cartesian_impedance_gains.html#a32aa27fb518f8e9f71064083304b4fd8',1,'franky::CartesianImpedanceGains::damping']]],
+  ['damping_0',['damping',['../structfranky_1_1_cartesian_impedance_gains.html#a32aa27fb518f8e9f71064083304b4fd8',1,'franky::CartesianImpedanceGains::damping'],['../structfranky_1_1_posture_task.html#a6e9946c7aab2c21f708616225b06d3a1',1,'franky::PostureTask::damping'],['../structfranky_1_1_manipulability_task.html#afb184fcec02b3289e3d9a2dd2128f6d9',1,'franky::ManipulabilityTask::damping'],['../structfranky_1_1_cartesian_impedance_base_1_1_params.html#a035bec61dcbb82edd997384712b21bef',1,'franky::CartesianImpedanceBase::Params::damping'],['../structfranky_1_1_joint_impedance_gains.html#adc13e390e030da3cdfc1521878eb3570',1,'franky::JointImpedanceGains::damping'],['../structfranky_1_1_joint_impedance_params.html#a051c606ac74f1db53788fff248d3d790',1,'franky::JointImpedanceParams::damping'],['../structfranky_1_1_torque_stop_params.html#af22543d79b652af487541d7406967534',1,'franky::TorqueStopParams::damping']]],
   ['ddelbow_5fc_1',['ddelbow_c',['../structfranky_1_1_robot_state.html#ab6996c44d6d0b34e03cec086d6d16519',1,'franky::RobotState']]],
   ['ddelbow_5fest_2',['ddelbow_est',['../structfranky_1_1_robot_state.html#ade3beb0d2a00728a316b43c1a6c15229',1,'franky::RobotState']]],
   ['ddq_5fd_3',['ddq_d',['../structfranky_1_1_robot_state.html#aadf8644c962475b364279719d4d4109f',1,'franky::RobotState']]],
@@ -14,6 +14,7 @@ var searchData=
   ['dq_11',['dq',['../structfranky_1_1_joint_reference.html#a15998ceb85c31357571fa1cb34835381',1,'franky::JointReference::dq'],['../structfranky_1_1_robot_state.html#ae63f90261417b37a6c731076ce4d5cc6',1,'franky::RobotState::dq']]],
   ['dq_5fd_12',['dq_d',['../structfranky_1_1_robot_state.html#a3712f4da986dac8f09fa2af356a81fb9',1,'franky::RobotState']]],
   ['dq_5fest_13',['dq_est',['../structfranky_1_1_robot_state.html#aaea1aa7f342609aa0d8b4e917bf2c47e',1,'franky::RobotState']]],
-  ['dtau_5fj_14',['dtau_J',['../structfranky_1_1_robot_state.html#a7691ba4f68ee2c2c88138faa319156f5',1,'franky::RobotState']]],
-  ['dtheta_15',['dtheta',['../structfranky_1_1_robot_state.html#a80fbf260b9bbb1d9df330522b2f76568',1,'franky::RobotState']]]
+  ['dq_5ftime_5fconstant_14',['dq_time_constant',['../structfranky_1_1_impedance_filter_params.html#a4e1ccf43d4a55620f524ed3ffce30017',1,'franky::ImpedanceFilterParams']]],
+  ['dtau_5fj_15',['dtau_J',['../structfranky_1_1_robot_state.html#a7691ba4f68ee2c2c88138faa319156f5',1,'franky::RobotState']]],
+  ['dtheta_16',['dtheta',['../structfranky_1_1_robot_state.html#a80fbf260b9bbb1d9df330522b2f76568',1,'franky::RobotState']]]
 ];

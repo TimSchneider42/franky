@@ -6,8 +6,8 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="⚙️ C++ API" href="api/cpp.html">
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>🛠️ Development - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>🛠️ Development - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -187,7 +187,7 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -199,6 +199,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -209,6 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -284,13 +286,16 @@
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/generated/franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/generated/franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -382,7 +387,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="development">
-<h1>🛠️ Development<a class="headerlink" href="#development" title="Link to this heading">¶</a></h1>
+<span id="-development"></span><h1>🛠️ Development<a class="headerlink" href="#development" title="Link to this heading">¶</a></h1>
 <section id="building-franky-from-source">
 <h2>Building franky from Source<a class="headerlink" href="#building-franky-from-source" title="Link to this heading">¶</a></h2>
 <p>franky is based on <a class="reference external" href="https://github.com/frankarobotics/libfranka">libfranka</a>, <a class="reference external" href="https://eigen.tuxfamily.org">Eigen</a> for
@@ -406,6 +411,8 @@ make<span class="w"> </span>install
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
+<p>The Python package is built with <a class="reference external" href="https://scikit-build-core.readthedocs.io">scikit-build-core</a> (see <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>);
+set <code class="docutils literal notranslate"><span class="pre">SKBUILD_CMAKE_BUILD_TYPE=Debug</span></code> to build the module in debug mode.</p>
 <p>Make sure that the built library <code class="docutils literal notranslate"><span class="pre">_franky.cpython-3**-****-linux-gnu.so</span></code> is in the Python path, e.g. by adjusting
 <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> accordingly.</p>
 <section id="building-franky-with-docker">
@@ -576,7 +583,7 @@ To install the pre-commit hooks, run:</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="_static/documentation_options.js?v=20623aea"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

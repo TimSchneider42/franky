@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="⚡ Real-Time Reactions" href="reactions.html"><link rel="prev" title="💪 Torque Control" href="torque-control.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="⚡ Real-Time Reactions" href="reactions.html"><link rel="prev" title="🤖 Deploying Learned Policies (CRISP Tutorial)" href="policy-deployment.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>🎬 Executing Motions - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>🎬 Executing Motions - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="../index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -187,7 +187,7 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -199,6 +199,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -209,6 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -284,13 +286,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -382,12 +387,14 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="executing-motions">
-<h1>🎬 Executing Motions<a class="headerlink" href="#executing-motions" title="Link to this heading">¶</a></h1>
+<span id="-executing-motions"></span><h1>🎬 Executing Motions<a class="headerlink" href="#executing-motions" title="Link to this heading">¶</a></h1>
 <section id="relative-dynamics-factors">
 <h2>Relative Dynamics Factors<a class="headerlink" href="#relative-dynamics-factors" title="Link to this heading">¶</a></h2>
 <p>Every motion and waypoint type allows for adapting the dynamics (velocity, acceleration, and jerk) by setting the respective
 <code class="docutils literal notranslate"><span class="pre">relative_dynamics_factor</span></code> parameter.
 This parameter can also be set for the robot globally, as shown below, or in the <code class="docutils literal notranslate"><span class="pre">robot.move</span></code> command.
+The global factor defaults to 0.05, so that new code starts slowly.
+Impedance and torque control motions are not affected by relative dynamics factors.
 Crucially, relative dynamics factors on different layers (robot, move command, and motion) do not override each other
 but rather get multiplied.
 Hence, a relative dynamics factor on a motion can only reduce the dynamics of the robot and never increase them.</p>
@@ -401,8 +408,8 @@ Other motions with it are likely to lead to a discontinuity error and might be d
 <section id="the-move-command">
 <h2>The Move Command<a class="headerlink" href="#the-move-command" title="Link to this heading">¶</a></h2>
 <p>The real robot can be moved by applying a motion to the robot using <code class="docutils literal notranslate"><span class="pre">move</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before moving the robot, set an appropriate dynamics factor. We start small:</span>
-<span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="mf">0.05</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The robot's dynamics factor defaults to 0.05. Once your code works, you can raise it:</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="mf">0.2</span>
 <span class="c1"># or alternatively, to control the scaling of velocity, acceleration, and jerk limits</span>
 <span class="c1"># separately:</span>
 <span class="n">robot</span><span class="o">.</span><span class="n">relative_dynamics_factor</span> <span class="o">=</span> <span class="n">RelativeDynamicsFactor</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">)</span>
@@ -460,14 +467,14 @@ Hence, callbacks might be executed significantly after they were queued if they 
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="torque-control.html">
+          <a class="prev-page" href="policy-deployment.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">💪 Torque Control</div>
+                <div class="title">🤖 Deploying Learned Policies (CRISP Tutorial)</div>
                 
               </div>
             </a>
@@ -516,7 +523,7 @@ Hence, callbacks might be executed significantly after they were queued if they 
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../_static/documentation_options.js?v=20623aea"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

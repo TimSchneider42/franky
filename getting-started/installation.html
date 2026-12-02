@@ -6,8 +6,8 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="🐋 Using Docker" href="docker.html"><link rel="prev" title="franky — High-Level Control Library for Franka Robots" href="../index.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>⚙️ Installation - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>⚙️ Installation - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="../index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -187,7 +187,7 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -199,6 +199,7 @@
 <ul class="current">
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -209,6 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -284,13 +286,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -382,7 +387,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="installation">
-<h1>⚙️ Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
+<span id="-installation"></span><h1>⚙️ Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
 <p>To install franky, you have to follow three steps:</p>
 <ol class="arabic simple">
 <li><p>Ensure that you are using a real-time kernel</p></li>
@@ -430,20 +435,20 @@ sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </
 </section>
 <section id="installing-franky">
 <h2>Installing franky<a class="headerlink" href="#installing-franky" title="Link to this heading">¶</a></h2>
-<p>To start using franky with Python and the latest libfranka <em>0.21.2</em>, just install it via</p>
+<p>To start using franky with Python and the latest libfranka <em>0.21.3</em>, just install it via</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>franky-control
 </pre></div>
 </div>
-<p>If you need <code class="docutils literal notranslate"><span class="pre">franky</span></code> for a specific robot server version, you can install the corresponding wheel by adding an <code class="docutils literal notranslate"><span class="pre">--extra-index-url</span></code> specifying your robot’s server version. <code class="docutils literal notranslate"><span class="pre">franky</span></code> supports Robot Server versions 2 through 10.</p>
+<p>If you need <code class="docutils literal notranslate"><span class="pre">franky</span></code> for a specific robot server version, you can install the corresponding wheel by adding an <code class="docutils literal notranslate"><span class="pre">--extra-index-url</span></code> specifying your robot’s server version. <code class="docutils literal notranslate"><span class="pre">franky</span></code> supports Robot Server versions 3 through 10; see <a class="reference internal" href="troubleshooting.html#server-version-mismatch"><span class="std std-ref">Troubleshooting</span></a> for how to find your robot’s server version.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Replace 10 with your robot server version</span>
 pip<span class="w"> </span>install<span class="w"> </span>franky-control<span class="w"> </span>--extra-index-url<span class="w"> </span><span class="s2">"https://timschneider42.github.io/franky/whl/by-robot-server-version/10/"</span>
 </pre></div>
 </div>
 <p>If you need a specific libfranka version, we provide wheels for versions <em>0.7.1</em>, <em>0.8.0</em>, <em>0.9.2</em>, <em>0.12.1</em>, <em>0.13.3</em>,
-<em>0.14.2</em>, <em>0.17.0</em>, and <em>0.21.2</em>.
+<em>0.14.2</em>, <em>0.17.0</em>, and <em>0.21.3</em>.
 They can be installed via</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># You can replace the libfranka version by any of the supported versions denoted above</span>
-pip<span class="w"> </span>install<span class="w"> </span>franky-control<span class="w"> </span>--extra-index-url<span class="w"> </span><span class="s2">"https://timschneider42.github.io/franky/whl/libfranka-0.21.2/"</span>
+pip<span class="w"> </span>install<span class="w"> </span>franky-control<span class="w"> </span>--extra-index-url<span class="w"> </span><span class="s2">"https://timschneider42.github.io/franky/whl/libfranka-0.21.3/"</span>
 </pre></div>
 </div>
 </section>
@@ -534,7 +539,7 @@ libfranka version they were built against: e.g., if the latest release is <em>1.
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../_static/documentation_options.js?v=20623aea"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
