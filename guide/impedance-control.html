@@ -210,7 +210,7 @@
 <li class="toctree-l2"><a class="reference internal" href="trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html">💪 Torque Control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP-Style Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -403,8 +403,8 @@ same controller alive while consuming updated references online.</p></li>
 control cycle, for example for manual guidance, teleoperation, or virtual
 fixtures. In Python, the recommended interface for these use cases is
 <code class="docutils literal notranslate"><span class="pre">JointImpedanceTracker</span></code> or <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code>.</p>
-<p>The Cartesian impedance controllers also implement the feature set of the
-<a class="reference external" href="https://github.com/utiasDSL/crisp_controllers">CRISP controllers</a>, such as
+<p>The Cartesian impedance controllers also implement the main features of the Cartesian controller of the
+<a class="reference external" href="https://github.com/learnsyslab/crisp_controllers">CRISP controllers</a>, such as
 operational space control and reference filtering; see
 <a class="reference internal" href="#operational-space-control-and-crisp-features">Operational Space Control and CRISP Features</a>
 and the <a class="reference internal" href="policy-deployment.html"><span class="std std-doc">Deploying Learned Policies</span></a> tutorial.</p>
@@ -598,10 +598,11 @@ when the reference jumps.</p>
 </section>
 <section id="operational-space-control-and-crisp-features">
 <h2>Operational Space Control and CRISP Features<a class="headerlink" href="#operational-space-control-and-crisp-features" title="Link to this heading">¶</a></h2>
-<p>The Cartesian impedance controller implements the full feature set of the
-<a class="reference external" href="https://github.com/utiasDSL/crisp_controllers">CRISP controllers</a>
+<p>The Cartesian impedance controller implements the main features of the Cartesian controller of the
+<a class="reference external" href="https://github.com/learnsyslab/crisp_controllers">CRISP controllers</a>
 (<a class="reference external" href="https://arxiv.org/abs/2509.06819">San José Pro et al., 2025</a>) for deploying
-learning-based policies and teleoperation. All of the following options are
+learning-based policies and teleoperation; friction compensation and CRISP’s other
+controllers are not included. All of the following options are
 available on <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceMotion</span></code>, <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTrackingMotion</span></code>,
 and <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code>.</p>
 <p>To get CRISP’s default configuration in one call, use <code class="docutils literal notranslate"><span class="pre">CRISPTracker</span></code> (Python only).

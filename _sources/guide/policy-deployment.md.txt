@@ -1,8 +1,8 @@
-# 🤖 Deploying Learned Policies (CRISP Tutorial)
+# 🤖 Deploying Learned Policies (CRISP-Style Tutorial)
 
 Learned policies and teleoperation devices send a new end-effector target only 10–30
 times per second. `CRISPTracker` runs a compliant Cartesian impedance controller
-configured like the [CRISP controllers](https://github.com/utiasDSL/crisp_controllers)
+configured like the [CRISP controllers](https://github.com/learnsyslab/crisp_controllers)
 that follows such targets smoothly:
 
 ```python
