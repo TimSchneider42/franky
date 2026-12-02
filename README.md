@@ -1,7 +1,7 @@
 <div align="center">
   <img width="340" src="https://raw.githubusercontent.com/timschneider42/franky/master/doc/logo.svg?sanitize=true">
   <h3 align="center">
-    High-Level Control Library for Franka Robots with Python and C++ Support
+    Deploy your learned policies on real Franka robots in minutes
   </h3>
 </div>
 <p align="center">
@@ -26,42 +26,115 @@
   </a>
 </p>
 
-franky is a high-level control library for Franka robots, offering Python and C++ support.
-By providing a high-level control interface, franky eliminates the need for strict real-time programming at 1 kHz,
-making control from non-real-time environments, such as Python programs, feasible.
-Instead of relying on low-level control commands, franky expects high-level position or velocity targets and
-uses [Ruckig](https://github.com/pantor/ruckig) to plan time-optimal trajectories in real-time.
+Got a trained policy or a teleoperation device? Stream its targets to a real Franka robot straight from Python: no ROS,
+no real-time programming, just `pip install`.
+franky ships a compliant controller configured like the
+[CRISP controllers](https://github.com/utiasDSL/crisp_controllers) for learned policies and teleoperation, smooth
+time-optimal trajectories via [Ruckig](https://github.com/pantor/ruckig) for everything else, and full access to
+[libfranka](https://frankarobotics.github.io/docs/doc/libfranka/docs/index.html) from Python and C++.
+No robot at hand? Try everything in [simulation](https://timschneider42.github.io/franky/guide/simulation.html) first.
 
-Although Python does not provide real-time guarantees, franky strives to maintain as much real-time control as possible.
-Motions can be preempted at any moment, prompting franky to re-plan trajectories on the fly.
-To handle unforeseen situations—such as unexpected contact with the environment — franky includes a reaction system that
-allows for updating motion commands dynamically.
-Furthermore, most non-real-time functionality of [libfranka](https://frankarobotics.github.io/docs/doc/libfranka/docs/index.html), such as
-Gripper control is made directly available in Python.
+## 📖 Quickstart
 
-Check out the [documentation](https://timschneider42.github.io/franky/) and
-the [examples](https://github.com/TimSchneider42/franky/tree/master/examples) for an introduction.
+Install franky (and, optionally, the [franky-sim](https://github.com/TimSchneider42/franky-sim) simulator):
 
-If you do not have a robot at hand, you can also try
-the [simulation](https://timschneider42.github.io/franky/guide/simulation.html) first.
+```bash
+pip install franky-control franky-sim
+```
+
+On the real robot, franky needs a real-time kernel and real-time permissions; see
+the [installation instructions](https://timschneider42.github.io/franky/getting-started/installation.html).
+Then unlock the brakes in the web interface and activate FCI.
+
+### 🤖 Deploy a learned policy
+
+`CRISPTracker` runs a compliant Cartesian impedance controller at 1 kHz in the background, configured like the
+[CRISP controllers](https://github.com/utiasDSL/crisp_controllers)
+([San José Pro et al., 2025](https://arxiv.org/abs/2509.06819)).
+Stream one end-effector target per policy step:
+
+```python
+from franky import Affine, CRISPTracker, Robot
+
+robot = Robot("10.90.90.1")  # Replace this with your robot's IP
+robot.recover_from_errors()
+
+with CRISPTracker(robot, period=0.05) as tracker:  # 20 Hz policy
+    while tracker.tick():
+        # End-effector target in the robot base frame:
+        # position [x, y, z] in m, orientation as quaternion [x, y, z, w]
+        position, quaternion = policy()
+        tracker.set_target(Affine(position, quaternion))
+```
+
+The robot stays compliant, so contact and the jumps between targets do not turn into torque spikes.
+See the [tutorial](https://timschneider42.github.io/franky/guide/policy-deployment.html) for adjusting stiffness,
+filtering, and force feedforward.
+
+### 🦾 Move the robot
+
+For scripted motions, franky plans smooth trajectories for you:
+
+```python
+from franky import *
+
+robot = Robot("10.90.90.1")  # Replace this with your robot's IP
+
+# franky starts slow: by default, the robot uses at most 5% of its velocity, acceleration, and jerk limits.
+# Raise robot.relative_dynamics_factor once your code works.
+
+# Move the robot 20cm along the relative X-axis of its end-effector
+robot.move(CartesianMotion(Affine([0.2, 0.0, 0.0]), ReferenceType.Relative))
+```
+
+### 🖥️ Run it in simulation
+
+franky-sim speaks the same protocol as the real robot, so both examples run unchanged against a simulated FR3.
+Just create the robot like this instead:
+
+```python
+from franky import RealtimeConfig, Robot
+from franky_sim import SimulationServer
+from franky_sim.mujoco_simulator import MujocoSimulator
+
+with MujocoSimulator(enable_visualization=True) as sim:
+    robot_model = sim.add_robot()
+    with SimulationServer(sim) as server:
+        server.run_async()
+        robot = Robot(robot_model.hostname, realtime_config=RealtimeConfig.Ignore)
+        ...  # Continue with either example above
+```
+
+### 🧠 Let your coding agent do it
+
+Working with an AI coding agent? Tell it:
+
+```text
+Use franky to control the Franka robot. Read https://github.com/TimSchneider42/franky/blob/master/AGENTS.md first
+and test the code in franky-sim before running it on the real robot.
+```
+
+Seeing server version mismatch errors? See [Server Version Mismatch?](#-server-version-mismatch).
 
 ## 🚀 Features
 
 - **Control your Franka robot directly from Python in just a few lines!**
-  No more endless hours setting up ROS, juggling packages, or untangling dependencies. Just `pip install` — no ROS at all.
+  No more endless hours setting up ROS, juggling packages, or untangling dependencies. Just `pip install`, no ROS at all.
+
+- **[Deploy learned policies and teleoperate the real robot](#-deploy-a-learned-policy)**
+  A compliant controller configured like the [CRISP controllers](https://github.com/utiasDSL/crisp_controllers) follows end-effector targets from your policy or teleoperation device.
 
 - **[Trajectory control](https://timschneider42.github.io/franky/guide/trajectory-control.html)**: [Cartesian position](https://timschneider42.github.io/franky/guide/trajectory-control.html#cartesian-position-control), [Cartesian velocity](https://timschneider42.github.io/franky/guide/trajectory-control.html#cartesian-velocity-control), [Joint position](https://timschneider42.github.io/franky/guide/trajectory-control.html#joint-position-control), and [Joint velocity](https://timschneider42.github.io/franky/guide/trajectory-control.html#joint-velocity-control) control.
   franky's trajectory controllers use [Ruckig](https://github.com/pantor/ruckig) to generate smooth, time-optimal trajectories while respecting velocity, acceleration, and jerk limits.
 
 - **[Torque control](https://timschneider42.github.io/franky/guide/torque-control.html)**: [Direct torque control](https://timschneider42.github.io/franky/guide/torque-control.html) and [Impedance control](https://timschneider42.github.io/franky/guide/impedance-control.html).
   Command joint torques directly, or use franky's built-in [Cartesian](https://timschneider42.github.io/franky/guide/impedance-control.html#cartesian-impedance-control) and [joint](https://timschneider42.github.io/franky/guide/impedance-control.html#joint-impedance-control) impedance controllers.
-  The Cartesian impedance controller implements the feature set of the [CRISP controllers](https://github.com/utiasDSL/crisp_controllers) ([operational space control, reference filtering, nullspace projection, and more](https://timschneider42.github.io/franky/guide/impedance-control.html#operational-space-control-and-crisp-features)) for deploying learned policies and teleoperation.
 
 - **[Real-time control from Python and C++](https://timschneider42.github.io/franky/guide/realtime-motions.html)**
   Need to change the target while the robot’s moving? No problem. franky replans trajectories on the fly so that you can preempt motions anytime.
 
 - **[Reactive behavior](https://timschneider42.github.io/franky/guide/reactions.html)**
-  Robots don’t always go according to plan. franky lets you define reactions to unexpected events—like contact with the environment — so you can change course in real-time.
+  Robots don’t always go according to plan. franky lets you define reactions to unexpected events, like contact with the environment, so you can change course in real-time.
 
 - **[Motion and reaction callbacks](https://timschneider42.github.io/franky/guide/executing-motions.html#motion-callbacks)**
   Want to monitor what’s happening under the hood? Add callbacks to your motions and reactions. They won’t block the control thread and are super handy for debugging or logging.
@@ -74,50 +147,38 @@ the [simulation](https://timschneider42.github.io/franky/guide/simulation.html) 
 
 - **Scared to test code on the real system?**: **[franky-sim](https://github.com/TimSchneider42/franky-sim) provides [simulator support](https://timschneider42.github.io/franky/guide/simulation.html) for franky**! It is easy to install and use and serves as a drop-in replacement for the real robot.
 
-## 📖 Python Quickstart Guide
-
-Real-time kernel already installed and real-time permissions granted? Just install franky via
-
-```bash
-pip install franky-control
-```
-
-Otherwise, follow the [installation instructions](https://timschneider42.github.io/franky/getting-started/installation.html) first.
-
-We also provide development builds of the latest `master` (stable) and `dev` (unstable) branches:
-
-```bash
-# Replace 10 with your robot server version
-# Development (stable): latest master branch
-pip install --pre franky-control --extra-index-url "https://timschneider42.github.io/franky/whl/by-robot-server-version/10/"
-# Development (unstable): latest dev branch
-pip install --pre franky-control --extra-index-url "https://timschneider42.github.io/franky/branches/dev/whl/by-robot-server-version/10/"
-```
-
-Now we are already ready to go!
-Unlock the brakes in the web interface, activate FCI, and start coding:
-
-```python
-from franky import *
-
-robot = Robot("10.90.90.1")  # Replace this with your robot's IP
-
-# Let's start slow (this lets the robot use a maximum of 5% of its velocity, acceleration, and jerk limits)
-robot.relative_dynamics_factor = 0.05
-
-# Move the robot 20cm along the relative X-axis of its end-effector
-motion = CartesianMotion(Affine([0.2, 0.0, 0.0]), ReferenceType.Relative)
-robot.move(motion)
-```
-
-If you are seeing server version mismatch errors, your robot is likely running an older firmware or is an older Franka
-Panda model — see
-the [FAQ](https://timschneider42.github.io/franky/getting-started/faq.html#i-am-seeing-server-version-mismatch-errors-what-now)
-for how to install matching wheels.
-
 ## 📚 Documentation
 
 The full documentation is available at [https://timschneider42.github.io/franky/](https://timschneider42.github.io/franky/).
+For runnable code, check out the [examples](https://github.com/TimSchneider42/franky/tree/master/examples).
+
+## 🔌 Server Version Mismatch?
+
+Seeing an error like `libfranka: Incompatible library version (server version: 9, library version: 10)`?
+Your robot is running an older firmware or is a Franka Panda.
+Install the wheels matching the server version from the error message (franky supports server versions 3 through 10):
+
+```bash
+pip uninstall franky-control  # pip does not replace an installed wheel of the same version otherwise
+# Replace 9 with your robot server version
+pip install franky-control --extra-index-url "https://timschneider42.github.io/franky/whl/by-robot-server-version/9/"
+```
+
+To find the server version from your robot's system version, and for help with other errors, see
+[Troubleshooting](https://timschneider42.github.io/franky/getting-started/troubleshooting.html).
+
+## 🧪 Development Builds
+
+We also provide development builds of the latest `master` (stable) and `dev` (unstable) branches.
+Install them with `--pre`:
+
+```bash
+# Replace 10 with your robot server version
+# Latest master branch
+pip install --pre franky-control --extra-index-url "https://timschneider42.github.io/franky/whl/by-robot-server-version/10/"
+# Latest dev branch
+pip install --pre franky-control --extra-index-url "https://timschneider42.github.io/franky/branches/dev/whl/by-robot-server-version/10/"
+```
 
 ## 📜 License
 
