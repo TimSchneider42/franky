@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.Model" href="franky.Model.html"><link rel="prev" title="🐍 Python API" href="../python.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.Robot - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -1078,48 +1080,48 @@ franka::ControlException.</p>
             <ul>
 <li><a class="reference internal" href="#">franky.Robot</a><ul>
 <li><a class="reference internal" href="#franky.Robot"><code class="docutils literal notranslate"><span class="pre">Robot</span></code></a><ul>
-<li><a class="reference internal" href="#franky.Robot.__init__"><code class="docutils literal notranslate"><span class="pre">Robot.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.create_web_session"><code class="docutils literal notranslate"><span class="pre">Robot.create_web_session()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.join_motion"><code class="docutils literal notranslate"><span class="pre">Robot.join_motion()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.move"><code class="docutils literal notranslate"><span class="pre">Robot.move()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.poll_motion"><code class="docutils literal notranslate"><span class="pre">Robot.poll_motion()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.recover_from_errors"><code class="docutils literal notranslate"><span class="pre">Robot.recover_from_errors()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_cartesian_impedance"><code class="docutils literal notranslate"><span class="pre">Robot.set_cartesian_impedance()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_collision_behavior"><code class="docutils literal notranslate"><span class="pre">Robot.set_collision_behavior()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_ee"><code class="docutils literal notranslate"><span class="pre">Robot.set_ee()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_guiding_mode"><code class="docutils literal notranslate"><span class="pre">Robot.set_guiding_mode()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_joint_impedance"><code class="docutils literal notranslate"><span class="pre">Robot.set_joint_impedance()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_k"><code class="docutils literal notranslate"><span class="pre">Robot.set_k()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_load"><code class="docutils literal notranslate"><span class="pre">Robot.set_load()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.stop"><code class="docutils literal notranslate"><span class="pre">Robot.stop()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.control_rate"><code class="docutils literal notranslate"><span class="pre">Robot.control_rate</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_cartesian_state"><code class="docutils literal notranslate"><span class="pre">Robot.current_cartesian_state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_cartesian_velocity"><code class="docutils literal notranslate"><span class="pre">Robot.current_cartesian_velocity</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_control_signal_type"><code class="docutils literal notranslate"><span class="pre">Robot.current_control_signal_type</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_joint_positions"><code class="docutils literal notranslate"><span class="pre">Robot.current_joint_positions</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_joint_state"><code class="docutils literal notranslate"><span class="pre">Robot.current_joint_state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_joint_velocities"><code class="docutils literal notranslate"><span class="pre">Robot.current_joint_velocities</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_pose"><code class="docutils literal notranslate"><span class="pre">Robot.current_pose</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">Robot.degrees_of_freedom</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.elbow_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.elbow_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.elbow_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.elbow_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.elbow_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.elbow_velocity_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.fci_hostname"><code class="docutils literal notranslate"><span class="pre">Robot.fci_hostname</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.has_errors"><code class="docutils literal notranslate"><span class="pre">Robot.has_errors</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.is_in_control"><code class="docutils literal notranslate"><span class="pre">Robot.is_in_control</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.joint_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.joint_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.joint_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.joint_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.joint_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.joint_velocity_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.model"><code class="docutils literal notranslate"><span class="pre">Robot.model</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.model_urdf"><code class="docutils literal notranslate"><span class="pre">Robot.model_urdf</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.relative_dynamics_factor"><code class="docutils literal notranslate"><span class="pre">Robot.relative_dynamics_factor</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.rotation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.rotation_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.rotation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.rotation_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.rotation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.rotation_velocity_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.state"><code class="docutils literal notranslate"><span class="pre">Robot.state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.translation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.translation_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.translation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.translation_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.translation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.translation_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.create_web_session"><code class="docutils literal notranslate"><span class="pre">create_web_session()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.join_motion"><code class="docutils literal notranslate"><span class="pre">join_motion()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.move"><code class="docutils literal notranslate"><span class="pre">move()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.poll_motion"><code class="docutils literal notranslate"><span class="pre">poll_motion()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.recover_from_errors"><code class="docutils literal notranslate"><span class="pre">recover_from_errors()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_cartesian_impedance"><code class="docutils literal notranslate"><span class="pre">set_cartesian_impedance()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_collision_behavior"><code class="docutils literal notranslate"><span class="pre">set_collision_behavior()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_ee"><code class="docutils literal notranslate"><span class="pre">set_ee()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_guiding_mode"><code class="docutils literal notranslate"><span class="pre">set_guiding_mode()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_joint_impedance"><code class="docutils literal notranslate"><span class="pre">set_joint_impedance()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_k"><code class="docutils literal notranslate"><span class="pre">set_k()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_load"><code class="docutils literal notranslate"><span class="pre">set_load()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.stop"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.control_rate"><code class="docutils literal notranslate"><span class="pre">control_rate</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_cartesian_state"><code class="docutils literal notranslate"><span class="pre">current_cartesian_state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_cartesian_velocity"><code class="docutils literal notranslate"><span class="pre">current_cartesian_velocity</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_control_signal_type"><code class="docutils literal notranslate"><span class="pre">current_control_signal_type</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_joint_positions"><code class="docutils literal notranslate"><span class="pre">current_joint_positions</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_joint_state"><code class="docutils literal notranslate"><span class="pre">current_joint_state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_joint_velocities"><code class="docutils literal notranslate"><span class="pre">current_joint_velocities</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_pose"><code class="docutils literal notranslate"><span class="pre">current_pose</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">degrees_of_freedom</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.elbow_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">elbow_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.elbow_jerk_limit"><code class="docutils literal notranslate"><span class="pre">elbow_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.elbow_velocity_limit"><code class="docutils literal notranslate"><span class="pre">elbow_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.fci_hostname"><code class="docutils literal notranslate"><span class="pre">fci_hostname</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.has_errors"><code class="docutils literal notranslate"><span class="pre">has_errors</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.is_in_control"><code class="docutils literal notranslate"><span class="pre">is_in_control</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.joint_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">joint_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.joint_jerk_limit"><code class="docutils literal notranslate"><span class="pre">joint_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.joint_velocity_limit"><code class="docutils literal notranslate"><span class="pre">joint_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.model_urdf"><code class="docutils literal notranslate"><span class="pre">model_urdf</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.relative_dynamics_factor"><code class="docutils literal notranslate"><span class="pre">relative_dynamics_factor</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.rotation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">rotation_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.rotation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">rotation_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.rotation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">rotation_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.translation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">translation_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.translation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">translation_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.translation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">translation_velocity_limit</span></code></a></li>
 </ul>
 </li>
 </ul>

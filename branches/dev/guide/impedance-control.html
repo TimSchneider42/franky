@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="💪 Torque Control" href="torque-control.html"><link rel="prev" title="🏃‍♂️ Trajectory Control" href="trajectory-control.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>🫨 Impedance Control - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -388,7 +390,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="impedance-control">
-<h1>🫨 Impedance Control<a class="headerlink" href="#impedance-control" title="Link to this heading">¶</a></h1>
+<span id="-impedance-control"></span><h1>🫨 Impedance Control<a class="headerlink" href="#impedance-control" title="Link to this heading">¶</a></h1>
 <p>In addition to the <a class="reference internal" href="trajectory-control.html"><span class="std std-doc">trajectory control modes</span></a>, franky also provides
 client-side impedance controllers in torque mode.</p>
 <p>If you want to command joint torques directly instead of using a spring-damper
@@ -404,6 +406,11 @@ same controller alive while consuming updated references online.</p></li>
 control cycle, for example for manual guidance, teleoperation, or virtual
 fixtures. In Python, the recommended interface for these use cases is
 <code class="docutils literal notranslate"><span class="pre">JointImpedanceTracker</span></code> or <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code>.</p>
+<p>The Cartesian impedance controllers also implement the feature set of the
+<a class="reference external" href="https://github.com/utiasDSL/crisp_controllers">CRISP controllers</a>, such as
+operational space control and reference filtering; see
+<a class="reference internal" href="#operational-space-control-and-crisp-features">Operational Space Control and CRISP Features</a>
+and the <a class="reference internal" href="policy-deployment.html"><span class="std std-doc">Deploying Learned Policies</span></a> tutorial.</p>
 <p>When using the tracking motions directly, references and gains are updated at
 runtime through <code class="docutils literal notranslate"><span class="pre">set_reference()</span></code> and <code class="docutils literal notranslate"><span class="pre">set_gains()</span></code>, which validate their
 inputs and forward them to the control loop. The corresponding
@@ -600,6 +607,11 @@ when the reference jumps.</p>
 learning-based policies and teleoperation. All of the following options are
 available on <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceMotion</span></code>, <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTrackingMotion</span></code>,
 and <code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code>.</p>
+<p>To get CRISP’s default configuration in one call, use <code class="docutils literal notranslate"><span class="pre">CRISPTracker</span></code> (Python only).
+New to these features? The <a class="reference internal" href="policy-deployment.html"><span class="std std-doc">Deploying Learned Policies</span></a>
+tutorial introduces them step by step, and
+<code class="docutils literal notranslate"><span class="pre">crisp_tracker.py</span></code> in the <a class="reference external" href="https://github.com/TimSchneider42/franky/tree/master/examples">examples folder</a>
+is a runnable starting point (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/crisp_tracker.py</span> <span class="pre">--sim</span></code> runs it in franky-sim).</p>
 <section id="reference-and-state-filtering">
 <h3>Reference and state filtering<a class="headerlink" href="#reference-and-state-filtering" title="Link to this heading">¶</a></h3>
 <p>Learned policies and teleoperation devices typically publish targets at a much

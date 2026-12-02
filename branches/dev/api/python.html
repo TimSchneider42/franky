@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="franky.Robot" href="generated/franky.Robot.html"><link rel="prev" title="🖥️ Simulating the Robot" href="../guide/simulation.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>🐍 Python API - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -388,7 +390,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="python-api">
-<h1>🐍 Python API<a class="headerlink" href="#python-api" title="Link to this heading">¶</a></h1>
+<span id="-python-api"></span><h1>🐍 Python API<a class="headerlink" href="#python-api" title="Link to this heading">¶</a></h1>
 <p>All classes listed here are available directly from the top-level <code class="docutils literal notranslate"><span class="pre">franky</span></code> module, e.g. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">franky</span> <span class="pre">import</span> <span class="pre">Robot</span></code>.
 For a task-oriented introduction, see the <a class="reference internal" href="../guide/index.html"><span class="std std-doc">guide</span></a>.</p>
 <section id="robot">
@@ -650,49 +652,52 @@ See the <a class="reference internal" href="../guide/impedance-control.html"><sp
 <tr class="row-even"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceTracker.html#franky.CartesianImpedanceTracker" title="franky.CartesianImpedanceTracker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code></a></p></td>
 <td><p>Long-lived session for streaming Cartesian impedance tracking commands.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.CRITICAL.html#franky.CRITICAL" title="franky.CRITICAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRITICAL</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.CRISPTracker.html#franky.CRISPTracker" title="franky.CRISPTracker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRISPTracker</span></code></a></p></td>
+<td><p>Create a <a class="reference internal" href="generated/franky.CartesianImpedanceTracker.html#franky.CartesianImpedanceTracker" title="franky.CartesianImpedanceTracker"><code class="xref py py-class docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code></a> preconfigured like the CRISP controllers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.CRITICAL.html#franky.CRITICAL" title="franky.CRITICAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRITICAL</span></code></a></p></td>
 <td><p>Sentinel type for <a class="reference internal" href="generated/franky.CRITICAL.html#franky.CRITICAL" title="franky.CRITICAL"><code class="xref py py-data docutils literal notranslate"><span class="pre">CRITICAL</span></code></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceGains.html#franky.CartesianImpedanceGains" title="franky.CartesianImpedanceGains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceGains</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceGains.html#franky.CartesianImpedanceGains" title="franky.CartesianImpedanceGains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceGains</span></code></a></p></td>
 <td><p>Runtime-adjustable stiffness and damping gains for Cartesian impedance motions.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceParams.html#franky.CartesianImpedanceParams" title="franky.CartesianImpedanceParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceParams</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceParams.html#franky.CartesianImpedanceParams" title="franky.CartesianImpedanceParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceParams</span></code></a></p></td>
 <td><p>Parameters for the impedance motion.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceMotionParams.html#franky.CartesianImpedanceMotionParams" title="franky.CartesianImpedanceMotionParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceMotionParams</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.CartesianImpedanceMotionParams.html#franky.CartesianImpedanceMotionParams" title="franky.CartesianImpedanceMotionParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CartesianImpedanceMotionParams</span></code></a></p></td>
 <td><p>Parameters for the Cartesian impedance motion.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.NullspaceGains.html#franky.NullspaceGains" title="franky.NullspaceGains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NullspaceGains</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.NullspaceGains.html#franky.NullspaceGains" title="franky.NullspaceGains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NullspaceGains</span></code></a></p></td>
 <td><p>Runtime-adjustable gains for a nullspace task.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.NullspaceProjectorType.html#franky.NullspaceProjectorType" title="franky.NullspaceProjectorType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NullspaceProjectorType</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.NullspaceProjectorType.html#franky.NullspaceProjectorType" title="franky.NullspaceProjectorType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NullspaceProjectorType</span></code></a></p></td>
 <td><p>Type of nullspace projector used to keep secondary-task torques out of the Cartesian task.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.PostureTask.html#franky.PostureTask" title="franky.PostureTask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PostureTask</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.PostureTask.html#franky.PostureTask" title="franky.PostureTask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PostureTask</span></code></a></p></td>
 <td><p>Joint-posture objective projected into the Cartesian nullspace.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.ManipulabilityTask.html#franky.ManipulabilityTask" title="franky.ManipulabilityTask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ManipulabilityTask</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.ManipulabilityTask.html#franky.ManipulabilityTask" title="franky.ManipulabilityTask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ManipulabilityTask</span></code></a></p></td>
 <td><p>Manipulability maximization objective projected into the Cartesian nullspace.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.ImpedanceFilterParams.html#franky.ImpedanceFilterParams" title="franky.ImpedanceFilterParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImpedanceFilterParams</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.ImpedanceFilterParams.html#franky.ImpedanceFilterParams" title="franky.ImpedanceFilterParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImpedanceFilterParams</span></code></a></p></td>
 <td><p>Time constants of the exponential smoothing filters of the Cartesian impedance controller.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.FrictionCompensationParams.html#franky.FrictionCompensationParams" title="franky.FrictionCompensationParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FrictionCompensationParams</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.FrictionCompensationParams.html#franky.FrictionCompensationParams" title="franky.FrictionCompensationParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FrictionCompensationParams</span></code></a></p></td>
 <td><p>Per-joint friction feedforward settings for torque-control motions.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.TorqueSafetyParams.html#franky.TorqueSafetyParams" title="franky.TorqueSafetyParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TorqueSafetyParams</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.TorqueSafetyParams.html#franky.TorqueSafetyParams" title="franky.TorqueSafetyParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TorqueSafetyParams</span></code></a></p></td>
 <td><p>Shared torque safety limits and soft joint-limit repulsion settings for torque-control motions.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.TorqueStopMotion.html#franky.TorqueStopMotion" title="franky.TorqueStopMotion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TorqueStopMotion</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.TorqueStopMotion.html#franky.TorqueStopMotion" title="franky.TorqueStopMotion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TorqueStopMotion</span></code></a></p></td>
 <td><p>Graceful stop for torque-control (impedance) motions.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.TorqueStopParams.html#franky.TorqueStopParams" title="franky.TorqueStopParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TorqueStopParams</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.TorqueStopParams.html#franky.TorqueStopParams" title="franky.TorqueStopParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TorqueStopParams</span></code></a></p></td>
 <td><p>Parameters for the torque-control stop motion (StopMotion&lt;franka::Torques&gt;).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.SimpleTorqueMotion.html#franky.SimpleTorqueMotion" title="franky.SimpleTorqueMotion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimpleTorqueMotion</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.SimpleTorqueMotion.html#franky.SimpleTorqueMotion" title="franky.SimpleTorqueMotion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimpleTorqueMotion</span></code></a></p></td>
 <td><p>Direct joint torque control with a signal watchdog.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/franky.SimpleTorqueParams.html#franky.SimpleTorqueParams" title="franky.SimpleTorqueParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimpleTorqueParams</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/franky.SimpleTorqueParams.html#franky.SimpleTorqueParams" title="franky.SimpleTorqueParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimpleTorqueParams</span></code></a></p></td>
 <td><p>Parameters for SimpleTorqueMotion.</p></td>
 </tr>
 </tbody>

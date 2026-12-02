@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.CartesianImpedanceMotionParams" href="franky.CartesianImpedanceMotionParams.html"><link rel="prev" title="franky.CartesianImpedanceGains" href="franky.CartesianImpedanceGains.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.CartesianImpedanceParams - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">franky.CartesianImpedanceParams</a></li>
@@ -565,21 +567,21 @@ impedance control).</p>
             <ul>
 <li><a class="reference internal" href="#">franky.CartesianImpedanceParams</a><ul>
 <li><a class="reference internal" href="#franky.CartesianImpedanceParams"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams</span></code></a><ul>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.__init__"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.compensate_coriolis"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.compensate_coriolis</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.damping"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.damping</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.filters"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.filters</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.force_constraints"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.force_constraints</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.friction"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.friction</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.nullspace_projector_type"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.nullspace_projector_type</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.nullspace_tasks"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.nullspace_tasks</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.rotational_error_clip"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.rotational_error_clip</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.safety"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.safety</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.stiffness"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.stiffness</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.task_inertia_regularization"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.task_inertia_regularization</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.translational_error_clip"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.translational_error_clip</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.use_local_frame"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.use_local_frame</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceParams.use_operational_space"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceParams.use_operational_space</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.compensate_coriolis"><code class="docutils literal notranslate"><span class="pre">compensate_coriolis</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.damping"><code class="docutils literal notranslate"><span class="pre">damping</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.filters"><code class="docutils literal notranslate"><span class="pre">filters</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.force_constraints"><code class="docutils literal notranslate"><span class="pre">force_constraints</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.friction"><code class="docutils literal notranslate"><span class="pre">friction</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.nullspace_projector_type"><code class="docutils literal notranslate"><span class="pre">nullspace_projector_type</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.nullspace_tasks"><code class="docutils literal notranslate"><span class="pre">nullspace_tasks</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.rotational_error_clip"><code class="docutils literal notranslate"><span class="pre">rotational_error_clip</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.safety"><code class="docutils literal notranslate"><span class="pre">safety</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.stiffness"><code class="docutils literal notranslate"><span class="pre">stiffness</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.task_inertia_regularization"><code class="docutils literal notranslate"><span class="pre">task_inertia_regularization</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.translational_error_clip"><code class="docutils literal notranslate"><span class="pre">translational_error_clip</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.use_local_frame"><code class="docutils literal notranslate"><span class="pre">use_local_frame</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceParams.use_operational_space"><code class="docutils literal notranslate"><span class="pre">use_operational_space</span></code></a></li>
 </ul>
 </li>
 </ul>

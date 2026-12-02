@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="📚 Guide" href="../guide/index.html"><link rel="prev" title="🐋 Using Docker" href="docker.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>❓ FAQ - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -388,7 +390,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="faq">
-<h1>❓ FAQ<a class="headerlink" href="#faq" title="Link to this heading">¶</a></h1>
+<span id="-faq"></span><h1>❓ FAQ<a class="headerlink" href="#faq" title="Link to this heading">¶</a></h1>
 <section id="i-am-seeing-server-version-mismatch-errors-what-now">
 <h2>I am seeing server version mismatch errors. What now?<a class="headerlink" href="#i-am-seeing-server-version-mismatch-errors-what-now" title="Link to this heading">¶</a></h2>
 <p>If you are seeing errors such as</p>
@@ -430,10 +432,10 @@ script without checking it:</p>
 <section id="is-your-robot-connected-to-a-different-machine">
 <h2>Is your robot connected to a different machine?<a class="headerlink" href="#is-your-robot-connected-to-a-different-machine" title="Link to this heading">¶</a></h2>
 <p>No problem!
-There are two projects which let you run franky remotely via RPC with minimal
-effort: <a class="reference external" href="https://github.com/kvasios/franky-remote">franky-remote</a> and <a class="reference external" href="https://github.com/yblei/net_franky">net_franky</a>.</p>
-<p>Please note that I’m not involved in the development of these projects, so I cannot take any liability for its use.
-If you decide to use it, please ensure that you credit the developers of these projects for their work.</p>
+There are three projects that let you run franky remotely via RPC with minimal
+effort: <a class="reference external" href="https://github.com/nickswalker/zero-franky">zero-franky</a>, <a class="reference external" href="https://github.com/kvasios/franky-remote">franky-remote</a>, and <a class="reference external" href="https://github.com/yblei/net_franky">net_franky</a>.</p>
+<p>Please note that zero-franky is developed by franky co-maintainer Nick Walker, while franky-remote and net_franky are third-party tools.
+If you decide to use one of them, please ensure that you credit the developers of these projects for their work.</p>
 </section>
 </section>
 

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['wait_5ffree_5ftriple_5fbuffer_2ehpp_0',['wait_free_triple_buffer.hpp',['../wait__free__triple__buffer_8hpp.html',1,'']]],
-  ['waitfreetriplebuffer_1',['waitfreetriplebuffer',['../classfranky_1_1_wait_free_triple_buffer.html#add7bca8dfe08ad556f8f929487b0976e',1,'franky::WaitFreeTripleBuffer::WaitFreeTripleBuffer()=default'],['../classfranky_1_1_wait_free_triple_buffer.html#aaabd294188a85397cce694900ba69f88',1,'franky::WaitFreeTripleBuffer::WaitFreeTripleBuffer(const T &amp;initial_value)'],['../classfranky_1_1_wait_free_triple_buffer.html',1,'franky::WaitFreeTripleBuffer&lt; T &gt;']]],
+  ['waitfreetriplebuffer_1',['WaitFreeTripleBuffer',['../classfranky_1_1_wait_free_triple_buffer.html',1,'franky::WaitFreeTripleBuffer&lt; T &gt;'],['../classfranky_1_1_wait_free_triple_buffer.html#add7bca8dfe08ad556f8f929487b0976e',1,'franky::WaitFreeTripleBuffer::WaitFreeTripleBuffer()=default'],['../classfranky_1_1_wait_free_triple_buffer.html#aaabd294188a85397cce694900ba69f88',1,'franky::WaitFreeTripleBuffer::WaitFreeTripleBuffer(const T &amp;initial_value)']]],
   ['waitfreetriplebuffer_3c_20franky_3a_3acartesianimpedancegains_20_3e_2',['WaitFreeTripleBuffer&lt; franky::CartesianImpedanceGains &gt;',['../classfranky_1_1_wait_free_triple_buffer.html',1,'franky']]],
   ['waitfreetriplebuffer_3c_20franky_3a_3ajointimpedancegains_20_3e_3',['WaitFreeTripleBuffer&lt; franky::JointImpedanceGains &gt;',['../classfranky_1_1_wait_free_triple_buffer.html',1,'franky']]],
   ['waitfreetriplebuffer_3c_20franky_3a_3anullspacegains_20_3e_4',['WaitFreeTripleBuffer&lt; franky::NullspaceGains &gt;',['../classfranky_1_1_wait_free_triple_buffer.html',1,'franky']]],
@@ -12,7 +12,7 @@ var searchData=
   ['waitfreetriplebuffer_3c_20vector7d_20_3e_9',['WaitFreeTripleBuffer&lt; Vector7d &gt;',['../classfranky_1_1_wait_free_triple_buffer.html',1,'franky']]],
   ['waypoint_10',['Waypoint',['../structfranky_1_1_waypoint.html',1,'franky']]],
   ['waypoint_5fmotion_2ehpp_11',['waypoint_motion.hpp',['../waypoint__motion_8hpp.html',1,'']]],
-  ['waypointmotion_12',['waypointmotion',['../classfranky_1_1_waypoint_motion.html',1,'franky::WaypointMotion&lt; ControlSignalType, WaypointType, TargetType &gt;'],['../classfranky_1_1_waypoint_motion.html#a53c26db8057d1048efafe5a38a372f77',1,'franky::WaypointMotion::WaypointMotion()']]],
+  ['waypointmotion_12',['WaypointMotion',['../classfranky_1_1_waypoint_motion.html',1,'franky::WaypointMotion&lt; ControlSignalType, WaypointType, TargetType &gt;'],['../classfranky_1_1_waypoint_motion.html#a53c26db8057d1048efafe5a38a372f77',1,'franky::WaypointMotion::WaypointMotion()']]],
   ['waypointmotion_3c_20controlsignaltype_2c_20positionwaypoint_3c_20targettype_20_3e_2c_20targettype_20_3e_13',['WaypointMotion&lt; ControlSignalType, PositionWaypoint&lt; TargetType &gt;, TargetType &gt;',['../classfranky_1_1_waypoint_motion.html',1,'franky']]],
   ['waypointmotion_3c_20controlsignaltype_2c_20velocitywaypoint_3c_20targettype_20_3e_2c_20targettype_20_3e_14',['WaypointMotion&lt; ControlSignalType, VelocityWaypoint&lt; TargetType &gt;, TargetType &gt;',['../classfranky_1_1_waypoint_motion.html',1,'franky']]],
   ['waypointmotion_3c_20franka_3a_3acartesianpose_2c_20positionwaypoint_3c_20cartesianstate_20_3e_2c_20cartesianstate_20_3e_15',['WaypointMotion&lt; franka::CartesianPose, PositionWaypoint&lt; CartesianState &gt;, CartesianState &gt;',['../classfranky_1_1_waypoint_motion.html',1,'franky']]],

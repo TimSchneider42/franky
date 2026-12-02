@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="🧮 Geometry" href="geometry.html"><link rel="prev" title="❓ FAQ" href="../getting-started/faq.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>📚 Guide - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -388,7 +390,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="guide">
-<h1>📚 Guide<a class="headerlink" href="#guide" title="Link to this heading">¶</a></h1>
+<span id="-guide"></span><h1>📚 Guide<a class="headerlink" href="#guide" title="Link to this heading">¶</a></h1>
 <p>franky comes with both a C++ and Python API that differ only regarding real-time capability.
 We will introduce both languages next to each other.
 In your C++ project, just include <code class="docutils literal notranslate"><span class="pre">include</span> <span class="pre">&lt;franky.hpp&gt;</span></code> and link the library.
@@ -450,6 +452,10 @@ types, how to implement real-time reactions and changing waypoints in real time,
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html#initial-torque">Initial Torque</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html#safety-limits">Safety Limits</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torque-control.html#ending-the-motion">Ending the Motion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="policy-deployment.html#adjusting-the-defaults">Adjusting the defaults</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="executing-motions.html">🎬 Executing Motions</a><ul>

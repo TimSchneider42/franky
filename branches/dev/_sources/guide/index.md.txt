@@ -49,6 +49,7 @@ robot
 trajectory-control
 impedance-control
 torque-control
+policy-deployment
 executing-motions
 reactions
 realtime-motions

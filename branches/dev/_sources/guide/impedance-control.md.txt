@@ -18,6 +18,12 @@ control cycle, for example for manual guidance, teleoperation, or virtual
 fixtures. In Python, the recommended interface for these use cases is
 `JointImpedanceTracker` or `CartesianImpedanceTracker`.
 
+The Cartesian impedance controllers also implement the feature set of the
+[CRISP controllers](https://github.com/utiasDSL/crisp_controllers), such as
+operational space control and reference filtering; see
+[Operational Space Control and CRISP Features](#operational-space-control-and-crisp-features)
+and the [Deploying Learned Policies](policy-deployment.md) tutorial.
+
 When using the tracking motions directly, references and gains are updated at
 runtime through `set_reference()` and `set_gains()`, which validate their
 inputs and forward them to the control loop. The corresponding
@@ -238,6 +244,12 @@ The Cartesian impedance controller implements the full feature set of the
 learning-based policies and teleoperation. All of the following options are
 available on `CartesianImpedanceMotion`, `CartesianImpedanceTrackingMotion`,
 and `CartesianImpedanceTracker`.
+
+To get CRISP's default configuration in one call, use `CRISPTracker` (Python only).
+New to these features? The [Deploying Learned Policies](policy-deployment.md)
+tutorial introduces them step by step, and
+`crisp_tracker.py` in the [examples folder](https://github.com/TimSchneider42/franky/tree/master/examples)
+is a runnable starting point (`python examples/crisp_tracker.py --sim` runs it in franky-sim).
 
 ### Reference and state filtering
 

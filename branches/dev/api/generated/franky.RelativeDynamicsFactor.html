@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.DoubleDynamicsLimit" href="franky.DoubleDynamicsLimit.html"><link rel="prev" title="franky.Duration" href="franky.Duration.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.RelativeDynamicsFactor - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -517,12 +519,12 @@ acceleration, and jerk of a trajectory.</p>
             <ul>
 <li><a class="reference internal" href="#">franky.RelativeDynamicsFactor</a><ul>
 <li><a class="reference internal" href="#franky.RelativeDynamicsFactor"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor</span></code></a><ul>
-<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.__init__"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.MAX_DYNAMICS"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor.MAX_DYNAMICS</span></code></a></li>
-<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.acceleration"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor.acceleration</span></code></a></li>
-<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.jerk"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor.jerk</span></code></a></li>
-<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.max_dynamics"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor.max_dynamics</span></code></a></li>
-<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.velocity"><code class="docutils literal notranslate"><span class="pre">RelativeDynamicsFactor.velocity</span></code></a></li>
+<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.MAX_DYNAMICS"><code class="docutils literal notranslate"><span class="pre">MAX_DYNAMICS</span></code></a></li>
+<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.acceleration"><code class="docutils literal notranslate"><span class="pre">acceleration</span></code></a></li>
+<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.jerk"><code class="docutils literal notranslate"><span class="pre">jerk</span></code></a></li>
+<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.max_dynamics"><code class="docutils literal notranslate"><span class="pre">max_dynamics</span></code></a></li>
+<li><a class="reference internal" href="#franky.RelativeDynamicsFactor.velocity"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
 </ul>
 </li>
 </ul>

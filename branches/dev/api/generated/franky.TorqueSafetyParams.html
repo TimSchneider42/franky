@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.TorqueStopMotion" href="franky.TorqueStopMotion.html"><link rel="prev" title="franky.FrictionCompensationParams" href="franky.FrictionCompensationParams.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.TorqueSafetyParams - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -502,14 +504,14 @@
             <ul>
 <li><a class="reference internal" href="#">franky.TorqueSafetyParams</a><ul>
 <li><a class="reference internal" href="#franky.TorqueSafetyParams"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams</span></code></a><ul>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.__init__"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_activation_distance"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.joint_limit_activation_distance</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_damping"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.joint_limit_damping</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_max_torque"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.joint_limit_max_torque</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_stiffness"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.joint_limit_stiffness</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.lower_joint_limits"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.lower_joint_limits</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.max_delta_tau"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.max_delta_tau</span></code></a></li>
-<li><a class="reference internal" href="#franky.TorqueSafetyParams.upper_joint_limits"><code class="docutils literal notranslate"><span class="pre">TorqueSafetyParams.upper_joint_limits</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_activation_distance"><code class="docutils literal notranslate"><span class="pre">joint_limit_activation_distance</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_damping"><code class="docutils literal notranslate"><span class="pre">joint_limit_damping</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_max_torque"><code class="docutils literal notranslate"><span class="pre">joint_limit_max_torque</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.joint_limit_stiffness"><code class="docutils literal notranslate"><span class="pre">joint_limit_stiffness</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.lower_joint_limits"><code class="docutils literal notranslate"><span class="pre">lower_joint_limits</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.max_delta_tau"><code class="docutils literal notranslate"><span class="pre">max_delta_tau</span></code></a></li>
+<li><a class="reference internal" href="#franky.TorqueSafetyParams.upper_joint_limits"><code class="docutils literal notranslate"><span class="pre">upper_joint_limits</span></code></a></li>
 </ul>
 </li>
 </ul>

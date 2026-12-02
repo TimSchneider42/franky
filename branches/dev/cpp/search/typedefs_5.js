@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['nullspacetask_0',['NullspaceTask',['../namespacefranky.html#a50cb5a747fda255131c0db7bbec58c7c',1,'franky']]]
+  ['nullspacetask_0',['NullspaceTask',['../namespacefranky.html#a579733e1097eceb87839119f2924705e',1,'franky']]]
 ];

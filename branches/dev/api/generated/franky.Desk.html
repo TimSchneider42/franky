@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.DeskWebSession" href="franky.DeskWebSession.html"><link rel="prev" title="franky.BoolFuture" href="franky.BoolFuture.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.Desk - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -715,38 +717,38 @@ on the robot within the timeout.</p></li>
             <ul>
 <li><a class="reference internal" href="#">franky.Desk</a><ul>
 <li><a class="reference internal" href="#franky.Desk"><code class="docutils literal notranslate"><span class="pre">Desk</span></code></a><ul>
-<li><a class="reference internal" href="#franky.Desk.__init__"><code class="docutils literal notranslate"><span class="pre">Desk.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.close"><code class="docutils literal notranslate"><span class="pre">Desk.close()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.disable_fci"><code class="docutils literal notranslate"><span class="pre">Desk.disable_fci()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.enable_fci"><code class="docutils literal notranslate"><span class="pre">Desk.enable_fci()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.execute_self_test"><code class="docutils literal notranslate"><span class="pre">Desk.execute_self_test()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.get_fci_status"><code class="docutils literal notranslate"><span class="pre">Desk.get_fci_status()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.get_recovery_status"><code class="docutils literal notranslate"><span class="pre">Desk.get_recovery_status()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.lock_brakes"><code class="docutils literal notranslate"><span class="pre">Desk.lock_brakes()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.open"><code class="docutils literal notranslate"><span class="pre">Desk.open()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.poll_buttons"><code class="docutils literal notranslate"><span class="pre">Desk.poll_buttons()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.reboot"><code class="docutils literal notranslate"><span class="pre">Desk.reboot()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.recover"><code class="docutils literal notranslate"><span class="pre">Desk.recover()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.release_control"><code class="docutils literal notranslate"><span class="pre">Desk.release_control()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.send_api_request"><code class="docutils literal notranslate"><span class="pre">Desk.send_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.send_control_api_request"><code class="docutils literal notranslate"><span class="pre">Desk.send_control_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.send_raw_api_request"><code class="docutils literal notranslate"><span class="pre">Desk.send_raw_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.send_raw_control_api_request"><code class="docutils literal notranslate"><span class="pre">Desk.send_raw_control_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.set_mode_execution"><code class="docutils literal notranslate"><span class="pre">Desk.set_mode_execution()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.shutdown"><code class="docutils literal notranslate"><span class="pre">Desk.shutdown()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.take_control"><code class="docutils literal notranslate"><span class="pre">Desk.take_control()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.unlock_brakes"><code class="docutils literal notranslate"><span class="pre">Desk.unlock_brakes()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.brake_state"><code class="docutils literal notranslate"><span class="pre">Desk.brake_state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.client"><code class="docutils literal notranslate"><span class="pre">Desk.client</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.control_token"><code class="docutils literal notranslate"><span class="pre">Desk.control_token</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.control_token_id"><code class="docutils literal notranslate"><span class="pre">Desk.control_token_id</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.has_control"><code class="docutils literal notranslate"><span class="pre">Desk.has_control</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.hostname"><code class="docutils literal notranslate"><span class="pre">Desk.hostname</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.is_open"><code class="docutils literal notranslate"><span class="pre">Desk.is_open</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.operating_mode"><code class="docutils literal notranslate"><span class="pre">Desk.operating_mode</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.password"><code class="docutils literal notranslate"><span class="pre">Desk.password</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.system_status"><code class="docutils literal notranslate"><span class="pre">Desk.system_status</span></code></a></li>
-<li><a class="reference internal" href="#franky.Desk.username"><code class="docutils literal notranslate"><span class="pre">Desk.username</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.close"><code class="docutils literal notranslate"><span class="pre">close()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.disable_fci"><code class="docutils literal notranslate"><span class="pre">disable_fci()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.enable_fci"><code class="docutils literal notranslate"><span class="pre">enable_fci()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.execute_self_test"><code class="docutils literal notranslate"><span class="pre">execute_self_test()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.get_fci_status"><code class="docutils literal notranslate"><span class="pre">get_fci_status()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.get_recovery_status"><code class="docutils literal notranslate"><span class="pre">get_recovery_status()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.lock_brakes"><code class="docutils literal notranslate"><span class="pre">lock_brakes()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.open"><code class="docutils literal notranslate"><span class="pre">open()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.poll_buttons"><code class="docutils literal notranslate"><span class="pre">poll_buttons()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.reboot"><code class="docutils literal notranslate"><span class="pre">reboot()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.recover"><code class="docutils literal notranslate"><span class="pre">recover()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.release_control"><code class="docutils literal notranslate"><span class="pre">release_control()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.send_api_request"><code class="docutils literal notranslate"><span class="pre">send_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.send_control_api_request"><code class="docutils literal notranslate"><span class="pre">send_control_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.send_raw_api_request"><code class="docutils literal notranslate"><span class="pre">send_raw_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.send_raw_control_api_request"><code class="docutils literal notranslate"><span class="pre">send_raw_control_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.set_mode_execution"><code class="docutils literal notranslate"><span class="pre">set_mode_execution()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.shutdown"><code class="docutils literal notranslate"><span class="pre">shutdown()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.take_control"><code class="docutils literal notranslate"><span class="pre">take_control()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.unlock_brakes"><code class="docutils literal notranslate"><span class="pre">unlock_brakes()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.brake_state"><code class="docutils literal notranslate"><span class="pre">brake_state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.client"><code class="docutils literal notranslate"><span class="pre">client</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.control_token"><code class="docutils literal notranslate"><span class="pre">control_token</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.control_token_id"><code class="docutils literal notranslate"><span class="pre">control_token_id</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.has_control"><code class="docutils literal notranslate"><span class="pre">has_control</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.hostname"><code class="docutils literal notranslate"><span class="pre">hostname</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.is_open"><code class="docutils literal notranslate"><span class="pre">is_open</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.operating_mode"><code class="docutils literal notranslate"><span class="pre">operating_mode</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.password"><code class="docutils literal notranslate"><span class="pre">password</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.system_status"><code class="docutils literal notranslate"><span class="pre">system_status</span></code></a></li>
+<li><a class="reference internal" href="#franky.Desk.username"><code class="docutils literal notranslate"><span class="pre">username</span></code></a></li>
 </ul>
 </li>
 </ul>

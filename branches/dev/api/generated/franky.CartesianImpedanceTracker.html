@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.CRITICAL" href="franky.CRITICAL.html"><link rel="prev" title="franky.CartesianImpedanceTrackingMotion" href="franky.CartesianImpedanceTrackingMotion.html">
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.CRISPTracker" href="franky.CRISPTracker.html"><link rel="prev" title="franky.CartesianImpedanceTrackingMotion" href="franky.CartesianImpedanceTrackingMotion.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.CartesianImpedanceTracker - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -528,12 +530,12 @@ overran its period shows up as a timestep larger than <code class="docutils lite
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="franky.CRITICAL.html">
+          <a class="next-page" href="franky.CRISPTracker.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">franky.CRITICAL</div>
+                <div class="title">franky.CRISPTracker</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -580,19 +582,19 @@ overran its period shows up as a timestep larger than <code class="docutils lite
             <ul>
 <li><a class="reference internal" href="#">franky.CartesianImpedanceTracker</a><ul>
 <li><a class="reference internal" href="#franky.CartesianImpedanceTracker"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker</span></code></a><ul>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.__init__"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.set_gains"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.set_gains()</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.set_target"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.set_target()</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.stop"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.stop()</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.tick"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.tick()</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.current_pose"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.current_pose</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.dt"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.dt</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.elapsed_time"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.elapsed_time</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.is_running"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.is_running</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.motion"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.motion</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.period"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.period</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.state"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.state</span></code></a></li>
-<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.tick_count"><code class="docutils literal notranslate"><span class="pre">CartesianImpedanceTracker.tick_count</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.set_gains"><code class="docutils literal notranslate"><span class="pre">set_gains()</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.set_target"><code class="docutils literal notranslate"><span class="pre">set_target()</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.stop"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.tick"><code class="docutils literal notranslate"><span class="pre">tick()</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.current_pose"><code class="docutils literal notranslate"><span class="pre">current_pose</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.dt"><code class="docutils literal notranslate"><span class="pre">dt</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.elapsed_time"><code class="docutils literal notranslate"><span class="pre">elapsed_time</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.is_running"><code class="docutils literal notranslate"><span class="pre">is_running</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.motion"><code class="docutils literal notranslate"><span class="pre">motion</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.period"><code class="docutils literal notranslate"><span class="pre">period</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li><a class="reference internal" href="#franky.CartesianImpedanceTracker.tick_count"><code class="docutils literal notranslate"><span class="pre">tick_count</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.BaseDesk" href="franky.BaseDesk.html"><link rel="prev" title="franky.Desk" href="franky.Desk.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>franky.DeskWebSession - franky 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
@@ -213,6 +213,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
@@ -696,35 +698,35 @@ on the robot within the timeout.</p></li>
             <ul>
 <li><a class="reference internal" href="#">franky.DeskWebSession</a><ul>
 <li><a class="reference internal" href="#franky.DeskWebSession"><code class="docutils literal notranslate"><span class="pre">DeskWebSession</span></code></a><ul>
-<li><a class="reference internal" href="#franky.DeskWebSession.__init__"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.close"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.close()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.enable_fci"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.enable_fci()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.execute_self_test"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.execute_self_test()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.lock_brakes"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.lock_brakes()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.open"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.open()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.poll_buttons"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.poll_buttons()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.release_control"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.release_control()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.send_api_request"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.send_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.send_control_api_request"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.send_control_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.send_raw_api_request"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.send_raw_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.send_raw_control_api_request"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.send_raw_control_api_request()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.set_mode_execution"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.set_mode_execution()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.set_mode_programming"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.set_mode_programming()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.start_task"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.start_task()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.take_control"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.take_control()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.unlock_brakes"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.unlock_brakes()</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.brake_state"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.brake_state</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.client"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.client</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.control_token"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.control_token</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.control_token_id"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.control_token_id</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.has_control"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.has_control</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.hostname"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.hostname</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.is_open"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.is_open</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.operating_mode"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.operating_mode</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.password"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.password</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.system_status"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.system_status</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.token"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.token</span></code></a></li>
-<li><a class="reference internal" href="#franky.DeskWebSession.username"><code class="docutils literal notranslate"><span class="pre">DeskWebSession.username</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.close"><code class="docutils literal notranslate"><span class="pre">close()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.enable_fci"><code class="docutils literal notranslate"><span class="pre">enable_fci()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.execute_self_test"><code class="docutils literal notranslate"><span class="pre">execute_self_test()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.lock_brakes"><code class="docutils literal notranslate"><span class="pre">lock_brakes()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.open"><code class="docutils literal notranslate"><span class="pre">open()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.poll_buttons"><code class="docutils literal notranslate"><span class="pre">poll_buttons()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.release_control"><code class="docutils literal notranslate"><span class="pre">release_control()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.send_api_request"><code class="docutils literal notranslate"><span class="pre">send_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.send_control_api_request"><code class="docutils literal notranslate"><span class="pre">send_control_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.send_raw_api_request"><code class="docutils literal notranslate"><span class="pre">send_raw_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.send_raw_control_api_request"><code class="docutils literal notranslate"><span class="pre">send_raw_control_api_request()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.set_mode_execution"><code class="docutils literal notranslate"><span class="pre">set_mode_execution()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.set_mode_programming"><code class="docutils literal notranslate"><span class="pre">set_mode_programming()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.start_task"><code class="docutils literal notranslate"><span class="pre">start_task()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.take_control"><code class="docutils literal notranslate"><span class="pre">take_control()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.unlock_brakes"><code class="docutils literal notranslate"><span class="pre">unlock_brakes()</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.brake_state"><code class="docutils literal notranslate"><span class="pre">brake_state</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.client"><code class="docutils literal notranslate"><span class="pre">client</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.control_token"><code class="docutils literal notranslate"><span class="pre">control_token</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.control_token_id"><code class="docutils literal notranslate"><span class="pre">control_token_id</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.has_control"><code class="docutils literal notranslate"><span class="pre">has_control</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.hostname"><code class="docutils literal notranslate"><span class="pre">hostname</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.is_open"><code class="docutils literal notranslate"><span class="pre">is_open</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.operating_mode"><code class="docutils literal notranslate"><span class="pre">operating_mode</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.password"><code class="docutils literal notranslate"><span class="pre">password</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.system_status"><code class="docutils literal notranslate"><span class="pre">system_status</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.token"><code class="docutils literal notranslate"><span class="pre">token</span></code></a></li>
+<li><a class="reference internal" href="#franky.DeskWebSession.username"><code class="docutils literal notranslate"><span class="pre">username</span></code></a></li>
 </ul>
 </li>
 </ul>
