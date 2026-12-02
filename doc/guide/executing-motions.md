@@ -5,6 +5,8 @@
 Every motion and waypoint type allows for adapting the dynamics (velocity, acceleration, and jerk) by setting the respective
 `relative_dynamics_factor` parameter.
 This parameter can also be set for the robot globally, as shown below, or in the `robot.move` command.
+The global factor defaults to 0.05, so that new code starts slowly.
+Impedance and torque control motions are not affected by relative dynamics factors.
 Crucially, relative dynamics factors on different layers (robot, move command, and motion) do not override each other
 but rather get multiplied.
 Hence, a relative dynamics factor on a motion can only reduce the dynamics of the robot and never increase them.
@@ -21,8 +23,8 @@ Other motions with it are likely to lead to a discontinuity error and might be d
 The real robot can be moved by applying a motion to the robot using `move`:
 
 ```python
-# Before moving the robot, set an appropriate dynamics factor. We start small:
-robot.relative_dynamics_factor = 0.05
+# The robot's dynamics factor defaults to 0.05. Once your code works, you can raise it:
+robot.relative_dynamics_factor = 0.2
 # or alternatively, to control the scaling of velocity, acceleration, and jerk limits
 # separately:
 robot.relative_dynamics_factor = RelativeDynamicsFactor(0.05, 0.1, 0.15)

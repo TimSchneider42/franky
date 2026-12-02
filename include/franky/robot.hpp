@@ -66,9 +66,9 @@ class Robot : public franka::Robot {
      * @brief Relative dynamics factor for the robot.
      *
      * The maximum velocity, acceleration and jerk of the robot are scaled by
-     * the factors specified here.
+     * the factors specified here. Defaults to 0.05, so that new code starts slowly.
      */
-    RelativeDynamicsFactor relative_dynamics_factor{1.0};
+    RelativeDynamicsFactor relative_dynamics_factor{0.05};
 
     /**
      * @brief Default torque threshold for collision behavior.

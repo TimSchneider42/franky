@@ -5973,7 +5973,8 @@ See libfranka documentation for details.)doc";
 static const char *mkd_doc_franky_Robot_Params_relative_dynamics_factor =
     R"doc(Relative dynamics factor for the robot.
 
-The maximum velocity, acceleration and jerk of the robot are scaled by the factors specified here.)doc";
+The maximum velocity, acceleration and jerk of the robot are scaled by the factors specified here.
+Defaults to 0.05, so that new code starts slowly.)doc";
 
 static const char *mkd_doc_franky_Robot_Robot =
     R"doc(Args:

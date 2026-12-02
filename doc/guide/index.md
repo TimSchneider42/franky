@@ -13,7 +13,7 @@ using namespace franky;
 // Connect to the robot with the FCI IP address
 Robot robot("10.90.90.1");
 
-// Reduce velocity and acceleration of the robot
+// Limit velocity, acceleration, and jerk to 5% (the default)
 robot.setRelativeDynamicsFactor(0.05);
 
 // Move the end-effector 20cm in positive x-direction

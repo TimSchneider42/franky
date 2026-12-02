@@ -209,7 +209,8 @@ void bind_robot(py::module &m) {
 Args:
     fci_hostname: The hostname or IP address of the robot.
     relative_dynamics_factor: Global relative dynamics factor. The maximum velocity,
-                              acceleration, and jerk of the robot are scaled by this factor.
+                              acceleration, and jerk of trajectory motions are scaled by this
+                              factor. Defaults to 0.05, so that new code starts slowly.
     default_torque_threshold: Default torque threshold for the collision behavior [Nm].
     default_force_threshold: Default force threshold for the collision behavior [N].
     controller_mode: Default controller mode. See the libfranka documentation for details.
@@ -220,7 +221,7 @@ Args:
     kalman_control_adaptation_rate: Rate of adaptation of the estimated robot state to the
                                     desired robot state.)doc",
           "fci_hostname"_a,
-          "relative_dynamics_factor"_a = 1.0,
+          "relative_dynamics_factor"_a = 0.05,
           "default_torque_threshold"_a = 20.0,
           "default_force_threshold"_a = 30.0,
           py::arg_v(
