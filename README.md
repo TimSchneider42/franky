@@ -28,10 +28,10 @@
 
 Got a trained policy or a teleoperation device? Stream its targets to a real Franka robot straight from Python: no ROS,
 no real-time programming, just `pip install`.
-franky ships a compliant controller configured like the
-[CRISP controllers](https://github.com/utiasDSL/crisp_controllers) for learned policies and teleoperation, smooth
-time-optimal trajectories via [Ruckig](https://github.com/pantor/ruckig) for everything else, and full access to
-[libfranka](https://frankarobotics.github.io/docs/doc/libfranka/docs/index.html) from Python and C++.
+franky ships compliant [CRISP](https://github.com/utiasDSL/crisp_controllers)-style controllers for your policies
+and time-optimal [Ruckig](https://github.com/pantor/ruckig) trajectories for everything else.
+Under the hood, it exposes all of [libfranka](https://frankarobotics.github.io/docs/doc/libfranka/docs/index.html)
+in Python and C++.
 No robot at hand? Try everything in [simulation](https://timschneider42.github.io/franky/guide/simulation.html) first.
 
 ## 📖 Quickstart
