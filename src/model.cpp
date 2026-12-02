@@ -70,9 +70,8 @@ Vector7d Model::gravity(const RobotState &state) const {
 #ifdef FRANKA_0_9
   return gravity(state, state.O_ddP_O);
 #else
-  franka::RobotState franka_robot_state;
-  franka_robot_state.q = toStdD<7>(state.q);
-  return toEigenD(model_.gravity(franka_robot_state));
+  // libfranka < 0.9 has no O_ddP_O
+  return gravity(state, {0., 0., -9.81});
 #endif
 }
 
