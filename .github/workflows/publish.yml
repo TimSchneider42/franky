@@ -76,3 +76,10 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/simple_index.yml
+
+  zenodo:
+    needs: publish
+    uses: ./.github/workflows/zenodo.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit

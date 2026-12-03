@@ -1,0 +1,36 @@
+name: Archive on Zenodo
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v2.1.0"
+        type: string
+        required: true
+
+jobs:
+  zenodo:
+    runs-on: ubuntu-latest
+    environment: zenodo
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Upload to Zenodo
+        env:
+          TAG: ${{ inputs.tag }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_RECORD_ID: ${{ vars.ZENODO_RECORD_ID }}
+        run: |
+          pip install requests
+          curl -sSfL -o source.zip "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${TAG}.zip"
+          python tools/zenodo_release.py --tag "$TAG" --archive source.zip
