@@ -93,3 +93,26 @@ urdf_model = robot.model_urdf
 
 For a full list of state-related features, check the {py:class}`franky.Robot`
 and {py:class}`franky.Model` API documentation.
+
+## End-Effector and Stiffness Frames
+
+When you mount a different tool, set the end-effector frame EE relative to the nominal end-effector frame NE (the end
+effector configured in Desk) with `set_ee`. End-effector poses, such as `O_T_EE` and the targets of Cartesian motions,
+then refer to the new frame. `set_k` sets the stiffness frame K relative to EE, which libfranka uses for Cartesian
+impedance control and for measuring and applying forces.
+
+```python
+from franky import *
+
+robot = Robot("10.90.90.1")
+
+# Move the end-effector frame 5 cm further along the z-axis of NE
+robot.set_ee(Affine([0.0, 0.0, 0.05]))
+# Put the stiffness frame 2 cm in front of the end effector
+robot.set_k(Affine([0.0, 0.0, 0.02]))
+
+print(robot.state.NE_T_EE, robot.state.EE_T_K)
+```
+
+Both methods also accept the transformation as a flat list of 16 values, like libfranka does. This list holds the 4x4
+matrix in column-major order (e.g., `matrix.T.flatten()` for a NumPy matrix), so passing an `Affine` is less error-prone.

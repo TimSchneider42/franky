@@ -1134,3 +1134,67 @@ def test_motion_reuse_raises():
                 [franky.JointWaypoint([0.0, 0.0, 0.0, -1.57, 0.0, 1.57, 0.785])]
             )
         )
+
+
+# ---------------------------------------------------------------------------
+# Test 11 – End-effector and stiffness frames from Affine
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.timeout(20)
+def test_set_ee_and_k_from_affine():
+    """
+    set_ee and set_k accept a franky.Affine and send it in the column-major
+    layout libfranka expects. The robot state must report the same frames, and
+    the end-effector pose must move accordingly. The flat-array overloads keep
+    working.
+    """
+    # Rotation and translation are both non-trivial, so a row-/column-major mix-up shows.
+    ne_t_ee = franky.Affine(
+        [0.01, -0.02, 0.15], [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]
+    )
+    ee_t_k = franky.Affine(
+        [0.0, 0.03, 0.05], [np.sin(np.pi / 12), 0.0, 0.0, np.cos(np.pi / 12)]
+    )
+
+    def ee_frame(state):
+        # libfranka < 0.8 has no NE frame and sets F_T_EE directly.
+        return state.NE_T_EE if hasattr(state, "NE_T_EE") else state.F_T_EE
+
+    def wait_for_frames(robot, ee, k, timeout=1.0):
+        # State packets sent before the set_* commands were handled may still be queued.
+        deadline = time.monotonic() + timeout
+        while True:
+            state = robot.state
+            if (
+                np.allclose(ee_frame(state).matrix, ee, atol=1e-9)
+                and np.allclose(state.EE_T_K.matrix, k, atol=1e-9)
+            ) or time.monotonic() > deadline:
+                return state
+            time.sleep(0.01)
+
+    with sim_server_context() as robot_server:
+        robot = make_robot(robot_server.hostname)
+
+        state = robot.state
+        o_t_ee_before = robot.current_pose.end_effector_pose
+        ee_t_ee_new = ee_frame(state).inverse * ne_t_ee
+
+        robot.set_ee(ne_t_ee)
+        robot.set_k(ee_t_k)
+
+        state = wait_for_frames(robot, ne_t_ee.matrix, ee_t_k.matrix)
+        np.testing.assert_allclose(ee_frame(state).matrix, ne_t_ee.matrix, atol=1e-9)
+        np.testing.assert_allclose(state.EE_T_K.matrix, ee_t_k.matrix, atol=1e-9)
+        np.testing.assert_allclose(
+            robot.current_pose.end_effector_pose.matrix,
+            (o_t_ee_before * ee_t_ee_new).matrix,
+            atol=1e-3,
+        )
+
+        # The flat-array overloads take the column-major matrix and stay available.
+        robot.set_ee(list(np.eye(4).flatten(order="F")))
+        robot.set_k(list(ne_t_ee.matrix.flatten(order="F")))
+        state = wait_for_frames(robot, np.eye(4), ne_t_ee.matrix)
+        np.testing.assert_allclose(ee_frame(state).matrix, np.eye(4), atol=1e-9)
+        np.testing.assert_allclose(state.EE_T_K.matrix, ne_t_ee.matrix, atol=1e-9)

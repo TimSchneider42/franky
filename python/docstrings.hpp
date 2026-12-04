@@ -36,8 +36,6 @@ control process of a Robot.
 hint: To create an ActiveControlBase, see franka::ActiveTorqueControl or
 franka::ActiveMotionGenerator)doc";
 
-static const char *mkd_doc_franka_ActiveControlBase_2 = R"doc()doc";
-
 static const char *mkd_doc_franka_ActiveControlBase_ActiveControlBase = R"doc()doc";
 
 static const char *mkd_doc_franka_ActiveControlBase_readOnce =
@@ -1275,8 +1273,6 @@ Returns:
 
 static const char *mkd_doc_franka_Model = R"doc(Calculates poses of joints and dynamic properties of the robot.)doc";
 
-static const char *mkd_doc_franka_Model_2 = R"doc()doc";
-
 static const char *mkd_doc_franka_ModelException =
     R"doc(ModelException is thrown if an error occurs when loading the model library.)doc";
 
@@ -1856,21 +1852,38 @@ static const char *mkd_doc_franka_RobotState_accelerometer_top =
 PCB of Joint 1 through Joint 6 (no accelerometers in the last joint). Unit: :math:`[\frac{m}{s^2}]`)doc";
 
 static const char *mkd_doc_franka_RobotState_cartesian_collision =
-    R"doc(Indicates which contact level is activated in which Cartesian dimension :math:`(x,y,z,R,P,Y)`. After
-contact disappears, the value stays the same until a reset command is sent.
+    R"doc(Indicates whether a collision is reported for each Cartesian dimension :math:`(x,y,z,R,P,Y)`.
+
+The signal is derived from the estimated external wrench and the upper force threshold configured
+with Robot::setCollisionBehavior. Unlike contact, collision is a latching
+signal: it remains non-zero even after the external wrench drops, until the error is
+explicitly cleared via automaticErrorRecovery().
+
+A collision triggers a reflex stop; while the reflex is active, the robot enters RobotMode::kReflex.
+
+Values: 0.0 = no collision, non-zero = collision detected (latched).
 
 See also:
-    Robot::setCollisionBehavior for setting sensitivity values.
+    Robot::setCollisionBehavior for configuring collision thresholds.
 
 See also:
-    Robot::automaticErrorRecovery for performing a reset after a collision.)doc";
+    Robot::automaticErrorRecovery for clearing the collision state.
+
+See also:
+    RobotState::O_F_ext_hat_K for the underlying wrench estimate.)doc";
 
 static const char *mkd_doc_franka_RobotState_cartesian_contact =
-    R"doc(Indicates which contact level is activated in which Cartesian dimension :math:`(x,y,z,R,P,Y)`. After
-contact disappears, the value turns to zero.
+    R"doc(Indicates whether contact is reported for each Cartesian dimension :math:`(x,y,z,R,P,Y)`.
+
+The signal is derived from the estimated external wrench and the lower force threshold configured
+with Robot::setCollisionBehavior. The value is 0.0 when no contact is reported and non-zero while
+contact is active. It returns to zero automatically once contact is no longer detected.
 
 See also:
-    Robot::setCollisionBehavior for setting sensitivity values.)doc";
+    Robot::setCollisionBehavior for configuring contact thresholds.
+
+See also:
+    RobotState::O_F_ext_hat_K for the underlying wrench estimate.)doc";
 
 static const char *mkd_doc_franka_RobotState_control_command_success_rate =
     R"doc(Percentage of the last 100 control commands that were successfully received by the robot.
@@ -1943,21 +1956,38 @@ The values of the array are:
 Documentation.)doc";
 
 static const char *mkd_doc_franka_RobotState_joint_collision =
-    R"doc(Indicates which contact level is activated in which joint. After contact disappears, the value stays
-the same until a reset command is sent.
+    R"doc(Indicates whether a collision is reported for each joint.
+
+The signal is derived from the estimated external joint torque and the upper torque threshold
+configured with Robot::setCollisionBehavior. Unlike contact, collision is a latching signal: it
+remains non-zero even after the external torque drops, until the error is explicitly cleared via
+automaticErrorRecovery().
+
+A collision triggers a reflex stop; while the reflex is active, the robot enters RobotMode::kReflex.
+
+Values: 0.0 = no collision, non-zero = collision detected (latched).
 
 See also:
-    Robot::setCollisionBehavior for setting sensitivity values.
+    Robot::setCollisionBehavior for configuring collision thresholds.
 
 See also:
-    Robot::automaticErrorRecovery for performing a reset after a collision.)doc";
+    Robot::automaticErrorRecovery for clearing the collision state.
+
+See also:
+    RobotState::tau_ext_hat_filtered for the underlying torque estimate.)doc";
 
 static const char *mkd_doc_franka_RobotState_joint_contact =
-    R"doc(Indicates which contact level is activated in which joint. After contact disappears, value turns to
-zero.
+    R"doc(Indicates whether contact is reported for each joint.
+
+The signal is derived from the estimated external joint torque and the lower torque threshold
+configured with Robot::setCollisionBehavior. The value is 0.0 when no contact is reported and non-
+zero while contact is active. It returns to zero automatically once contact is no longer detected.
 
 See also:
-    Robot::setCollisionBehavior for setting sensitivity values.)doc";
+    Robot::setCollisionBehavior for configuring contact thresholds.
+
+See also:
+    RobotState::tau_ext_hat_filtered for the underlying torque estimate.)doc";
 
 static const char *mkd_doc_franka_RobotState_last_motion_errors =
     R"doc(Contains the errors that aborted the previous motion.)doc";
@@ -2438,44 +2468,74 @@ Raises:
 )doc";
 
 static const char *mkd_doc_franka_Robot_setCollisionBehavior =
-    R"doc(Changes the collision behavior.
+    R"doc(Configures the contact and collision detection thresholds.
 
-Set separate torque and force boundaries for acceleration/deceleration and constant velocity
-movement phases.
+The robot continuously monitors the estimated external joint torques (:math:`\hat{\tau}_{ext}`) and
+the estimated external wrench (:math:`\hat{F}_{ext}`) and compares them against two configurable
+threshold levels:
 
-Forces or torques between lower and upper threshold are shown as contacts in the RobotState. Forces
-or torques above the upper threshold are registered as collision and cause the robot to stop moving.
+- **Lower threshold (contact):** When the estimate crosses the lower threshold, a contact is
+  reported in RobotState::joint_contact / RobotState::cartesian_contact. The robot continues moving
+  normally. The signal resets automatically when the estimated external load drops back below the
+  threshold.
+
+- **Upper threshold (collision):** When the estimate crosses the upper threshold, a collision is
+  detected. The robot triggers a reflex stop and enters RobotMode::kReflex. The collision signal
+  latches until explicitly cleared via automaticErrorRecovery().
+
+This overload allows setting separate threshold values for two motion phases:
+
+- **Acceleration thresholds:** Active during acceleration and deceleration phases. Typically set
+  higher because the external torque/force estimates are less accurate during dynamic motion due to
+  model inaccuracies amplified by inertial forces.
+
+- **Nominal thresholds:** Active during constant-velocity motion. Can be set tighter for more
+  sensitive detection, since the estimates are more reliable at steady state.
 
 Args:
-    lower_torque_thresholds_acceleration: Contact torque thresholds during
-                                               acceleration/deceleration for each joint in
-                                               :math:`[Nm]`.
-    upper_torque_thresholds_acceleration: Collision torque thresholds during
-                                               acceleration/deceleration for each joint in
-                                               :math:`[Nm]`.
-    lower_torque_thresholds_nominal: Contact torque thresholds for each joint in :math:`[Nm]`.
-    upper_torque_thresholds_nominal: Collision torque thresholds for each joint in
-                                          :math:`[Nm]`.
-    lower_force_thresholds_acceleration: Contact force thresholds during
-                                              acceleration/deceleration for :math:`(x,y,z,R,P,Y)` in
-                                              :math:`[N]`.
-    upper_force_thresholds_acceleration: Collision force thresholds during
-                                              acceleration/deceleration for :math:`(x,y,z,R,P,Y)` in
-                                              :math:`[N]`.
-    lower_force_thresholds_nominal: Contact force thresholds for :math:`(x,y,z,R,P,Y)` in
-                                         :math:`[N]`.
-    upper_force_thresholds_nominal: Collision force thresholds for :math:`(x,y,z,R,P,Y)` in
-                                         :math:`[N]`.
+    lower_torque_thresholds_acceleration: Contact torque threshold per joint during
+                                               acceleration/deceleration. Unit: :math:`[Nm]`. Range:
+                                               :math:`[0, \infty)`.
+    upper_torque_thresholds_acceleration: Collision torque threshold per joint during
+                                               acceleration/deceleration. Unit: :math:`[Nm]`. Range:
+                                               :math:`[0, \infty)`.
+    lower_torque_thresholds_nominal: Contact torque threshold per joint during constant-
+                                          velocity motion. Unit: :math:`[Nm]`. Range: :math:`[0,
+                                          \infty)`.
+    upper_torque_thresholds_nominal: Collision torque threshold per joint during constant-
+                                          velocity motion. Unit: :math:`[Nm]`. Range: :math:`[0,
+                                          \infty)`.
+    lower_force_thresholds_acceleration: Contact wrench threshold per Cartesian axis
+                                              :math:`(x,y,z,R,P,Y)` during
+                                              acceleration/deceleration. Unit:
+                                              :math:`[N,N,N,Nm,Nm,Nm]`. Range: :math:`[0, \infty)`.
+    upper_force_thresholds_acceleration: Collision wrench threshold per Cartesian axis
+                                              :math:`(x,y,z,R,P,Y)` during
+                                              acceleration/deceleration. Unit:
+                                              :math:`[N,N,N,Nm,Nm,Nm]`. Range: :math:`[0, \infty)`.
+    lower_force_thresholds_nominal: Contact wrench threshold per Cartesian axis
+                                         :math:`(x,y,z,R,P,Y)` during constant-velocity motion.
+                                         Unit: :math:`[N,N,N,Nm,Nm,Nm]`. Range: :math:`[0, \infty)`.
+    upper_force_thresholds_nominal: Collision wrench threshold per Cartesian axis
+                                         :math:`(x,y,z,R,P,Y)` during constant-velocity motion.
+                                         Unit: :math:`[N,N,N,Nm,Nm,Nm]`. Range: :math:`[0, \infty)`.
 
 Raises:
     CommandException: if the Control reports an error.
     NetworkException: if the connection is lost, e.g. after a timeout.
 
-See also:
-    RobotState::cartesian_contact
+Note:
+    The default thresholds are very high (effectively disabling detection). If you expect
+    environmental interaction (grasping, pushing against surfaces), tune the thresholds by observing
+    RobotState::tau_ext_hat_filtered and RobotState::O_F_ext_hat_K during your application. Set
+    thresholds above the expected interaction forces but below what constitutes an unexpected
+    collision.
 
-See also:
-    RobotState::cartesian_collision
+Note:
+    Thresholds persist across control loops and connections — they are only reset on robot reboot.
+    Calling this function once is sufficient; you do not need to re-send thresholds before each
+    control() call. During guiding mode, thresholds are temporarily raised internally and restored
+    to your configured values when guiding ends.
 
 See also:
     RobotState::joint_contact
@@ -2484,35 +2544,50 @@ See also:
     RobotState::joint_collision
 
 See also:
-    Robot::automaticErrorRecovery for performing a reset after a collision.
+    RobotState::cartesian_contact
+
+See also:
+    RobotState::cartesian_collision
+
+See also:
+    RobotState::tau_ext_hat_filtered
+
+See also:
+    RobotState::O_F_ext_hat_K
+
+See also:
+    Robot::automaticErrorRecovery for clearing a collision state.
 
 )doc";
 
 static const char *mkd_doc_franka_Robot_setCollisionBehavior_2 =
-    R"doc(Changes the collision behavior.
+    R"doc(Configures the contact and collision detection thresholds.
 
-Set common torque and force boundaries for acceleration/deceleration and constant velocity movement
-phases.
+Convenience overload that applies the same thresholds to both acceleration/deceleration and
+constant-velocity motion phases. Use the 8-parameter overload if you need different sensitivity
+during dynamic vs. steady-state motion.
 
-Forces or torques between lower and upper threshold are shown as contacts in the RobotState. Forces
-or torques above the upper threshold are registered as collision and cause the robot to stop moving.
+- **Lower threshold → contact:** reported in RobotState, robot continues moving, auto-resets. -
+  **Upper threshold → collision:** triggers reflex (robot stops), latches until recovery.
 
 Args:
-    lower_torque_thresholds: Contact torque thresholds for each joint in :math:`[Nm]`.
-    upper_torque_thresholds: Collision torque thresholds for each joint in :math:`[Nm]`.
-    lower_force_thresholds: Contact force thresholds for :math:`(x,y,z,R,P,Y)` in :math:`[N]`.
-    upper_force_thresholds: Collision force thresholds for :math:`(x,y,z,R,P,Y)` in
-                                 :math:`[N]`.
+    lower_torque_thresholds: Contact torque threshold per joint. Unit: :math:`[Nm]`. Range:
+                                  :math:`[0, \infty)`.
+    upper_torque_thresholds: Collision torque threshold per joint. Unit: :math:`[Nm]`. Range:
+                                  :math:`[0, \infty)`.
+    lower_force_thresholds: Contact wrench threshold per Cartesian axis :math:`(x,y,z,R,P,Y)`.
+                                 Unit: :math:`[N,N,N,Nm,Nm,Nm]`. Range: :math:`[0, \infty)`.
+    upper_force_thresholds: Collision wrench threshold per Cartesian axis
+                                 :math:`(x,y,z,R,P,Y)`. Unit: :math:`[N,N,N,Nm,Nm,Nm]`. Range:
+                                 :math:`[0, \infty)`.
 
 Raises:
     CommandException: if the Control reports an error.
     NetworkException: if the connection is lost, e.g. after a timeout.
 
-See also:
-    RobotState::cartesian_contact
-
-See also:
-    RobotState::cartesian_collision
+Note:
+    The default thresholds are very high (effectively disabling detection). Tune them for your
+    application by observing RobotState::tau_ext_hat_filtered and RobotState::O_F_ext_hat_K.
 
 See also:
     RobotState::joint_contact
@@ -2521,7 +2596,13 @@ See also:
     RobotState::joint_collision
 
 See also:
-    Robot::automaticErrorRecovery for performing a reset after a collision.
+    RobotState::cartesian_contact
+
+See also:
+    RobotState::cartesian_collision
+
+See also:
+    Robot::automaticErrorRecovery for clearing a collision state.
 
 )doc";
 
@@ -4899,24 +4980,6 @@ Template Args:
                        franka::JointVelocities, franka::CartesianVelocities, franka::JointPositions
                        or franka::CartesianPose.)doc";
 
-static const char *mkd_doc_franky_Motion_2 = R"doc()doc";
-
-static const char *mkd_doc_franky_Motion_3 =
-    R"doc(Base class for motions.
-
-Template Args:
-    ControlSignalType: Control signal type of the motion. Either franka::Torques,
-                       franka::JointVelocities, franka::CartesianVelocities, franka::JointPositions
-                       or franka::CartesianPose.)doc";
-
-static const char *mkd_doc_franky_Motion_4 =
-    R"doc(Base class for motions.
-
-Template Args:
-    ControlSignalType: Control signal type of the motion. Either franka::Torques,
-                       franka::JointVelocities, franka::CartesianVelocities, franka::JointPositions
-                       or franka::CartesianPose.)doc";
-
 static const char *mkd_doc_franky_MotionGenerator = R"doc(Helper class for handling motions and reactions.)doc";
 
 static const char *mkd_doc_franky_MotionGenerator_MotionGenerator =
@@ -5226,20 +5289,6 @@ This class defines a reaction in a motion, which can be used to change the motio
 state. Reactions consist of a condition and a motion that replaces the current motion immediately if
 the condition is met.)doc";
 
-static const char *mkd_doc_franky_Reaction_2 =
-    R"doc(A reaction that can be attached to a motion.
-
-This class defines a reaction in a motion, which can be used to change the motion based on the robot
-state. Reactions consist of a condition and a motion that replaces the current motion immediately if
-the condition is met.)doc";
-
-static const char *mkd_doc_franky_Reaction_3 =
-    R"doc(A reaction that can be attached to a motion.
-
-This class defines a reaction in a motion, which can be used to change the motion based on the robot
-state. Reactions consist of a condition and a motion that replaces the current motion immediately if
-the condition is met.)doc";
-
 static const char *mkd_doc_franky_ReactionRecursionException =
     R"doc(Exception thrown when the reaction recursion limit (16) is reached.)doc";
 
@@ -5370,18 +5419,6 @@ static const char *mkd_doc_franky_RelativeDynamicsFactor_velocity = R"doc(Veloci
 static const char *mkd_doc_franky_RelativeDynamicsFactor_velocity_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_Robot =
-    R"doc(A class representing a Franka robot.
-
-This class extends the franka::Robot class and adds additional functionality to it.)doc";
-
-static const char *mkd_doc_franky_Robot_2 =
-    R"doc(A class representing a Franka robot.
-
-This class extends the franka::Robot class and adds additional functionality to it.)doc";
-
-static const char *mkd_doc_franky_Robot_3 = R"doc()doc";
-
-static const char *mkd_doc_franky_Robot_4 =
     R"doc(A class representing a Franka robot.
 
 This class extends the franka::Robot class and adds additional functionality to it.)doc";
@@ -6264,6 +6301,29 @@ Args:
                                    nominal operation.
     upper_force_threshold_nominal: The upper force threshold for the collision behavior in N during
                                    nominal operation.
+
+)doc";
+
+static const char *mkd_doc_franky_Robot_setEE =
+    R"doc(Set the transformation from the nominal end effector frame to the end effector frame.
+
+Same as franka::Robot::setEE, but takes the transformation as an Affine instead of a column-major
+4x4 matrix in a flat array.
+
+Args:
+    NE_T_EE: Pose of the end effector frame EE in the nominal end effector frame NE (in the flange
+             frame F for libfranka < 0.8).
+
+)doc";
+
+static const char *mkd_doc_franky_Robot_setK =
+    R"doc(Set the transformation from the end effector frame to the stiffness frame.
+
+Same as franka::Robot::setK, but takes the transformation as an Affine instead of a column-major 4x4
+matrix in a flat array.
+
+Args:
+    EE_T_K: Pose of the stiffness frame K in the end effector frame EE.
 
 )doc";
 

@@ -1,5 +1,6 @@
 #include "franky/motion/reaction.hpp"
 
+#include <franka/control_types.h>
 #include <franka/robot_state.h>
 
 #include <franky/rt_mutex.hpp>

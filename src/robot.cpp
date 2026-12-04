@@ -155,6 +155,14 @@ void Robot::setCollisionBehavior(
       expand<6>(upper_force_threshold_nominal));
 }
 
+void Robot::setEE(const Affine &NE_T_EE) {  // NOLINT(readability-identifier-naming)
+  franka::Robot::setEE(toStdDMatD<4, 4>(NE_T_EE.matrix()));
+}
+
+void Robot::setK(const Affine &EE_T_K) {  // NOLINT(readability-identifier-naming)
+  franka::Robot::setK(toStdDMatD<4, 4>(EE_T_K.matrix()));
+}
+
 bool Robot::is_in_control_unsafe() const { return motion_generator_running_; }
 
 bool Robot::is_in_control() {

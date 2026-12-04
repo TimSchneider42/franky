@@ -4,6 +4,7 @@
 #include <ruckig/ruckig.hpp>
 
 #include "franky/motion/motion.hpp"
+#include "franky/robot.hpp"
 
 namespace franky {
 

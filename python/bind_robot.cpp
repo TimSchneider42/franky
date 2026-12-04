@@ -370,8 +370,30 @@ Returns:
           "elbow"_a,
           py::call_guard<py::gil_scoped_release>(),
           DOC(franka, Robot, setGuidingMode))
-      .def("set_k", &Robot::setK, "EE_T_K"_a, py::call_guard<py::gil_scoped_release>(), DOC(franka, Robot, setK))
-      .def("set_ee", &Robot::setEE, "NE_T_EE"_a, py::call_guard<py::gil_scoped_release>(), DOC(franka, Robot, setEE))
+      .def(
+          "set_k",
+          py::overload_cast<const Affine &>(&Robot::setK),
+          "EE_T_K"_a,
+          py::call_guard<py::gil_scoped_release>(),
+          DOC(franky, Robot, setK))
+      .def(
+          "set_k",
+          py::overload_cast<const std::array<double, 16> &>(&Robot::setK),
+          "EE_T_K"_a,
+          py::call_guard<py::gil_scoped_release>(),
+          DOC(franka, Robot, setK))
+      .def(
+          "set_ee",
+          py::overload_cast<const Affine &>(&Robot::setEE),
+          "NE_T_EE"_a,
+          py::call_guard<py::gil_scoped_release>(),
+          DOC(franky, Robot, setEE))
+      .def(
+          "set_ee",
+          py::overload_cast<const std::array<double, 16> &>(&Robot::setEE),
+          "NE_T_EE"_a,
+          py::call_guard<py::gil_scoped_release>(),
+          DOC(franka, Robot, setEE))
       .def(
           "set_load",
           &Robot::setLoad,
