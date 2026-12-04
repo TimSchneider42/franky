@@ -1161,6 +1161,18 @@ def test_set_ee_and_k_from_affine():
         # libfranka < 0.8 has no NE frame and sets F_T_EE directly.
         return state.NE_T_EE if hasattr(state, "NE_T_EE") else state.F_T_EE
 
+    def wait_for_frames(robot, ee, k, timeout=1.0):
+        # State packets sent before the set_* commands were handled may still be queued.
+        deadline = time.monotonic() + timeout
+        while True:
+            state = robot.state
+            if (
+                np.allclose(ee_frame(state).matrix, ee, atol=1e-9)
+                and np.allclose(state.EE_T_K.matrix, k, atol=1e-9)
+            ) or time.monotonic() > deadline:
+                return state
+            time.sleep(0.01)
+
     with sim_server_context() as robot_server:
         robot = make_robot(robot_server.hostname)
 
@@ -1171,7 +1183,7 @@ def test_set_ee_and_k_from_affine():
         robot.set_ee(ne_t_ee)
         robot.set_k(ee_t_k)
 
-        state = robot.state
+        state = wait_for_frames(robot, ne_t_ee.matrix, ee_t_k.matrix)
         np.testing.assert_allclose(ee_frame(state).matrix, ne_t_ee.matrix, atol=1e-9)
         np.testing.assert_allclose(state.EE_T_K.matrix, ee_t_k.matrix, atol=1e-9)
         np.testing.assert_allclose(
@@ -1183,6 +1195,6 @@ def test_set_ee_and_k_from_affine():
         # The flat-array overloads take the column-major matrix and stay available.
         robot.set_ee(list(np.eye(4).flatten(order="F")))
         robot.set_k(list(ne_t_ee.matrix.flatten(order="F")))
-        state = robot.state
+        state = wait_for_frames(robot, np.eye(4), ne_t_ee.matrix)
         np.testing.assert_allclose(ee_frame(state).matrix, np.eye(4), atol=1e-9)
         np.testing.assert_allclose(state.EE_T_K.matrix, ne_t_ee.matrix, atol=1e-9)
