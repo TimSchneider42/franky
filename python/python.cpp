@@ -19,7 +19,7 @@ void bind_robot(py::module &);
 void bind_robot_state(py::module &);
 void bind_state_repr(py::module &);
 
-PYBIND11_MODULE(_franky, m) {
+PYBIND11_MODULE(_franky, m, py::mod_gil_not_used()) {
   m.doc() = "High-Level Control Library for Franka Robots";
 
   bind_misc(m);

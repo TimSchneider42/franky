@@ -93,9 +93,12 @@ void bind_robot(py::module &m) {
 
   py::class_<Gripper>(m, "Gripper", DOC(franky, Gripper))
       .def(
-          py::init<const std::string &>(),
+          py::init([](const std::string &fci_hostname) {
+            // Only around the constructor: pybind11 registers the instance afterwards, which needs the GIL.
+            py::gil_scoped_release release;
+            return std::make_unique<Gripper>(fci_hostname);
+          }),
           "fci_hostname"_a,
-          py::call_guard<py::gil_scoped_release>(),
           DOC(franka, Gripper, Gripper))
       .def(
           "grasp",
@@ -185,6 +188,8 @@ void bind_robot(py::module &m) {
                         double kalman_dq_d_obs_var,
                         double kalman_ddq_d_obs_var,
                         double kalman_control_adaptation_rate) {
+            // See the Gripper constructor for why the GIL is released only here.
+            py::gil_scoped_release release;
             return PythonRobotPtr(new Robot(
                 fci_hostname,
                 Robot::Params{
@@ -236,8 +241,7 @@ Args:
           "kalman_q_d_obs_var"_a = 0.0001,
           "kalman_dq_d_obs_var"_a = 0.0001,
           "kalman_ddq_d_obs_var"_a = 0.0001,
-          "kalman_control_adaptation_rate"_a = 0.1,
-          py::call_guard<py::gil_scoped_release>())
+          "kalman_control_adaptation_rate"_a = 0.1)
       .def(
           "recover_from_errors",
           &Robot::recoverFromErrors,

@@ -962,6 +962,90 @@ def test_motion_callback_fires_every_time_step():
 
 
 # ---------------------------------------------------------------------------
+# Test 10 – Concurrent access from several user threads
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.timeout(60)
+def test_concurrent_access_from_threads():
+    """
+    Several threads move the robot, read its state, change the dynamics factor
+    and register callbacks at the same time. Nothing may raise or crash, and the
+    robot must end at the last commanded configuration.
+    """
+    import threading
+
+    targets = [
+        [-0.2, 0.1, 0.2, -1.4, 0.1, 1.7, 0.7],
+        [0.2, -0.1, -0.1, -1.7, -0.1, 1.5, 0.9],
+    ]
+    final = [0.0, 0.0, 0.0, -1.57, 0.0, 1.57, 0.785]
+
+    with sim_server_context() as robot_server:
+        robot = make_robot(robot_server.hostname)
+        stop = threading.Event()
+        errors = []
+        callback_count = [0]
+
+        def guarded(fn):
+            def run():
+                try:
+                    fn()
+                except BaseException as e:  # noqa: B036
+                    errors.append(e)
+                    stop.set()
+
+            return run
+
+        def mover(index):
+            for i in range(10):
+                motion = franky.JointWaypointMotion(
+                    [franky.JointWaypoint(targets[(i + index) % 2])]
+                )
+                motion.register_callback(
+                    lambda *_: callback_count.__setitem__(0, callback_count[0] + 1)
+                )
+                robot.move(motion, asynchronous=True)
+                time.sleep(0.05)
+
+        def reader():
+            while not stop.is_set():
+                assert len(robot.state.q) == 7
+                robot.current_cartesian_state.pose.end_effector_pose
+                robot.current_joint_state.position
+                robot.is_in_control
+                robot.current_control_signal_type
+                robot.joint_velocity_limit.get()
+
+        def dynamics_changer():
+            while not stop.is_set():
+                robot.relative_dynamics_factor = 0.15
+                robot.relative_dynamics_factor = 0.2
+
+        movers = [
+            threading.Thread(target=guarded(lambda i=i: mover(i))) for i in range(3)
+        ]
+        others = [threading.Thread(target=guarded(reader)) for _ in range(3)]
+        others.append(threading.Thread(target=guarded(dynamics_changer)))
+        for t in movers + others:
+            t.start()
+        for t in movers:
+            t.join()
+        robot.join_motion()
+        stop.set()
+        for t in others:
+            t.join()
+
+        assert not errors, errors
+        assert callback_count[0] > 0
+
+        robot.move(franky.JointWaypointMotion([franky.JointWaypoint(final)]))
+        np.testing.assert_allclose(
+            robot.current_joint_state.position, final, atol=JOINT_ATOL
+        )
+
+
+# ---------------------------------------------------------------------------
 # Gripper helpers
 # ---------------------------------------------------------------------------
 

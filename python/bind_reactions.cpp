@@ -3,6 +3,8 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 
+#include <mutex>
+
 #include "docstrings.hpp"
 #include "franky.hpp"
 #include "sequential_executor.hpp"
@@ -15,19 +17,25 @@ namespace {
 
 // Intentionally leaked: the queues can own Python objects, so a static destructor would release
 // them after Py_Finalize(). Created on first use, as both worker
-// threads are pure overhead for a process that never registers a callback. Only ever touched from
-// register_callback and the atexit hook, both of which hold the GIL, so it needs no synchronization.
+// threads are pure overhead for a process that never registers a callback. The mutex is needed on
+// free-threaded Python; the control thread only uses the pointers captured at registration.
+std::mutex executor_mutex;
 SequentialExecutor *executor_instance = nullptr;
 
 SequentialExecutor &callbackExecutor() {
+  const std::lock_guard lock(executor_mutex);
   if (executor_instance == nullptr) executor_instance = new SequentialExecutor();
   return *executor_instance;
 }
 
 void shutdownCallbackExecutor() {
-  auto *executor = executor_instance;
+  SequentialExecutor *executor;
+  {
+    const std::lock_guard lock(executor_mutex);
+    executor = executor_instance;
+    executor_instance = nullptr;
+  }
   if (executor == nullptr) return;
-  executor_instance = nullptr;
   {
     // The executor thread may be inside a Python callback, or about to acquire the GIL to destroy
     // one, and can only finish if we let go of the GIL while joining it.

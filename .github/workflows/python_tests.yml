@@ -69,6 +69,8 @@ jobs:
 
           pip install -q wheels/franky_control-*-${{ matrix.python-dir }}-*.whl
           pip install -q pytest pytest-cov pytest-timeout franky-sim
+          # franky-sim's dependencies re-enable the GIL on free-threaded builds
+          if [[ "${{ matrix.python-dir }}" == *t ]]; then export PYTHON_GIL=0; fi
           pytest tests/pytest/
 
           deactivate
