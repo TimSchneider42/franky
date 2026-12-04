@@ -6026,6 +6026,18 @@ static const char *mkd_doc_franky_Robot_Robot_2 =
 
 )doc";
 
+static const char *mkd_doc_franky_Robot_control =
+    R"doc(Runs franka::Robot::control at real-time priority.
+
+Since version 0.18, libfranka raises the priority of the thread constructing the robot instead of
+the one running the control loop. Robot undoes the former, so this raises the calling thread for the
+duration of the control loop.
+
+Raises:
+    franka::RealtimeException: if the priority cannot be raised and realtime_config is kEnforce.
+
+)doc";
+
 static const char *mkd_doc_franky_Robot_control_exception = R"doc()doc";
 
 static const char *mkd_doc_franky_Robot_control_finished_condition = R"doc()doc";
@@ -6303,6 +6315,8 @@ Args:
                                    nominal operation.
 
 )doc";
+
+static const char *mkd_doc_franky_Robot_setControlThreadPriority = R"doc()doc";
 
 static const char *mkd_doc_franky_Robot_setEE =
     R"doc(Set the transformation from the nominal end effector frame to the end effector frame.
@@ -6936,6 +6950,22 @@ static const char *mkd_doc_franky_defaultJointImpedanceDamping = R"doc()doc";
 static const char *mkd_doc_franky_defaultJointImpedanceDamping_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_defaultJointImpedanceStiffness = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_ThreadSchedulingGuard = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_ThreadSchedulingGuard_2 = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_operator_assign = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_pending = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_policy = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_priority = R"doc()doc";
+
+static const char *mkd_doc_franky_detail_ThreadSchedulingGuard_restore = R"doc()doc";
 
 static const char *mkd_doc_franky_ensureEigen = R"doc()doc";
 

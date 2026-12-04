@@ -11,6 +11,7 @@
 #include <future>
 #include <optional>
 #include <stdexcept>
+#include <utility>
 #include <variant>
 
 #include "franky/cartesian_state.hpp"
@@ -50,13 +51,38 @@ struct MotionReuseException : std::runtime_error {
   using std::runtime_error::runtime_error;
 };
 
+namespace detail {
+
+// Saves the calling thread's scheduling and restores it in restore() or the destructor, whichever comes first.
+class ThreadSchedulingGuard {
+ public:
+  ThreadSchedulingGuard();
+
+  ~ThreadSchedulingGuard();
+
+  ThreadSchedulingGuard(const ThreadSchedulingGuard &) = delete;
+  ThreadSchedulingGuard &operator=(const ThreadSchedulingGuard &) = delete;
+
+  void restore() noexcept;
+
+ private:
+  int policy_{0};
+  int priority_{0};
+  bool pending_{false};
+};
+
+}  // namespace detail
+
+// The guard is a base, as it has to be constructed before franka::Robot, whose constructor raises the calling
+// thread to real-time priority (libfranka >= 0.18). Robot restores it, as all threads the caller starts later
+// would inherit it.
 /**
  * @brief A class representing a Franka robot.
  *
  * This class extends the franka::Robot class and adds additional functionality
  * to it.
  */
-class Robot : public franka::Robot {
+class Robot : private detail::ThreadSchedulingGuard, public franka::Robot {
  public:
   /**
    * @brief Global parameters for the robot.
@@ -349,6 +375,22 @@ class Robot : public franka::Robot {
   [[nodiscard]] std::string fci_hostname() const;
 
   /**
+   * @brief Runs franka::Robot::control at real-time priority.
+   *
+   * Since version 0.18, libfranka raises the priority of the thread constructing the robot instead of the one
+   * running the control loop. Robot undoes the former, so this raises the calling thread for the duration of
+   * the control loop.
+   *
+   * @throw franka::RealtimeException if the priority cannot be raised and realtime_config is kEnforce.
+   */
+  template <typename... Args>
+  void control(Args &&...args) {
+    detail::ThreadSchedulingGuard guard;
+    setControlThreadPriority();
+    franka::Robot::control(std::forward<Args>(args)...);
+  }
+
+  /**
    * @brief The type of the current control signal.
    */
   [[nodiscard]] std::optional<ControlSignalType> current_control_signal_type();
@@ -537,6 +579,8 @@ class Robot : public franka::Robot {
   WaitFreeTripleBuffer<RelativeDynamicsFactor> relative_dynamics_factor_handle_;
 
   [[nodiscard]] bool is_in_control_unsafe() const;
+
+  void setControlThreadPriority() const;
 
  public:
   // IMPORTANT: this has to come after control_mutex_ as otherwise

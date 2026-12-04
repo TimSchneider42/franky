@@ -1,5 +1,12 @@
 #include "franky/robot.hpp"
 
+#include <franka/control_tools.h>
+#include <franka/exception.h>
+
+#if !defined(_WIN32) && !defined(_WIN64)
+#include <pthread.h>
+#endif
+
 #include "franky/rt_mutex.hpp"
 #include "franky/types.hpp"
 #include "franky/util.hpp"
@@ -27,6 +34,30 @@ constexpr uint64_t kRobotStateFreshnessToleranceMS = 3;
 
 #define LIMIT_INIT(name, value_panda, value_fer) \
   name, SEL_VAL(value_panda, value_fer), control_mutex_, [this] { return !is_in_control_unsafe(); }
+
+namespace detail {
+
+ThreadSchedulingGuard::ThreadSchedulingGuard() {
+#if !defined(_WIN32) && !defined(_WIN64)
+  sched_param param{};
+  pending_ = pthread_getschedparam(pthread_self(), &policy_, &param) == 0;
+  priority_ = param.sched_priority;
+#endif
+}
+
+ThreadSchedulingGuard::~ThreadSchedulingGuard() { restore(); }
+
+void ThreadSchedulingGuard::restore() noexcept {
+#if !defined(_WIN32) && !defined(_WIN64)
+  if (!pending_) return;
+  pending_ = false;
+  sched_param param{};
+  param.sched_priority = priority_;
+  pthread_setschedparam(pthread_self(), policy_, &param);
+#endif
+}
+
+}  // namespace detail
 
 //! Connects to a robot at the given FCI IP address.
 Robot::Robot(const std::string &fci_hostname) : Robot(fci_hostname, Params()) {}
@@ -64,6 +95,7 @@ Robot::Robot(const std::string &fci_hostname, const Params &params)
   // Prime the buffer before asynchronous control can make state() rely on it.
   state_buffer_.set(RobotState::from_franka(readOnce()));
   state_received_at_ = std::chrono::steady_clock::now();
+  ThreadSchedulingGuard::restore();
 }
 
 Robot::~Robot() noexcept {
@@ -164,6 +196,15 @@ void Robot::setK(const Affine &EE_T_K) {  // NOLINT(readability-identifier-namin
 }
 
 bool Robot::is_in_control_unsafe() const { return motion_generator_running_; }
+
+void Robot::setControlThreadPriority() const {
+  // libfranka < 0.18 does this in control() as well, newer versions only in the constructor.
+  std::string error_message;
+  if (!franka::setCurrentThreadToHighestSchedulerPriority(&error_message) &&
+      params_.realtime_config == franka::RealtimeConfig::kEnforce) {
+    throw franka::RealtimeException(error_message);
+  }
+}
 
 bool Robot::is_in_control() {
   std::unique_lock lock(*control_mutex_);
