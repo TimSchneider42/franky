@@ -672,8 +672,24 @@ nominal operation.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="franky.Robot.set_ee">
-<span class="sig-name descname"><span class="pre">set_ee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">franky._franky._RobotInternal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">NE_T_EE</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FixedSize(16)'</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.Robot.set_ee" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the transformation <span class="math notranslate nohighlight">\(^{NE}T_{EE}\)</span> from nominal end effector to end effector frame.</p>
+<span class="sig-name descname"><span class="pre">set_ee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#franky.Robot.set_ee" title="Link to this definition">¶</a></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p>set_ee(self: franky._franky._RobotInternal, NE_T_EE: franky._franky.Affine) -&gt; None</p></li>
+</ol>
+<p>Set the transformation from the nominal end effector frame to the end effector frame.</p>
+<p>Same as franka::Robot::setEE, but takes the transformation as an Affine instead of a column-major
+4x4 matrix in a flat array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>NE_T_EE</strong> – Pose of the end effector frame EE in the nominal end effector frame NE (in the flange
+frame F for libfranka &lt; 0.8).</p>
+</dd>
+</dl>
+<ol class="arabic simple" start="2">
+<li><p>set_ee(self: franky._franky._RobotInternal, NE_T_EE: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], “FixedSize(16)”]) -&gt; None</p></li>
+</ol>
+<p>Sets the transformation <span class="math notranslate nohighlight">\(^{NE}T_{EE}\)</span> from nominal end effector to end effector frame.</p>
 <p>The transformation matrix is represented as a vectorized 4x4 matrix in column-major format.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -745,8 +761,23 @@ nominal operation.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="franky.Robot.set_k">
-<span class="sig-name descname"><span class="pre">set_k</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">franky._franky._RobotInternal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">EE_T_K</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FixedSize(16)'</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.Robot.set_k" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the transformation <span class="math notranslate nohighlight">\(^{EE}T_K\)</span> from end effector frame to stiffness frame.</p>
+<span class="sig-name descname"><span class="pre">set_k</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#franky.Robot.set_k" title="Link to this definition">¶</a></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p>set_k(self: franky._franky._RobotInternal, EE_T_K: franky._franky.Affine) -&gt; None</p></li>
+</ol>
+<p>Set the transformation from the end effector frame to the stiffness frame.</p>
+<p>Same as franka::Robot::setK, but takes the transformation as an Affine instead of a column-major 4x4
+matrix in a flat array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>EE_T_K</strong> – Pose of the stiffness frame K in the end effector frame EE.</p>
+</dd>
+</dl>
+<ol class="arabic simple" start="2">
+<li><p>set_k(self: franky._franky._RobotInternal, EE_T_K: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], “FixedSize(16)”]) -&gt; None</p></li>
+</ol>
+<p>Sets the transformation <span class="math notranslate nohighlight">\(^{EE}T_K\)</span> from end effector frame to stiffness frame.</p>
 <p>The transformation matrix is represented as a vectorized 4x4 matrix in column-major format.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

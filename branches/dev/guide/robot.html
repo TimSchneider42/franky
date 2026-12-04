@@ -483,6 +483,27 @@ and <a class="reference external" href="https://frankarobotics.github.io/libfran
 <p>For a full list of state-related features, check the <a class="reference internal" href="../api/generated/franky.Robot.html#franky.Robot" title="franky.Robot"><code class="xref py py-class docutils literal notranslate"><span class="pre">franky.Robot</span></code></a>
 and <a class="reference internal" href="../api/generated/franky.Model.html#franky.Model" title="franky.Model"><code class="xref py py-class docutils literal notranslate"><span class="pre">franky.Model</span></code></a> API documentation.</p>
 </section>
+<section id="end-effector-and-stiffness-frames">
+<h2>End-Effector and Stiffness Frames<a class="headerlink" href="#end-effector-and-stiffness-frames" title="Link to this heading">¶</a></h2>
+<p>When you mount a different tool, set the end-effector frame EE relative to the nominal end-effector frame NE (the end
+effector configured in Desk) with <code class="docutils literal notranslate"><span class="pre">set_ee</span></code>. End-effector poses, such as <code class="docutils literal notranslate"><span class="pre">O_T_EE</span></code> and the targets of Cartesian motions,
+then refer to the new frame. <code class="docutils literal notranslate"><span class="pre">set_k</span></code> sets the stiffness frame K relative to EE, which libfranka uses for Cartesian
+impedance control and for measuring and applying forces.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">franky</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="s2">"10.90.90.1"</span><span class="p">)</span>
+
+<span class="c1"># Move the end-effector frame 5 cm further along the z-axis of NE</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_ee</span><span class="p">(</span><span class="n">Affine</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">]))</span>
+<span class="c1"># Put the stiffness frame 2 cm in front of the end effector</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_k</span><span class="p">(</span><span class="n">Affine</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">]))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">robot</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">NE_T_EE</span><span class="p">,</span> <span class="n">robot</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">EE_T_K</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both methods also accept the transformation as a flat list of 16 values, like libfranka does. This list holds the 4x4
+matrix in column-major order (e.g., <code class="docutils literal notranslate"><span class="pre">matrix.T.flatten()</span></code> for a NumPy matrix), so passing an <code class="docutils literal notranslate"><span class="pre">Affine</span></code> is less error-prone.</p>
+</section>
 </section>
 
         </article>
@@ -542,6 +563,7 @@ and <a class="reference internal" href="../api/generated/franky.Model.html#frank
             <ul>
 <li><a class="reference internal" href="#">🤖 Robot</a><ul>
 <li><a class="reference internal" href="#robot-state">Robot State</a></li>
+<li><a class="reference internal" href="#end-effector-and-stiffness-frames">End-Effector and Stiffness Frames</a></li>
 </ul>
 </li>
 </ul>
