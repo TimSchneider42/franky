@@ -1,0 +1,45 @@
+name: Link check
+
+on:
+  push:
+    paths:
+      - "**.md"
+      - "tools/linkcheck_markdown.py"
+      - ".github/workflows/linkcheck.yml"
+  pull_request:
+    paths:
+      - "**.md"
+      - "tools/linkcheck_markdown.py"
+      - ".github/workflows/linkcheck.yml"
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check links
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Pushes and pull requests check the changed Markdown files only. All files are checked
+          # weekly, when the checker changes, and when there is no base to compare against (new
+          # branch, force push).
+          if [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_dispatch ] \
+            || ! changed=$(git diff --name-only --no-renames --diff-filter=d "$BASE" HEAD 2>/dev/null) \
+            || grep -qxE 'tools/linkcheck_markdown\.py|\.github/workflows/linkcheck\.yml' <<< "$changed"; then
+            git ls-files -z '*.md' > "$RUNNER_TEMP/files"
+          else
+            grep -E '\.md$' <<< "$changed" | tr '\n' '\0' > "$RUNNER_TEMP/files" || true
+          fi
+          if [ -s "$RUNNER_TEMP/files" ]; then
+            xargs -0 python tools/linkcheck_markdown.py < "$RUNNER_TEMP/files"
+          fi
