@@ -231,6 +231,32 @@ class Robot : public franka::Robot {
       const ScalarOrArray<6> &upper_force_threshold_acceleration, const ScalarOrArray<6> &lower_force_threshold_nominal,
       const ScalarOrArray<6> &upper_force_threshold_nominal);
 
+  using franka::Robot::setEE;
+
+  /**
+   * @brief Set the transformation from the nominal end effector frame to the end effector
+   * frame.
+   *
+   * Same as franka::Robot::setEE, but takes the transformation as an Affine instead of a
+   * column-major 4x4 matrix in a flat array.
+   *
+   * @param NE_T_EE Pose of the end effector frame EE in the nominal end effector frame NE (in the
+   * flange frame F for libfranka < 0.8).
+   */
+  void setEE(const Affine &NE_T_EE);  // NOLINT(readability-identifier-naming)
+
+  using franka::Robot::setK;
+
+  /**
+   * @brief Set the transformation from the end effector frame to the stiffness frame.
+   *
+   * Same as franka::Robot::setK, but takes the transformation as an Affine instead of a
+   * column-major 4x4 matrix in a flat array.
+   *
+   * @param EE_T_K Pose of the stiffness frame K in the end effector frame EE.
+   */
+  void setK(const Affine &EE_T_K);  // NOLINT(readability-identifier-naming)
+
   /**
    * @brief Calls the automatic error recovery of the robot and returns whether
    * the recovery was successful.

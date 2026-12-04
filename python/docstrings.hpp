@@ -6267,6 +6267,29 @@ Args:
 
 )doc";
 
+static const char *mkd_doc_franky_Robot_setEE =
+    R"doc(Set the transformation from the nominal end effector frame to the end effector frame.
+
+Same as franka::Robot::setEE, but takes the transformation as an Affine instead of a column-major
+4x4 matrix in a flat array.
+
+Args:
+    NE_T_EE: Pose of the end effector frame EE in the nominal end effector frame NE (in the flange
+             frame F for libfranka < 0.8).
+
+)doc";
+
+static const char *mkd_doc_franky_Robot_setK =
+    R"doc(Set the transformation from the end effector frame to the stiffness frame.
+
+Same as franka::Robot::setK, but takes the transformation as an Affine instead of a column-major 4x4
+matrix in a flat array.
+
+Args:
+    EE_T_K: Pose of the stiffness frame K in the end effector frame EE.
+
+)doc";
+
 static const char *mkd_doc_franky_Robot_setRelativeDynamicsFactor =
     R"doc(Sets the global relative dynamics factor of the robot.
 
