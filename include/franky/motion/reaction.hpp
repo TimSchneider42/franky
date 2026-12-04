@@ -1,15 +1,17 @@
 #pragma once
 
-#include <franka/robot_state.h>
+#include <franka/duration.h>
 
 #include <cmath>
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <mutex>
 #include <optional>
+#include <vector>
 
 #include "franky/motion/condition.hpp"
-#include "franky/motion/motion.hpp"
+#include "franky/robot_state.hpp"
 
 namespace franky {
 

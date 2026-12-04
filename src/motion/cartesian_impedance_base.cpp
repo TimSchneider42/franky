@@ -12,6 +12,7 @@
 
 #include "franky/model.hpp"
 #include "franky/motion/torque_control_utils.hpp"
+#include "franky/robot.hpp"
 
 namespace franky {
 

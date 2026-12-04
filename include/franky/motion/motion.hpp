@@ -1,10 +1,14 @@
 #pragma once
 
+#include <franka/duration.h>
+
 #include <atomic>
 #include <list>
+#include <memory>
 #include <mutex>
+#include <optional>
+#include <vector>
 
-#include "franky/robot.hpp"
 #include "franky/robot_state.hpp"
 #include "reaction.hpp"
 

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <franka/control_types.h>
+
 #include <Eigen/Core>
 #include <Eigen/Eigenvalues>
 #include <array>
