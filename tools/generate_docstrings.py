@@ -60,6 +60,44 @@ def postprocess(output_file: Path) -> None:
     output_file.write_text(content)
 
 
+def skip_forward_declarations() -> None:
+    # pybind11_mkdoc emits an entry for every declaration and numbers repeated names by file name, so
+    # empty entries of forward declarations could take the unsuffixed name of the documented class.
+    # Drop them if the class is defined somewhere (StopMotion's primary template never is).
+    from pybind11_mkdoc import mkdoc_lib
+
+    kinds = {
+        mkdoc_lib.CursorKind.CLASS_DECL,
+        mkdoc_lib.CursorKind.STRUCT_DECL,
+        mkdoc_lib.CursorKind.CLASS_TEMPLATE,
+    }
+    extract, extract_all = mkdoc_lib.extract, mkdoc_lib.extract_all
+    forward_declarations, definitions = set(), set()
+
+    def extract_recording_classes(filename, node, prefix, output, *args):
+        if node.kind not in kinds or not node.spelling:
+            return extract(filename, node, prefix, output, *args)
+        entries = []
+        extract(filename, node, prefix, entries, *args)
+        if entries:
+            # The entry of the node itself comes after those of its members.
+            entry = entries[-1]
+            if node.is_definition():
+                definitions.add((entry[0], node.kind))
+            else:
+                forward_declarations.add((entry, node.kind))
+        output.extend(entries)
+
+    def extract_all_without_forward_declarations(*args):
+        comments = extract_all(*args)
+        dropped = {e for e, kind in forward_declarations if (e[0], kind) in definitions}
+        return [c for c in comments if c not in dropped]
+
+    # Both are looked up through the module, also by extract's own recursion.
+    mkdoc_lib.extract = extract_recording_classes
+    mkdoc_lib.extract_all = extract_all_without_forward_declarations
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -93,6 +131,8 @@ def main() -> None:
             "Error: pybind11_mkdoc is not installed. Install it with libclang, e.g.:\n"
             "  apt install libclang-dev && pip install pybind11_mkdoc 'clang~=14.0'"
         )
+
+    skip_forward_declarations()
 
     include_dirs = [d for d in args.include_dirs if d.is_dir()]
     headers = find_headers(include_dirs)
