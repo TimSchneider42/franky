@@ -19,12 +19,13 @@ var searchData=
   ['computejointlimittorque_16',['computeJointLimitTorque',['../namespacefranky.html#aef3bf2f1820a5ca83d7984310e780373',1,'franky']]],
   ['condition_17',['Condition',['../classfranky_1_1_condition.html#adf78d10504bce34caef779390e108644',1,'franky::Condition::Condition(CheckFunc check_func, std::string repr=&quot;NULL&quot;)'],['../classfranky_1_1_condition.html#af73a963ea6eab3309116b399b9726c76',1,'franky::Condition::Condition(bool constant_value)']]],
   ['condition_18',['condition',['../classfranky_1_1_reaction.html#a12dac9b49fbe8e6f57f90b802ba05710',1,'franky::Reaction']]],
-  ['coriolis_19',['coriolis',['../classfranky_1_1_model.html#ab71c9e3f23f6963568f2bb42397d1599',1,'franky::Model::coriolis(const RobotState &amp;state) const'],['../classfranky_1_1_model.html#a6a405f52d262f0dbc744190646e7cf17',1,'franky::Model::coriolis(const Vector7d &amp;q, const Vector7d &amp;dq, const Eigen::Matrix3d &amp;I_total, double m_total, const Eigen::Vector3d &amp;F_x_Ctotal) const']]],
-  ['current_5fcontrol_5fsignal_5ftype_20',['current_control_signal_type',['../classfranky_1_1_robot.html#a15b55042954d0bec0f2190abf2c8bb59',1,'franky::Robot']]],
-  ['currentcartesianstate_21',['currentCartesianState',['../classfranky_1_1_robot.html#a4d2595f5969257dd18dce4997d59f7cd',1,'franky::Robot']]],
-  ['currentcartesianvelocity_22',['currentCartesianVelocity',['../classfranky_1_1_robot.html#acb900ba5048aa792f4c16150703d8a6b',1,'franky::Robot']]],
-  ['currentjointpositions_23',['currentJointPositions',['../classfranky_1_1_robot.html#a4aae0b9dbfe4d88615810d1743c43646',1,'franky::Robot']]],
-  ['currentjointstate_24',['currentJointState',['../classfranky_1_1_robot.html#aab5abbad176d18599f25a4204e354cfb',1,'franky::Robot']]],
-  ['currentjointvelocities_25',['currentJointVelocities',['../classfranky_1_1_robot.html#a2d118e16b5789a8442c486cca80ed3c6',1,'franky::Robot']]],
-  ['currentpose_26',['currentPose',['../classfranky_1_1_robot.html#adf04b2531a0ac4a16a759cc048d82e15',1,'franky::Robot']]]
+  ['control_19',['control',['../classfranky_1_1_robot.html#a6d5777e5cc8e5ebd69b784dccc3459bc',1,'franky::Robot']]],
+  ['coriolis_20',['coriolis',['../classfranky_1_1_model.html#ab71c9e3f23f6963568f2bb42397d1599',1,'franky::Model::coriolis(const RobotState &amp;state) const'],['../classfranky_1_1_model.html#a6a405f52d262f0dbc744190646e7cf17',1,'franky::Model::coriolis(const Vector7d &amp;q, const Vector7d &amp;dq, const Eigen::Matrix3d &amp;I_total, double m_total, const Eigen::Vector3d &amp;F_x_Ctotal) const']]],
+  ['current_5fcontrol_5fsignal_5ftype_21',['current_control_signal_type',['../classfranky_1_1_robot.html#a15b55042954d0bec0f2190abf2c8bb59',1,'franky::Robot']]],
+  ['currentcartesianstate_22',['currentCartesianState',['../classfranky_1_1_robot.html#a4d2595f5969257dd18dce4997d59f7cd',1,'franky::Robot']]],
+  ['currentcartesianvelocity_23',['currentCartesianVelocity',['../classfranky_1_1_robot.html#acb900ba5048aa792f4c16150703d8a6b',1,'franky::Robot']]],
+  ['currentjointpositions_24',['currentJointPositions',['../classfranky_1_1_robot.html#a4aae0b9dbfe4d88615810d1743c43646',1,'franky::Robot']]],
+  ['currentjointstate_25',['currentJointState',['../classfranky_1_1_robot.html#aab5abbad176d18599f25a4204e354cfb',1,'franky::Robot']]],
+  ['currentjointvelocities_26',['currentJointVelocities',['../classfranky_1_1_robot.html#a2d118e16b5789a8442c486cca80ed3c6',1,'franky::Robot']]],
+  ['currentpose_27',['currentPose',['../classfranky_1_1_robot.html#adf04b2531a0ac4a16a759cc048d82e15',1,'franky::Robot']]]
 ];

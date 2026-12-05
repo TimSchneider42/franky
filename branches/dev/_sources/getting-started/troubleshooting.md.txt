@@ -130,8 +130,9 @@ real-time guarantees. The first means the computer is not running a real-time ke
 ## Installation problems
 
 - **`Could not find a version that satisfies the requirement franky-control`**: wheels are provided for x86_64 Linux
-  with glibc 2.28 or newer (e.g. Ubuntu 20.04 and later) and CPython 3.9 to 3.14. For other platforms, such as ARM
-  boards, build franky from source or with the `franky-build` Docker container (see [Development](../development.md)).
+  with glibc 2.28 or newer (e.g. Ubuntu 20.04 and later) and CPython 3.9 to 3.14, including free-threaded 3.14t. For
+  other platforms, such as ARM boards, build franky from source or with the `franky-build` Docker container (see
+  [Development](../development.md)).
 - **`The source directory .../ruckig does not contain a CMakeLists.txt`** when building from source: clone with
   `--recurse-submodules` or run `git submodule update --init --recursive`.
 - **Code from older examples fails** with missing names such as `Affine.vector` or `elbow_position`: the API changed

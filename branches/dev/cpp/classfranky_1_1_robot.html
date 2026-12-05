@@ -94,8 +94,11 @@ $(function() {
 Inheritance diagram for franky::Robot:</div>
 <div class="dyncontent">
  <div class="center">
-  <img src="classfranky_1_1_robot.png" alt=""/>
- </div></div>
+  <img src="classfranky_1_1_robot.png" usemap="#franky_3A_3ARobot_map" alt=""/>
+  <map id="franky_3A_3ARobot_map" name="franky_3A_3ARobot_map">
+<area href="classfranky_1_1detail_1_1_thread_scheduling_guard.html" alt="franky::detail::ThreadSchedulingGuard" shape="rect" coords="0,0,228,24"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -147,6 +150,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a971c769d2725f11c3437d28f9ad6de61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the robot is currently in control, i.e. a motion is being executed.  <br /></td></tr>
 <tr class="memitem:a25ca7e90c8a10848921fb35a378a7d33" id="r_a25ca7e90c8a10848921fb35a378a7d33"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25ca7e90c8a10848921fb35a378a7d33">fci_hostname</a> () const</td></tr>
 <tr class="memdesc:a25ca7e90c8a10848921fb35a378a7d33"><td class="mdescLeft">&#160;</td><td class="mdescRight">The hostname of the robot.  <br /></td></tr>
+<tr class="memitem:a6d5777e5cc8e5ebd69b784dccc3459bc" id="r_a6d5777e5cc8e5ebd69b784dccc3459bc"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:a6d5777e5cc8e5ebd69b784dccc3459bc template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5777e5cc8e5ebd69b784dccc3459bc">control</a> (Args &amp;&amp;...args)</td></tr>
+<tr class="memdesc:a6d5777e5cc8e5ebd69b784dccc3459bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs franka::Robot::control at real-time priority.  <br /></td></tr>
 <tr class="memitem:a15b55042954d0bec0f2190abf2c8bb59" id="r_a15b55042954d0bec0f2190abf2c8bb59"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="namespacefranky.html#a9a12fea9c3341e3437af837efe8ebaac">ControlSignalType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15b55042954d0bec0f2190abf2c8bb59">current_control_signal_type</a> ()</td></tr>
 <tr class="memdesc:a15b55042954d0bec0f2190abf2c8bb59"><td class="mdescLeft">&#160;</td><td class="mdescRight">The type of the current control signal.  <br /></td></tr>
 <tr class="memitem:ad22fb0483ab2b3402b28b6f35dccaf9f" id="r_ad22fb0483ab2b3402b28b6f35dccaf9f"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classfranky_1_1_model.html">Model</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad22fb0483ab2b3402b28b6f35dccaf9f">model</a> () const</td></tr>
@@ -303,6 +309,42 @@ Static Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a6d5777e5cc8e5ebd69b784dccc3459bc" name="a6d5777e5cc8e5ebd69b784dccc3459bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5777e5cc8e5ebd69b784dccc3459bc">&#9670;&#160;</a></span>control()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void franky::Robot::control </td>
+          <td>(</td>
+          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Runs franka::Robot::control at real-time priority. </p>
+<p>Since version 0.18, libfranka raises the priority of the thread constructing the robot instead of the one running the control loop. <a class="el" href="classfranky_1_1_robot.html" title="A class representing a Franka robot.">Robot</a> undoes the former, so this raises the calling thread for the duration of the control loop.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">franka::RealtimeException</td><td>if the priority cannot be raised and realtime_config is kEnforce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a15b55042954d0bec0f2190abf2c8bb59" name="a15b55042954d0bec0f2190abf2c8bb59"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15b55042954d0bec0f2190abf2c8bb59">&#9670;&#160;</a></span>current_control_signal_type()</h2>
 

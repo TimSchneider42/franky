@@ -83,6 +83,9 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="robot_8hpp_source.html">franky/robot.hpp</a>&quot;</code><br />
+<code>#include &lt;franka/control_tools.h&gt;</code><br />
+<code>#include &lt;franka/exception.h&gt;</code><br />
+<code>#include &lt;pthread.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="rt__mutex_8hpp_source.html">franky/rt_mutex.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="types_8hpp_source.html">franky/types.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="util_8hpp_source.html">franky/util.hpp</a>&quot;</code><br />
@@ -90,6 +93,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:franky" id="r_franky"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefranky.html">franky</a></td></tr>
+<tr class="memitem:franky_3A_3Adetail" id="r_franky_3A_3Adetail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefranky_1_1detail.html">franky::detail</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -121,7 +125,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">  name, <a class="code hl_define" href="#ace1a9a9dbd1706fff57d574d21683387">SEL_VAL</a>(value_panda, value_fer), control_mutex_, [<span class="keyword">this</span>] { <span class="keywordflow">return</span> !is_in_control_unsafe(); }</div>
-<div class="ttc" id="arobot_8cpp_html_ace1a9a9dbd1706fff57d574d21683387"><div class="ttname"><a href="#ace1a9a9dbd1706fff57d574d21683387">SEL_VAL</a></div><div class="ttdeci">#define SEL_VAL(value_panda, value_fer)</div><div class="ttdef"><b>Definition</b> robot.cpp:25</div></div>
+<div class="ttc" id="arobot_8cpp_html_ace1a9a9dbd1706fff57d574d21683387"><div class="ttname"><a href="#ace1a9a9dbd1706fff57d574d21683387">SEL_VAL</a></div><div class="ttdeci">#define SEL_VAL(value_panda, value_fer)</div><div class="ttdef"><b>Definition</b> robot.cpp:32</div></div>
 </div><!-- fragment -->
 </div>
 </div>
