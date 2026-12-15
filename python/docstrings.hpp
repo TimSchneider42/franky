@@ -3440,7 +3440,8 @@ static const char *mkd_doc_franky_CartesianAxes =
 
 A pure rotation leaves the controlled point's target position unchanged. End-effector axes include
 the ee_frame rotation. Relative offsets and their target velocities use the tool orientation at the
-start of the offset.)doc";
+start of the offset. In velocity control, end-effector axes turn with the commanded tool
+orientation.)doc";
 
 static const char *mkd_doc_franky_CartesianAxes_kBase = R"doc(Axes fixed to the robot base.)doc";
 
@@ -3909,6 +3910,8 @@ Args:
                               dynamics factor for this motion.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    axes: The axes of the target twists. End-effector axes turn with the commanded tool orientation
+          throughout the motion.
 
 )doc";
 
@@ -3925,8 +3928,14 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_CartesianVeloc
                               dynamics factor for this motion.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    axes: The axes of the target twists. End-effector axes turn with the commanded tool orientation
+          throughout the motion.
 
 )doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_axes = R"doc(Axes of the target twists.)doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_axes_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_checkWaypoint = R"doc()doc";
 
@@ -3946,6 +3955,8 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_initWaypointMo
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_last_elbow_pos = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_last_elbow_vel = R"doc()doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_plannerState = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_setNewWaypoint = R"doc()doc";
 

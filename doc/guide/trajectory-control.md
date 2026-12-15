@@ -198,6 +198,7 @@ interpolates the configured end-effector pose.
 | --- | --- | --- |
 | Relative pose offset | End effector | Commanded tool orientation at motion start |
 | Relative waypoint and its target velocity | End effector | Tool orientation at the preceding target, or at motion start for the first waypoint |
+| Cartesian velocity motion | Base | Commanded tool orientation throughout the motion |
 
 The initial offset uses the commanded pose at motion start, so you can
 prepare a relative motion for a reaction without reading the robot pose first.
@@ -207,12 +208,32 @@ no relative targets raises a `ValueError`.
 
 ## Cartesian Velocity Control
 
+Velocities use base axes by default, so a positive Z velocity moves the tool up even if it
+points down. With `axes=CartesianAxes.EndEffector`, a positive Z velocity moves it along its own
+Z axis, even as the tool turns (see [Choosing the axes](#choosing-the-axes)). In a
+`CartesianVelocityWaypointMotion`, `axes` applies to every waypoint. `ee_frame` selects the
+point on the tool whose velocity you control.
+
+The planner limits acceleration and jerk along the selected axes. For example,
+if the tool turns while moving forward at constant speed, it follows a curved
+path. Its velocity is constant in tool coordinates, but it accelerates relative
+to the base because its direction changes. The planner does not account for this
+additional acceleration (angular velocity × linear velocity), so fast motions that
+translate and rotate at once can exceed the robot's limits even though the planned
+motion does not. Reduce the target linear or angular velocity if this additional
+acceleration is significant.
+
 ```python
 from franky import *
 
 # A Cartesian velocity motion with linear (first argument) and angular (second argument)
 # components
 m_cv1 = CartesianVelocityMotion(Twist([0.2, -0.1, 0.1], [0.1, -0.1, 0.2]))
+
+# Move along the tool Z axis as the tool rotates about its Y axis.
+tool_motion = CartesianVelocityMotion(
+    Twist([0, 0, 0.02], [0, 0.1, 0]), axes=CartesianAxes.EndEffector
+)
 
 # With target elbow velocity
 m_cv2 = CartesianVelocityMotion(

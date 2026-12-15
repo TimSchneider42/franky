@@ -281,6 +281,87 @@ def test_relative_base_waypoints_rotate_about_tool_tip():
 
 
 @pytest.mark.timeout(20)
+def test_cartesian_velocity_follows_rotating_tool():
+    tool = franky.Affine([0.04, 0, 0], [np.sin(0.2), 0, 0, np.cos(0.2)])
+    twist = franky.Twist([0.04, 0, 0], [0, 0, 0.3])
+    assert franky.CartesianVelocityMotion(twist).axes == franky.CartesianAxes.Base
+    motion = franky.CartesianVelocityMotion(
+        twist,
+        franky.Duration(800),
+        ee_frame=tool,
+        axes=franky.CartesianAxes.EndEffector,
+    )
+    samples = []
+
+    def record(state, time_step, rel_time, abs_time, command):
+        if 300 <= rel_time.to_msec() <= 700:
+            samples.append((state.O_T_EE_c.matrix, command.O_dP_EE))
+
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        motion.register_callback(record)
+        robot.move(motion)
+
+    # The base velocity changes during the hold, but the tool twist stays constant.
+    assert len(samples) >= 2
+    assert np.linalg.norm(np.subtract(samples[0][1][:3], samples[-1][1][:3])) > 0.002
+    for pose, command in (samples[0], samples[-1]):
+        rotation = pose[:3, :3] @ tool.matrix[:3, :3]
+        offset = pose[:3, :3] @ tool.translation
+        angular = command[3:]
+        linear = command[:3] + np.cross(angular, offset)
+        np.testing.assert_allclose(rotation.T @ linear, [0.04, 0, 0], atol=1e-6)
+        np.testing.assert_allclose(rotation.T @ angular, [0, 0, 0.3], atol=1e-6)
+
+
+@pytest.mark.timeout(20)
+def test_cartesian_velocity_preemption_into_tool_axes():
+    tool = franky.Affine([0.1, 0, 0.05], [np.sin(0.2), 0, 0, np.cos(0.2)])
+    first = franky.CartesianVelocityMotion(
+        franky.Twist([0, 0.3, 0], [0, 0, 0.45]),
+        franky.Duration(2000),
+        franky.RelativeDynamicsFactor(1.0, 0.3, 1.0),
+        ee_frame=tool,
+    )
+    # The low jerk limit keeps the acceleration nearly constant across the handover.
+    second = franky.CartesianVelocityMotion(
+        franky.Twist([0, 0, 0]),
+        franky.Duration(300),
+        franky.RelativeDynamicsFactor(1.0, 1.0, 0.005),
+        ee_frame=tool,
+        axes=franky.CartesianAxes.EndEffector,
+    )
+    samples = {"first": [], "second": []}
+
+    def recorder(name):
+        def record(state, time_step, rel_time, abs_time, command):
+            rotation = state.O_T_EE_c.matrix[:3, :3]
+            twist = np.array(command.O_dP_EE)
+            linear = twist[:3] + np.cross(twist[3:], rotation @ tool.translation)
+            samples[name].append((abs_time.to_sec(), np.r_[linear, twist[3:]]))
+
+        return record
+
+    first.register_callback(recorder("first"))
+    second.register_callback(recorder("second"))
+    # Preempt while the first motion is still accelerating.
+    first.add_reaction(
+        franky.CartesianVelocityReaction(franky.Measure.REL_TIME > 0.35, second)
+    )
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        robot.move(first)
+
+    def acceleration(a, b):
+        return (b[1] - a[1]) / (b[0] - a[0])
+
+    before = acceleration(samples["first"][-3], samples["first"][-2])
+    after = acceleration(samples["second"][1], samples["second"][2])
+    assert np.linalg.norm(before[:3]) > 0.3
+    np.testing.assert_allclose(after, before, atol=0.05)
+
+
+@pytest.mark.timeout(20)
 def test_cartesian_velocity_control():
     """
     Apply six sequential Cartesian velocity phases covering all three
