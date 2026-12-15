@@ -70,7 +70,7 @@ trackers run their controller at 1 kHz in the background while your loop only up
 
 - Units are m, rad, s, N, and Nm. `Affine(translation, quaternion)` takes the quaternion as `[x, y, z, w]`.
 - Poses are in the robot base frame. `CartesianMotion(pose, ReferenceType.Relative)` is relative to the current
-  end-effector frame.
+  end-effector pose and uses its axes. Pass `axes=CartesianAxes.Base` to move along the base axes.
 - Trajectory motions (`JointMotion`, `CartesianMotion`, waypoint and velocity motions) are limited to 5% of the
   robot's velocity, acceleration, and jerk by default (`robot.relative_dynamics_factor = 0.05`). Keep this low while
   developing and raise it only once the code works on the robot. Impedance and torque control ignore it.

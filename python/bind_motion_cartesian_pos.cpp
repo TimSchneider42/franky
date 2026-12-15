@@ -56,15 +56,18 @@ void bind_motion_cartesian_pos(py::module &m) {
           py::init<>([](const std::vector<PositionWaypoint<CartesianState>> &waypoints,
                         const std::optional<Affine> &ee_frame = std::nullopt,
                         const RelativeDynamicsFactor &relative_dynamics_factor = 1.0,
-                        bool return_when_finished = true) {
+                        bool return_when_finished = true,
+                        std::optional<CartesianAxes> axes = std::nullopt) {
             return std::make_shared<CartesianWaypointMotion>(
-                waypoints, relative_dynamics_factor, return_when_finished, ee_frame.value_or(Affine::Identity()));
+                waypoints, relative_dynamics_factor, return_when_finished, ee_frame.value_or(Affine::Identity()), axes);
           }),
           "waypoints"_a,
           "ee_frame"_a = std::nullopt,
           "relative_dynamics_factor"_a = 1.0,
           "return_when_finished"_a = true,
+          "axes"_a = std::nullopt,
           DOC(franky, CartesianWaypointMotion, CartesianWaypointMotion))
+      .def_property_readonly("axes", &CartesianWaypointMotion::axes, DOC(franky, CartesianWaypointMotion, axes))
       .def_property_readonly("waypoints", &CartesianWaypointMotion::waypoints, DOC(franky, WaypointMotion, waypoints))
       .def_property_readonly(
           "ee_frame", &CartesianWaypointMotion::ee_frame, DOC(franky, CartesianWaypointMotion, ee_frame))
@@ -84,19 +87,23 @@ void bind_motion_cartesian_pos(py::module &m) {
                         ReferenceType reference_type,
                         RelativeDynamicsFactor relative_dynamics_factor,
                         bool return_when_finished,
-                        const std::optional<Affine> &ee_frame) {
+                        const std::optional<Affine> &ee_frame,
+                        std::optional<CartesianAxes>
+                            axes) {
             return std::make_shared<CartesianMotion>(
                 target,
                 reference_type,
                 relative_dynamics_factor,
                 return_when_finished,
-                ee_frame.value_or(Affine::Identity()));
+                ee_frame.value_or(Affine::Identity()),
+                axes);
           }),
           "target"_a,
           py::arg_v("reference_type", ReferenceType::kAbsolute, "_franky.ReferenceType.Absolute"),
           "relative_dynamics_factor"_a = 1.0,
           "return_when_finished"_a = true,
           "ee_frame"_a = std::nullopt,
+          "axes"_a = std::nullopt,
           DOC(franky, CartesianMotion, CartesianMotion))
       .def_property_readonly(
           "target",

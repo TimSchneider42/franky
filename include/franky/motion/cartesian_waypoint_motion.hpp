@@ -33,16 +33,23 @@ class CartesianWaypointMotion : public PositionWaypointMotion<franka::CartesianP
    * @param ee_frame                 The end-effector frame for which the target
    * is defined. This is a transformation from the configured end-effector frame
    * to the end-effector frame the target is defined for.
+   * @param axes                     The axes of relative offsets and their target
+   * velocities. End-effector axes if unset. Absolute targets always use the base
+   * axes, so setting this without a relative target is an error.
+   * @throw std::invalid_argument if axes is set but no target is relative.
    */
   explicit CartesianWaypointMotion(
       const std::vector<PositionWaypoint<CartesianState>> &waypoints,
       const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, bool return_when_finished = true,
-      Affine ee_frame = Affine::Identity());
+      Affine ee_frame = Affine::Identity(), std::optional<CartesianAxes> axes = std::nullopt);
 
   /**
    * @brief The end-effector frame for which the targets are defined.
    */
   [[nodiscard]] const Affine &ee_frame() const { return ee_frame_; }
+
+  /** Axes of relative offsets and their target velocities. End-effector axes if unset. */
+  [[nodiscard]] std::optional<CartesianAxes> axes() const { return axes_; }
 
  protected:
   void initWaypointMotion(
@@ -66,6 +73,7 @@ class CartesianWaypointMotion : public PositionWaypointMotion<franka::CartesianP
   CartesianState target_state_;
   Affine ref_frame_;
   Affine ee_frame_;
+  std::optional<CartesianAxes> axes_;
 
   static Vector7d vec_cart_rot_elbow(double cart, double rot, double elbow) {
     return {cart, cart, cart, rot, rot, rot, elbow};
