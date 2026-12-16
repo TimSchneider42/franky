@@ -112,7 +112,7 @@ $(function() {
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
 <div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classfranky_1_1_cartesian_state.html#a95522df649508eed67ac81cf21ca1b08">   54</a></span>  [[nodiscard]] <a class="code hl_function" href="classfranky_1_1_cartesian_state.html#a7764a37806a5bb6cd2539f520ee2333c">CartesianState</a> <a class="code hl_function" href="classfranky_1_1_cartesian_state.html#a95522df649508eed67ac81cf21ca1b08">changeEndEffectorFrame</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacefranky.html#a7684a1ba6e6b35d9b804f68365fcbb3d">Affine</a> &amp;transform)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">auto</span> offset_world_frame = pose_.end_effector_pose().rotation() * transform.translation();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">const</span> Eigen::Vector3d offset_world_frame = pose_.end_effector_pose().rotation() * transform.translation();</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">return</span> {pose_.changeEndEffectorFrame(transform), velocity_.changeEndEffectorFrame(offset_world_frame)};</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  }</div>
 </div>
