@@ -27,13 +27,13 @@ constexpr uint64_t kRobotStateFreshnessToleranceMS = 3;
 }  // namespace
 
 #ifdef FRANKA_0_10
-#define SEL_VAL(value_panda, value_fer) value_fer
+#define SEL_VAL(value_fr3, value_panda) value_fr3
 #else
-#define SEL_VAL(value_panda, value_fer) value_panda
+#define SEL_VAL(value_fr3, value_panda) value_panda
 #endif
 
-#define LIMIT_INIT(name, value_panda, value_fer) \
-  name, SEL_VAL(value_panda, value_fer), control_mutex_, [this] { return !is_in_control_unsafe(); }
+#define LIMIT_INIT(name, value_fr3, value_panda) \
+  name, SEL_VAL(value_fr3, value_panda), control_mutex_, [this] { return !is_in_control_unsafe(); }
 
 namespace detail {
 
