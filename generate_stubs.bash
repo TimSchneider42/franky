@@ -32,3 +32,7 @@ pip install -r "${REQUIREMENTS_FILE}" --no-cache-dir > /dev/null
 pip install pybind11-stubgen==2.5.5 --no-cache-dir > /dev/null
 
 PYTHONPATH="${LIB_DIR}" "${SCRIPT_DIR}/custom_stubgen.py" -o "${LIB_DIR}" _franky
+
+# Stubgen sees the extension as a top-level module during the build. Resolve
+# Affine relative to the extension so the stubs also work inside franky.
+sed -i 's/^import _franky$/from . import Affine/; s/_franky\.Affine/Affine/g' "${LIB_DIR}/_franky/kinematics.pyi"

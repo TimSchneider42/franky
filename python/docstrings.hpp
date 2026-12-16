@@ -4338,6 +4338,46 @@ Returns:
 
 static const char *mkd_doc_franky_Gripper_width = R"doc(Current opening width of the gripper [m])doc";
 
+static const char *mkd_doc_franky_IKOptions = R"doc(Options for the analytical inverse kinematics.)doc";
+
+static const char *mkd_doc_franky_IKOptions_joint_limits =
+    R"doc(Joint limits used to reject solutions. Solutions with any joint outside these limits are dropped,
+and each joint angle is wrapped to the 2*pi representative closest to the center of its range.
+Defaults to the limits of the robots this build can connect to.)doc";
+
+static const char *mkd_doc_franky_IKOptions_pose_tolerance =
+    R"doc(Tolerance for verifying that a solution actually reaches the target
+pose: candidates whose forward kinematics deviates by more than this in
+position [m] or in rotation angle [rad] are dropped.
+
+Set to zero or less to disable pose verification.)doc";
+
+static const char *mkd_doc_franky_IKOptions_q1_singularity =
+    R"doc(Fallback value of joint 1 used when the arm is in a shoulder (type-1) singularity, where joint 1 is
+otherwise undetermined [rad].)doc";
+
+static const char *mkd_doc_franky_IKOptions_q7_singularity =
+    R"doc(Preferred joint 7 angle [rad] for kQ4, kQ5 and kQ6 at a type-2 singularity. Each arm yields the
+closest feasible joint 7 angle or no solution if the requested joint angle is unreachable.)doc";
+
+static const char *mkd_doc_franky_IKOptions_redundancy_tolerance =
+    R"doc(Tolerance for verifying that a solution actually holds the requested redundancy value [rad]:
+candidates whose value for the redundancy parameter differs from the requested one by more than this
+are dropped. Compared modulo 2*pi, so asking for a 2*pi-equivalent angle is not penalised.
+
+Applies to kQ4 through kQ7. The swivel solver refines its own roots. Set to zero or less to disable
+this check.)doc";
+
+static const char *mkd_doc_franky_IKOptions_swivel_samples =
+    R"doc(Number of samples used to discretize the search when resolving the redundancy by swivel angle.
+Ignored for the analytical parameters (kQ7 / kQ6 / kQ5 / kQ4).
+
+Must lie in [kMinSwivelSamples, kMaxSwivelSamples]; other values throw std::invalid_argument. Cost
+is linear in this value.
+
+More samples can reveal roots that a coarser sweep misses. The solver refines each root after the
+sweep.)doc";
+
 static const char *mkd_doc_franky_ImpedanceFilterParams =
     R"doc(Time constants of the exponential smoothing filters of the Cartesian impedance controller.
 
@@ -5353,6 +5393,34 @@ Args:
 
 )doc";
 
+static const char *mkd_doc_franky_RedundancyParameter =
+    R"doc(The free variable used to resolve the Franka arm's 1-DOF redundancy.
+
+The Franka arm is kinematically redundant: for a given end-effector pose there is a one-parameter
+family of joint configurations. These options select which quantity is held fixed to pick a
+configuration out of that family.)doc";
+
+static const char *mkd_doc_franky_RedundancyParameter_kQ4 =
+    R"doc(The angle of joint 4 (the elbow joint). Analytical and exact, with the same type-2 singularity
+caveat as kQ6.)doc";
+
+static const char *mkd_doc_franky_RedundancyParameter_kQ5 =
+    R"doc(The angle of joint 5. Resolved in closed form (a quartic in the wrist-circle angle), so it is exact
+and fully analytical like kQ6/kQ4, with the same type-2 singularity behavior.)doc";
+
+static const char *mkd_doc_franky_RedundancyParameter_kQ6 =
+    R"doc(The angle of joint 6. At a type-2 singularity the solver holds the requested angle if feasible. See
+IKOptions::q7_singularity.)doc";
+
+static const char *mkd_doc_franky_RedundancyParameter_kQ7 =
+    R"doc(The angle of joint 7 (the wrist). Fully analytical, exact, and the default.)doc";
+
+static const char *mkd_doc_franky_RedundancyParameter_kSwivel =
+    R"doc(The swivel (arm) angle: the rotation of the elbow about the axis connecting the shoulder and the
+wrist, parameterized using stereographic SEW (Elias & Wen 2024). The intuitive "elbow" coordinate;
+use it when the elbow posture is what you want to specify. A numerical search samples joint 7 and
+refines the roots it finds. See IKOptions::swivel_samples.)doc";
+
 static const char *mkd_doc_franky_ReferenceType =
     R"doc(Enum class for reference types.
 
@@ -6115,6 +6183,45 @@ Returns:
 
 )doc";
 
+static const char *mkd_doc_franky_Robot_inverseKinematics =
+    R"doc(Analytical inverse kinematics for a target end-effector pose.
+
+Convenience wrapper around franky::inverseKinematics that uses the robot's current flange-to-end-
+effector transform. See franky/kinematics.hpp.
+
+Args:
+    O_T_EE: Target pose of the end-effector frame relative to base.
+    redundancy_value: Value at which ``parameter`` is held [rad].
+    parameter: Which quantity resolves the redundancy.
+    options: Joint limits and singularity/solver options.
+
+Returns:
+    The valid joint configurations [rad] (possibly empty).
+
+)doc";
+
+static const char *mkd_doc_franky_Robot_inverseKinematicsNearest =
+    R"doc(Analytical inverse kinematics returning the branch nearest the robot's current configuration.
+
+Convenience wrapper around franky::inverseKinematicsNearest that seeds with the robot's current
+joint positions and uses its current flange-to-end-effector transform. With the default arguments
+this reaches ``O_T_EE`` while holding the current arm posture (the current joint 7).
+
+Args:
+    O_T_EE: Target pose of the end-effector frame relative to base.
+    options: Joint limits and singularity/solver options.
+    redundancy_value: Value at which ``parameter`` is held [rad], or nullopt to hold the current
+                      configuration's value.
+    parameter: Which quantity resolves the redundancy.
+    max_distance: Largest acceptable single-joint move from the current configuration [rad], or
+                  nullopt to accept any distance.
+
+Returns:
+    The nearest valid configuration [rad], or nullopt if none exists (or none is within
+    ``max_distance).``
+
+)doc";
+
 static const char *mkd_doc_franky_Robot_is_in_control =
     R"doc(Whether the robot is currently in control, i.e. a motion is being executed.)doc";
 
@@ -6138,6 +6245,9 @@ Returns:
 )doc";
 
 static const char *mkd_doc_franky_Robot_joinMotionUnsafe = R"doc()doc";
+
+static const char *mkd_doc_franky_Robot_jointPositionLimits =
+    R"doc(The (lower, upper) joint position limits of the robot [rad], see kDefaultJointLimits.)doc";
 
 static const char *mkd_doc_franky_Robot_joint_acceleration_limit = R"doc(Joint acceleration limit [rad/s²].)doc";
 
@@ -6975,6 +7085,23 @@ static const char *mkd_doc_franky_expand = R"doc()doc";
 
 static const char *mkd_doc_franky_expandEigen = R"doc()doc";
 
+static const char *mkd_doc_franky_forwardKinematics =
+    R"doc(Analytical forward kinematics using the Franka arm's nominal geometry.
+
+Unlike Model::pose, this does not require a franka::Model (and hence no robot connection), which
+makes it usable offline. It uses the nominal Franka DH parameters, so it does not account for per-
+robot calibration.
+
+Args:
+    q: Joint angles [rad].
+    F_T_EE: Transformation from the flange to the end-effector frame. The default (identity) returns
+            the flange pose.
+
+Returns:
+    The pose of the end-effector frame relative to the base frame.
+
+)doc";
+
 static const char *mkd_doc_franky_interpolateGain = R"doc()doc";
 
 static const char *mkd_doc_franky_interpolateGain_2 =
@@ -6982,6 +7109,148 @@ static const char *mkd_doc_franky_interpolateGain_2 =
 
 Snapping prevents exponentially filtered gains from changing by tiny amounts forever, which is
 important when a derived quantity is cached using exact equality.
+
+)doc";
+
+static const char *mkd_doc_franky_inverseKinematics =
+    R"doc(Computes all analytical IK solutions for a target end-effector pose.
+
+The redundancy is resolved by holding ``parameter`` fixed at ``redundancy_value.`` Swivel returns up
+to 16 configurations and joint parameters up to 8. Solutions must satisfy the joint limits and
+enabled verification checks in ``options.`` The branches are not guaranteed to be
+distinct: where two solution families meet -- near full arm extension, or where the
+two wrist roots coincide -- the solver reports the coincident branch twice.
+
+This uses the nominal Franka geometry (no per-robot calibration) and does not require a robot
+connection.
+
+Args:
+    O_T_EE: Target pose of the end-effector frame relative to base.
+    redundancy_value: Value at which ``parameter`` is held [rad].
+    parameter: Which quantity resolves the redundancy.
+    F_T_EE: Transformation from flange to end-effector frame. The default (identity) treats
+            ``O_T_EE`` as the flange pose.
+    options: Joint limits and singularity/solver options.
+
+Returns:
+    The valid joint configurations [rad].
+
+Raises:
+    std::invalid_argument: if IKOptions::swivel_samples is out of range and ``parameter`` is
+                           RedundancyParameter::kSwivel.
+
+)doc";
+
+static const char *mkd_doc_franky_inverseKinematics_2 =
+    R"doc(Fixed-buffer overload of inverseKinematics.
+
+Writes valid joint configurations into ``out_solutions`` and returns the number of solutions found.
+The swivel search can allocate thread-local scratch space.
+
+Args:
+    O_T_EE: Target pose of the end-effector frame relative to base.
+    redundancy_value: Value at which ``parameter`` is held [rad].
+    parameter: Which quantity resolves the redundancy.
+    out_solutions: Fixed-size array (length 16) to receive valid joint configurations.
+    F_T_EE: Transformation from flange to end-effector frame.
+    options: Joint limits and singularity/solver options.
+
+Returns:
+    Number of valid joint configurations written into ``out_solutions`` (0 to 16).
+
+)doc";
+
+static const char *mkd_doc_franky_inverseKinematics_3 =
+    R"doc(Returns at most the first eight valid solutions. Use the 16-slot overload for all swivel branches.)doc";
+
+static const char *mkd_doc_franky_inverseKinematicsNearest =
+    R"doc(Computes the single IK solution nearest to a seed configuration.
+
+Enumerates the branches (as inverseKinematics) and returns the one closest to ``q_seed`` under an
+L-infinity (largest single-joint) distance. This is the trajectory-tracking / "reach this pose from
+where I am" idiom.
+
+"Nearest" is only nearest among the branches that reach the pose within the configured limits, and
+that set changes along a Cartesian path: consecutive calls can switch branches and hand back a
+configuration far from the seed. No choice of ``parameter`` avoids this. Pass ``max_distance`` to
+turn such a jump into an explicit std::nullopt instead of a command the robot will try to execute.
+
+Args:
+    O_T_EE: Target pose of the end-effector frame relative to base.
+    q_seed: Seed configuration to stay close to [rad].
+    F_T_EE: Transformation from flange to end-effector frame.
+    options: Joint limits and singularity/solver options.
+    redundancy_value: Value at which ``parameter`` is held [rad]. If not set, the seed's own value
+                      for ``parameter`` is used (e.g. the seed's joint 7), i.e. the current arm
+                      posture is held.
+    parameter: Which quantity resolves the redundancy.
+    max_distance: If set, the largest single-joint move from ``q_seed`` that is acceptable [rad].
+                  When the nearest branch is farther than this, std::nullopt is returned rather than
+                  that branch. Unset (the default) accepts any distance.
+
+Returns:
+    The nearest valid configuration, or std::nullopt if none exists (or none is within
+    ``max_distance).``
+
+)doc";
+
+static const char *mkd_doc_franky_inverseKinematicsNearestBatch =
+    R"doc(Solves inverseKinematicsNearest for many targets at once.
+
+Equivalent to calling inverseKinematicsNearest once per entry of ``targets,`` but it hoists the per-
+call setup out of the loop and may spread the targets over several threads. The results are
+identical to the per-target calls, in the same order.
+
+The targets are solved independently: a target's seed is ``q_seeds[i],`` never the solution of the
+previous target. Seeding each solve with the previous result — the path-tracking idiom — is
+inherently sequential and cannot be batched; keep calling inverseKinematicsNearest in a loop for
+that.
+
+Args:
+    targets: Target poses of the end-effector frame relative to base.
+    q_seeds: Seed configurations [rad]. Either one seed, applied to every target, or exactly one per
+             target.
+    F_T_EE: Transformation from flange to end-effector frame, shared by all targets.
+    options: Joint limits and singularity/solver options.
+    redundancy_value: Value at which ``parameter`` is held [rad]. If not set, each solve holds its
+                      own seed's value, as in inverseKinematicsNearest.
+    parameter: Which quantity resolves the redundancy.
+    max_distance: If set, the largest single-joint move from the seed that is acceptable [rad];
+                  farther branches yield std::nullopt.
+    num_threads: Worker threads to use. 1 forces the single-threaded path. 0 (the default) picks a
+                 count from the hardware concurrency and the batch size, never giving a worker fewer
+                 than kMinTargetsPerThread targets (kMinSwivelTargetsPerThread for
+                 RedundancyParameter::kSwivel).
+
+Returns:
+    One result per target, std::nullopt where inverseKinematicsNearest would return std::nullopt.
+
+Raises:
+    std::invalid_argument: if ``q_seeds`` is neither of size 1 nor of size targets.size(), or if
+                           IKOptions::swivel_samples is out of range and ``parameter`` is
+                           RedundancyParameter::kSwivel.
+
+)doc";
+
+static const char *mkd_doc_franky_jacobian =
+    R"doc(The analytical geometric Jacobian of the end-effector frame, expressed in the base frame.
+
+Maps joint velocity to the end-effector twist, (v, omega) = J * qdot, with the linear rows first.
+That is the same quantity, frame and row order as Model::zeroJacobian(franka::Frame::kEndEffector,
+...), but like forwardKinematics it needs no franka::Model (and hence no robot connection) and uses
+the nominal Franka geometry, so it does not account for per-robot calibration.
+
+Only the translation of ``F_T_EE`` affects the result: a base-frame Jacobian depends on where the
+end-effector origin is, not on how the frame is oriented. For the body Jacobian, rotate both 3x7
+blocks into the end-effector frame with the transpose of forwardKinematics(q, F_T_EE).rotation().
+
+Args:
+    q: Joint angles [rad].
+    F_T_EE: Transformation from the flange to the end-effector frame. The default (identity) returns
+            the flange Jacobian.
+
+Returns:
+    The 6x7 Jacobian: rows 0-2 map to linear velocity [m/s], rows 3-5 to angular velocity [rad/s].
 
 )doc";
 
@@ -7069,6 +7338,21 @@ Args:
 static const char *mkd_doc_franky_saturateTorqueRate = R"doc()doc";
 
 static const char *mkd_doc_franky_stdToAffine = R"doc()doc";
+
+static const char *mkd_doc_franky_swivelAngle =
+    R"doc(The swivel (arm) angle of a joint configuration [rad] using stereographic SEW.
+
+This is the inverse of resolving the redundancy by RedundancyParameter::kSwivel: it maps a
+configuration to the swivel value that reproduces it. Useful for holding the current arm posture
+across an IK call.
+
+Args:
+    q: Joint angles [rad].
+
+Returns:
+    The swivel angle [rad] in [-pi, pi].
+
+)doc";
 
 static const char *mkd_doc_franky_toEigen = R"doc()doc";
 
