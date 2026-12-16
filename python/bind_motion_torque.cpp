@@ -448,7 +448,9 @@ void bind_motion_torque(py::module &m) {
       .def_readwrite(
           "target_type",
           &CartesianImpedanceMotion::Params::target_type,
-          DOC(franky, CartesianImpedanceMotion, Params, target_type));
+          DOC(franky, CartesianImpedanceMotion, Params, target_type))
+      .def_readwrite(
+          "axes", &CartesianImpedanceMotion::Params::axes, DOC(franky, CartesianImpedanceMotion, Params, axes));
 
   py::class_<JointImpedanceMotion, JointImpedanceBase, std::shared_ptr<JointImpedanceMotion>>(
       m, "JointImpedanceMotion", DOC(franky, JointImpedanceMotion))
@@ -650,7 +652,9 @@ interpolates toward them with the given time constant, allowing smooth runtime s
                         NullspaceProjectorType nullspace_projector_type,
                         bool compensate_coriolis,
                         std::optional<ImpedanceFilterParams>
-                            filters) {
+                            filters,
+                        std::optional<CartesianAxes>
+                            axes) {
             auto base_params = makeCartesianImpedanceParams(
                 translational_stiffness,
                 rotational_stiffness,
@@ -676,6 +680,7 @@ interpolates toward them with the given time constant, allowing smooth runtime s
             auto params = CartesianImpedanceMotion::Params{};
             static_cast<CartesianImpedanceBase::Params &>(params) = base_params;
             params.target_type = target_type;
+            params.axes = axes;
             if (target_twist.has_value()) {
               return std::make_shared<CartesianImpedanceMotion>(target, target_twist.value(), params);
             }
@@ -684,6 +689,8 @@ interpolates toward them with the given time constant, allowing smooth runtime s
           R"doc(Construct a Cartesian impedance motion that regulates toward a fixed target pose.
 
 Like JointImpedanceMotion, this motion does not finish on its own; it keeps regulating toward the target until it is preempted or stopped.
+
+For relative targets, axes selects the axes of the pose offset (end-effector axes if unset), independently of use_local_frame. It must not be set for absolute targets.
 
 If target_twist is provided, it is interpreted as the desired end-effector twist in the base frame and the damping term acts on twist error rather than damping all motion toward zero.
 
@@ -718,7 +725,8 @@ use_operational_space switches from classical Cartesian impedance control to ope
               NullspaceProjectorType::kKinematic,
               "_franky.NullspaceProjectorType.Kinematic"),
           "compensate_coriolis"_a = true,
-          "filters"_a = std::nullopt)
+          "filters"_a = std::nullopt,
+          "axes"_a = std::nullopt)
       .def_property_readonly("target", &CartesianImpedanceMotion::target, DOC(franky, CartesianImpedanceBase, target))
       .def_property_readonly(
           "target_twist", &CartesianImpedanceMotion::target_twist, DOC(franky, CartesianImpedanceMotion, target_twist))

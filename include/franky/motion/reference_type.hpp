@@ -15,4 +15,19 @@ enum class ReferenceType {
   kRelative
 };
 
+/**
+ * @brief Axes in which Cartesian offsets and velocities are expressed.
+ *
+ * A pure rotation leaves the controlled point's target position unchanged.
+ * End-effector axes include the ee_frame rotation. Relative offsets and their
+ * target velocities use the tool orientation at the start of the offset.
+ * In velocity control, end-effector axes turn with the commanded tool orientation.
+ */
+enum class CartesianAxes {
+  /** Axes fixed to the robot base. */
+  kBase,
+  /** Axes of the controlled end-effector frame at the pose the target is measured from. */
+  kEndEffector
+};
+
 }  // namespace franky

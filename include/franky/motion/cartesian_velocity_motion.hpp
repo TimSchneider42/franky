@@ -21,10 +21,13 @@ class CartesianVelocityMotion : public CartesianVelocityWaypointMotion {
    * @param ee_frame                 The end-effector frame for which the target
    * is defined. This is a transformation from the configured end-effector frame
    * to the end-effector frame the target is defined for.
+   * @param axes                     The axes of the target twists. End-effector
+   * axes turn with the commanded tool orientation throughout the motion.
    */
   explicit CartesianVelocityMotion(
       const RobotVelocity &target, const franka::Duration &duration = franka::Duration(1000),
-      const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, const Affine &ee_frame = Affine::Identity());
+      const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, const Affine &ee_frame = Affine::Identity(),
+      CartesianAxes axes = CartesianAxes::kBase);
 };
 
 }  // namespace franky

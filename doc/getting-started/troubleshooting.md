@@ -149,7 +149,8 @@ real-time guarantees. The first means the computer is not running a real-time ke
 
 - **The robot stops at every waypoint.** Waypoints have zero target velocity unless you set one; give intermediate
   waypoints a velocity for smooth motion.
-- **A relative Cartesian motion goes the wrong way.** `ReferenceType.Relative` is relative to the end-effector frame,
-  whose z-axis points out of the gripper, while `CartesianVelocityMotion` uses the base frame.
+- **A relative Cartesian motion goes the wrong way.** `ReferenceType.Relative` uses the end-effector axes by default,
+  whose z-axis points out of the gripper, while `CartesianVelocityMotion` uses the base axes. Pass `axes=CartesianAxes.Base`
+  to move along the base axes (see [Choosing the axes](../guide/trajectory-control.md#choosing-the-axes)).
 - **The end effector sinks while holding a pose.** Check that the end-effector mass and load are configured correctly
   in Desk.

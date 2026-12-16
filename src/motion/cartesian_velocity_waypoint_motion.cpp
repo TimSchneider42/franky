@@ -11,8 +11,8 @@ namespace franky {
 
 CartesianVelocityWaypointMotion::CartesianVelocityWaypointMotion(
     const std::vector<VelocityWaypoint<RobotVelocity>> &waypoints,
-    const RelativeDynamicsFactor &relative_dynamics_factor, Affine ee_frame)
-    : VelocityWaypointMotion(waypoints, relative_dynamics_factor), ee_frame_(std::move(ee_frame)) {}
+    const RelativeDynamicsFactor &relative_dynamics_factor, Affine ee_frame, CartesianAxes axes)
+    : VelocityWaypointMotion(waypoints, relative_dynamics_factor), ee_frame_(std::move(ee_frame)), axes_(axes) {}
 
 void CartesianVelocityWaypointMotion::checkWaypoint(const VelocityWaypoint<RobotVelocity> &waypoint) const {
   auto [vel_lim, acc_lim, jerk_lim] = getAbsoluteInputLimits();
@@ -32,15 +32,9 @@ void CartesianVelocityWaypointMotion::initWaypointMotion(
   } else {
     current_velocity = RobotVelocity(robot_state.O_dP_EE_c, robot_state.delbow_c);
   }
-  // Ruckig plans twists at ee_frame; convert the commanded EE twist accordingly.
-  const Eigen::Vector3d ee_to_frame_world = robot_state.O_T_EE_c.linear() * ee_frame_.translation();
-  current_velocity = current_velocity.changeEndEffectorFrame(ee_to_frame_world);
-
-  Vector7d initial_acceleration_with_elbow =
-      (Vector7d() << robot_state.O_ddP_EE_c.vector_repr(), robot_state.ddelbow_c).finished();
-
-  input_parameter.current_position = toStdD<7>(current_velocity.vector_repr());
-  input_parameter.current_velocity = toStdD<7>(initial_acceleration_with_elbow);
+  const auto [velocity, acceleration] = plannerState(robot_state, current_velocity);
+  input_parameter.current_position = toStdD<7>(velocity);
+  input_parameter.current_velocity = toStdD<7>(acceleration);
   input_parameter.current_acceleration = toStdD<7>(Vector7d::Zero());
 
   if (previous_command.has_value() && previous_command->hasElbow())
@@ -56,6 +50,9 @@ franka::CartesianVelocities CartesianVelocityWaypointMotion::getControlSignal(
     const ruckig::InputParameter<7> &input_parameter) {
   auto has_elbow = input_parameter.enabled[6];
   RobotVelocity target_vel(toEigenD<7>(input_parameter.current_position));
+  if (axes_ == CartesianAxes::kEndEffector) {
+    target_vel = target_vel.transform(robot_state.O_T_EE_c.linear() * ee_frame_.linear());
+  }
   // Convert the ee_frame twist to the configured EE using its current commanded orientation.
   const Eigen::Vector3d frame_to_ee_world = -robot_state.O_T_EE_c.linear() * ee_frame_.translation();
   target_vel = target_vel.changeEndEffectorFrame(frame_to_ee_world);
@@ -127,12 +124,27 @@ std::tuple<Vector7d, Vector7d, Vector7d> CartesianVelocityWaypointMotion::getAbs
 
 std::tuple<Vector7d, Vector7d, Vector7d> CartesianVelocityWaypointMotion::getDesiredState(
     const RobotState &robot_state) const {
-  RobotVelocity current_velocity(robot_state.O_dP_EE_d, robot_state.delbow_c);
-  const Eigen::Vector3d ee_to_frame_world = robot_state.O_T_EE_c.linear() * ee_frame_.translation();
-  current_velocity = current_velocity.changeEndEffectorFrame(ee_to_frame_world);
-  Vector7d current_acceleration =
-      (Vector7d() << robot_state.O_ddP_EE_c.vector_repr(), robot_state.ddelbow_c).finished();
-  return {current_velocity.vector_repr(), current_acceleration, Vector7d::Zero()};
+  const auto [velocity, acceleration] =
+      plannerState(robot_state, RobotVelocity(robot_state.O_dP_EE_d, robot_state.delbow_c));
+  return {velocity, acceleration, Vector7d::Zero()};
+}
+
+std::pair<Vector7d, Vector7d> CartesianVelocityWaypointMotion::plannerState(
+    const RobotState &state, const RobotVelocity &velocity) const {
+  const Eigen::Vector3d offset = state.O_T_EE_c.linear() * ee_frame_.translation();
+  auto tool_velocity = velocity.changeEndEffectorFrame(offset);
+  auto acceleration = state.O_ddP_EE_c;
+  if (axes_ == CartesianAxes::kEndEffector) {
+    const Eigen::Matrix3d base_to_tool = (state.O_T_EE_c.linear() * ee_frame_.linear()).transpose();
+    const auto twist = velocity.end_effector_twist();
+    const auto alpha = acceleration.angular_acceleration();
+    // Differentiate R^T (v + omega x offset). The centripetal terms cancel.
+    const Eigen::Vector3d linear = acceleration.linear_acceleration() + alpha.cross(offset) -
+                                   twist.angular_velocity().cross(twist.linear_velocity());
+    acceleration = TwistAcceleration(base_to_tool * linear, base_to_tool * alpha);
+    tool_velocity = tool_velocity.transform(base_to_tool);
+  }
+  return {tool_velocity.vector_repr(), (Vector7d() << acceleration.vector_repr(), state.ddelbow_c).finished()};
 }
 
 }  // namespace franky

@@ -56,6 +56,7 @@ See the [Geometry](../guide/geometry.md) chapter of the guide for an introductio
    JointPositions
    JointVelocities
    Torques
+   CartesianAxes
    ReferenceType
    CartesianReference
    JointReference

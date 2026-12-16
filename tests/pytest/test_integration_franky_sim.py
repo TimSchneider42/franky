@@ -129,7 +129,10 @@ def test_joint_velocity_control():
 
 
 @pytest.mark.timeout(20)
-def test_cartesian_waypoint_target_velocity():
+@pytest.mark.parametrize(
+    "axes", [franky.CartesianAxes.Base, franky.CartesianAxes.EndEffector]
+)
+def test_cartesian_waypoint_target_velocity(axes):
     # Two collinear steps. The arm should pass through the first at 5 cm/s.
     step = franky.Affine([0, 0, 0.03])
     middle = franky.CartesianState(pose=step, velocity=franky.Twist([0, 0, 0.05]))
@@ -137,7 +140,8 @@ def test_cartesian_waypoint_target_velocity():
         [
             franky.CartesianWaypoint(target, franky.ReferenceType.Relative)
             for target in (middle, step)
-        ]
+        ],
+        axes=axes,
     )
     samples = []
 
@@ -151,7 +155,7 @@ def test_cartesian_waypoint_target_velocity():
         robot.move(motion)
 
     # Differentiate commanded base Z across the waypoint, avoiding tracking lag.
-    direction = start[2, 2]
+    direction = 1.0 if axes == franky.CartesianAxes.Base else start[2, 2]
     times, z = np.array(samples).T
     i = np.argmin(abs(z - (start[2, 3] + direction * 0.03)))
     assert 5 <= i < len(z) - 5
@@ -163,9 +167,7 @@ def test_cartesian_waypoint_target_velocity():
 def test_cartesian_position_control():
     """
     Move the end-effector to six absolute Cartesian targets that offset the
-    initial pose in every world-frame axis direction (±x, ±y, ±z).  Absolute
-    targets are used so the commanded translation is expressed in the world
-    frame, avoiding the EE-frame ambiguity of relative motions.
+    initial pose in every world-frame axis direction (±x, ±y, ±z).
     """
     offsets = [
         (np.array([0.05, 0.00, 0.00]), "x+"),
@@ -204,9 +206,159 @@ def test_cartesian_position_control():
             )
 
 
+@pytest.mark.timeout(20)
+def test_cartesian_relative_axes():
+    relative = franky.ReferenceType.Relative
+    base = franky.CartesianAxes.Base
+    # Construct the motions before the starting pose is known, as for a reaction.
+    up = franky.Affine([0.0, 0.0, 0.03])
+    base_step = franky.CartesianMotion(up, relative, axes=base)
+    tool_step = franky.CartesianMotion(up, relative)
+    assert tool_step.axes is None
+
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        start = robot.state.O_T_EE_c.matrix
+        robot.move(base_step)
+        after = robot.state.O_T_EE_c.matrix
+        np.testing.assert_allclose(
+            after[:3, 3] - start[:3, 3], up.translation, atol=0.002
+        )
+        robot.move(tool_step)
+        np.testing.assert_allclose(
+            robot.state.O_T_EE_c.matrix, after @ up.matrix, atol=0.002
+        )
+
+
+@pytest.mark.parametrize(
+    "axes", [franky.CartesianAxes.Base, franky.CartesianAxes.EndEffector]
+)
+def test_axes_require_a_relative_target(axes):
+    pose = franky.Affine([0.4, 0.0, 0.4])
+    absolute = franky.CartesianWaypoint(pose)
+    relative = franky.CartesianWaypoint(pose, franky.ReferenceType.Relative)
+
+    with pytest.raises(ValueError, match="relative"):
+        franky.CartesianMotion(pose, axes=axes)
+    with pytest.raises(ValueError, match="relative"):
+        franky.CartesianWaypointMotion([absolute], axes=axes)
+    with pytest.raises(ValueError, match="relative"):
+        franky.CartesianImpedanceMotion(pose, axes=axes)
+
+    # One relative waypoint is enough.
+    assert franky.CartesianWaypointMotion([absolute, relative], axes=axes).axes == axes
+
+
+@pytest.mark.timeout(20)
+def test_relative_base_waypoints_rotate_about_tool_tip():
+    tool = franky.Affine([0.08, 0.0, 0.0])
+    rotation = franky.Affine([0, 0, 0], [0, 0, np.sin(0.1), np.cos(0.1)])
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        start = robot.state.O_T_EE_c.matrix @ tool.matrix
+        waypoints = [
+            franky.CartesianWaypoint(
+                franky.Affine([0, 0, 0.03]), franky.ReferenceType.Relative
+            ),
+            franky.CartesianWaypoint(rotation, franky.ReferenceType.Relative),
+        ]
+        robot.move(
+            franky.CartesianWaypointMotion(
+                waypoints, ee_frame=tool, axes=franky.CartesianAxes.Base
+            )
+        )
+        expected = start.copy()
+        expected[2, 3] += 0.03
+        expected[:3, :3] = rotation.matrix[:3, :3] @ start[:3, :3]
+        np.testing.assert_allclose(
+            robot.state.O_T_EE_c.matrix @ tool.matrix, expected, atol=0.002
+        )
+
+
 # ---------------------------------------------------------------------------
 # Test 4 – Cartesian velocity control
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.timeout(20)
+def test_cartesian_velocity_follows_rotating_tool():
+    tool = franky.Affine([0.04, 0, 0], [np.sin(0.2), 0, 0, np.cos(0.2)])
+    twist = franky.Twist([0.04, 0, 0], [0, 0, 0.3])
+    assert franky.CartesianVelocityMotion(twist).axes == franky.CartesianAxes.Base
+    motion = franky.CartesianVelocityMotion(
+        twist,
+        franky.Duration(800),
+        ee_frame=tool,
+        axes=franky.CartesianAxes.EndEffector,
+    )
+    samples = []
+
+    def record(state, time_step, rel_time, abs_time, command):
+        if 300 <= rel_time.to_msec() <= 700:
+            samples.append((state.O_T_EE_c.matrix, command.O_dP_EE))
+
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        motion.register_callback(record)
+        robot.move(motion)
+
+    # The base velocity changes during the hold, but the tool twist stays constant.
+    assert len(samples) >= 2
+    assert np.linalg.norm(np.subtract(samples[0][1][:3], samples[-1][1][:3])) > 0.002
+    for pose, command in (samples[0], samples[-1]):
+        rotation = pose[:3, :3] @ tool.matrix[:3, :3]
+        offset = pose[:3, :3] @ tool.translation
+        angular = command[3:]
+        linear = command[:3] + np.cross(angular, offset)
+        np.testing.assert_allclose(rotation.T @ linear, [0.04, 0, 0], atol=1e-6)
+        np.testing.assert_allclose(rotation.T @ angular, [0, 0, 0.3], atol=1e-6)
+
+
+@pytest.mark.timeout(20)
+def test_cartesian_velocity_preemption_into_tool_axes():
+    tool = franky.Affine([0.1, 0, 0.05], [np.sin(0.2), 0, 0, np.cos(0.2)])
+    first = franky.CartesianVelocityMotion(
+        franky.Twist([0, 0.3, 0], [0, 0, 0.45]),
+        franky.Duration(2000),
+        franky.RelativeDynamicsFactor(1.0, 0.3, 1.0),
+        ee_frame=tool,
+    )
+    # The low jerk limit keeps the acceleration nearly constant across the handover.
+    second = franky.CartesianVelocityMotion(
+        franky.Twist([0, 0, 0]),
+        franky.Duration(300),
+        franky.RelativeDynamicsFactor(1.0, 1.0, 0.005),
+        ee_frame=tool,
+        axes=franky.CartesianAxes.EndEffector,
+    )
+    samples = {"first": [], "second": []}
+
+    def recorder(name):
+        def record(state, time_step, rel_time, abs_time, command):
+            rotation = state.O_T_EE_c.matrix[:3, :3]
+            twist = np.array(command.O_dP_EE)
+            linear = twist[:3] + np.cross(twist[3:], rotation @ tool.translation)
+            samples[name].append((abs_time.to_sec(), np.r_[linear, twist[3:]]))
+
+        return record
+
+    first.register_callback(recorder("first"))
+    second.register_callback(recorder("second"))
+    # Preempt while the first motion is still accelerating.
+    first.add_reaction(
+        franky.CartesianVelocityReaction(franky.Measure.REL_TIME > 0.35, second)
+    )
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        robot.move(first)
+
+    def acceleration(a, b):
+        return (b[1] - a[1]) / (b[0] - a[0])
+
+    before = acceleration(samples["first"][-3], samples["first"][-2])
+    after = acceleration(samples["second"][1], samples["second"][2])
+    assert np.linalg.norm(before[:3]) > 0.3
+    np.testing.assert_allclose(after, before, atol=0.05)
 
 
 @pytest.mark.timeout(20)
@@ -295,6 +447,24 @@ def test_joint_impedance_motion():
 # ---------------------------------------------------------------------------
 # Test 6 - Cartesian impedance control
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.timeout(20)
+def test_cartesian_impedance_base_offset():
+    motion = franky.CartesianImpedanceMotion(
+        franky.Affine([0, 0, 0.03]),
+        target_type=franky.ReferenceType.Relative,
+        axes=franky.CartesianAxes.Base,
+    )
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        start = robot.state.O_T_EE.matrix
+        robot.move(motion, asynchronous=True)
+        time.sleep(0.2)
+        robot.move(franky.TorqueStopMotion())
+        expected = start.copy()
+        expected[2, 3] += 0.03
+        np.testing.assert_allclose(motion.target.matrix, expected, atol=0.002)
 
 
 @pytest.mark.timeout(20)

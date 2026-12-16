@@ -50,14 +50,18 @@ void bind_motion_cartesian_vel(py::module &m) {
       .def(
           py::init<>([](const std::vector<VelocityWaypoint<RobotVelocity>> &waypoints,
                         const std::optional<Affine> &ee_frame = std::nullopt,
-                        const RelativeDynamicsFactor &relative_dynamics_factor = 1.0) {
+                        const RelativeDynamicsFactor &relative_dynamics_factor = 1.0,
+                        CartesianAxes axes = CartesianAxes::kBase) {
             return std::make_shared<CartesianVelocityWaypointMotion>(
-                waypoints, relative_dynamics_factor, ee_frame.value_or(Affine::Identity()));
+                waypoints, relative_dynamics_factor, ee_frame.value_or(Affine::Identity()), axes);
           }),
           "waypoints"_a,
           "ee_frame"_a = std::nullopt,
           "relative_dynamics_factor"_a = 1.0,
+          py::arg_v("axes", CartesianAxes::kBase, "_franky.CartesianAxes.Base"),
           DOC(franky, CartesianVelocityWaypointMotion, CartesianVelocityWaypointMotion))
+      .def_property_readonly(
+          "axes", &CartesianVelocityWaypointMotion::axes, DOC(franky, CartesianVelocityWaypointMotion, axes))
       .def_property_readonly(
           "waypoints", &CartesianVelocityWaypointMotion::waypoints, DOC(franky, WaypointMotion, waypoints))
       .def_property_readonly(
@@ -75,14 +79,16 @@ void bind_motion_cartesian_vel(py::module &m) {
           py::init<>([](const RobotVelocity &target,
                         franka::Duration duration,
                         RelativeDynamicsFactor relative_dynamics_factor,
-                        const std::optional<Affine> &ee_frame) {
+                        const std::optional<Affine> &ee_frame,
+                        CartesianAxes axes) {
             return std::make_shared<CartesianVelocityMotion>(
-                target, duration, relative_dynamics_factor, ee_frame.value_or(Affine::Identity()));
+                target, duration, relative_dynamics_factor, ee_frame.value_or(Affine::Identity()), axes);
           }),
           "target"_a,
           "duration"_a = franka::Duration(1000),
           "relative_dynamics_factor"_a = 1.0,
           "ee_frame"_a = std::nullopt,
+          py::arg_v("axes", CartesianAxes::kBase, "_franky.CartesianAxes.Base"),
           DOC(franky, CartesianVelocityMotion, CartesianVelocityMotion))
       .def_property_readonly(
           "target",

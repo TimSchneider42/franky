@@ -3,6 +3,8 @@
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 
+#include "cartesian_axes.hpp"
+
 namespace franky {
 
 CartesianImpedanceMotion::CartesianImpedanceMotion(const Affine &target) : CartesianImpedanceMotion(target, Params()) {}
@@ -18,12 +20,13 @@ CartesianImpedanceMotion::CartesianImpedanceMotion(
     : CartesianImpedanceBase(target, params), original_target_(target), target_twist_(target_twist), params_(params) {
   validateIsometry(original_target_, "target");
   validateFinite(target_twist_.vector_repr(), "target_twist");
+  detail::validateAxes(params_.axes, params_.target_type == ReferenceType::kRelative);
 }
 
 void CartesianImpedanceMotion::initImpl(
     const RobotState &robot_state, const std::optional<franka::Torques> &previous_command) {
   if (params_.target_type == ReferenceType::kRelative) {
-    target_ = Affine(Eigen::Matrix4d::Map(robot_state.O_T_EE.data())) * original_target_;
+    target_ = detail::applyCartesianOffset(robot_state.O_T_EE, original_target_, params_.axes);
   } else {
     target_ = original_target_;
   }

@@ -156,7 +156,72 @@ most 180°. To request a larger rotation in a particular direction, split it
 into consistently signed relative increments smaller than 180° (for example,
 two +135° waypoints for +270°).
 
+### Choosing the axes
+
+Suppose the gripper points down and you want to lift it 1 cm. Relative motions use the
+end-effector axes by default, so a positive Z offset would move the gripper **down**.
+To lift it regardless of its orientation, use the base axes.
+
+```python
+from franky import Affine, CartesianAxes, CartesianMotion, ReferenceType
+
+up = CartesianMotion(
+    Affine([0.0, 0.0, 0.01]), ReferenceType.Relative, axes=CartesianAxes.Base
+)
+```
+
+`ReferenceType.Relative` measures the offset from the starting pose.
+`CartesianAxes.Base` makes positive Z point along the robot's base Z axis.
+Changing `axes` changes the direction of the offset while keeping the same starting point.
+
+The same choice applies to rotations. With `CartesianAxes.Base`, a rotation about Z
+uses an axis through the controlled point parallel to the base Z axis. With
+`CartesianAxes.EndEffector`, it uses the tool's own Z axis.
+
+Three arguments describe a Cartesian position target.
+
+| Question                       | Argument         |
+| ------------------------------ | ---------------- |
+| Which point on the tool moves? | `ee_frame`       |
+| Where is it measured from?     | `reference_type` |
+| Which way do the axes point?   | `axes`           |
+
+`ee_frame` is the pose of the controlled tool frame relative to the configured end effector.
+
+```{note}
+A pure rotation preserves the target position of the controlled point. If `ee_frame` has
+a nonzero translation, the controlled point may move during the trajectory because franky
+interpolates the configured end-effector pose.
+```
+
+| Target | Default axes | Orientation used for `CartesianAxes.EndEffector` |
+| --- | --- | --- |
+| Relative pose offset | End effector | Commanded tool orientation at motion start |
+| Relative waypoint and its target velocity | End effector | Tool orientation at the preceding target, or at motion start for the first waypoint |
+| Cartesian velocity motion | Base | Commanded tool orientation throughout the motion |
+
+The initial offset uses the commanded pose at motion start, so you can
+prepare a relative motion for a reaction without reading the robot pose first.
+In a `CartesianWaypointMotion`, `axes` applies to all relative waypoints.
+Absolute targets always use base axes. Setting `axes` on a position motion with
+no relative targets raises a `ValueError`.
+
 ## Cartesian Velocity Control
+
+Velocities use base axes by default, so a positive Z velocity moves the tool up even if it
+points down. With `axes=CartesianAxes.EndEffector`, a positive Z velocity moves it along its own
+Z axis, even as the tool turns (see [Choosing the axes](#choosing-the-axes)). In a
+`CartesianVelocityWaypointMotion`, `axes` applies to every waypoint. `ee_frame` selects the
+point on the tool whose velocity you control.
+
+The planner limits acceleration and jerk along the selected axes. For example,
+if the tool turns while moving forward at constant speed, it follows a curved
+path. Its velocity is constant in tool coordinates, but it accelerates relative
+to the base because its direction changes. The planner does not account for this
+additional acceleration (angular velocity × linear velocity), so fast motions that
+translate and rotate at once can exceed the robot's limits even though the planned
+motion does not. Reduce the target linear or angular velocity if this additional
+acceleration is significant.
 
 ```python
 from franky import *
@@ -164,6 +229,11 @@ from franky import *
 # A Cartesian velocity motion with linear (first argument) and angular (second argument)
 # components
 m_cv1 = CartesianVelocityMotion(Twist([0.2, -0.1, 0.1], [0.1, -0.1, 0.2]))
+
+# Move along the tool Z axis as the tool rotates about its Y axis.
+tool_motion = CartesianVelocityMotion(
+    Twist([0, 0, 0.02], [0, 0.1, 0]), axes=CartesianAxes.EndEffector
+)
 
 # With target elbow velocity
 m_cv2 = CartesianVelocityMotion(

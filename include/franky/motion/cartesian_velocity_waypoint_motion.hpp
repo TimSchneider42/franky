@@ -5,6 +5,7 @@
 #include <atomic>
 #include <optional>
 #include <ruckig/ruckig.hpp>
+#include <utility>
 
 #include "franky/cartesian_state.hpp"
 #include "franky/motion/velocity_waypoint_motion.hpp"
@@ -30,15 +31,21 @@ class CartesianVelocityWaypointMotion : public VelocityWaypointMotion<franka::Ca
    * @param ee_frame                 The end-effector frame for which the target
    * is defined. This is a transformation from the configured end-effector frame
    * to the end-effector frame the target is defined for.
+   * @param axes                     The axes of the target twists. End-effector
+   * axes turn with the commanded tool orientation throughout the motion.
    */
   explicit CartesianVelocityWaypointMotion(
       const std::vector<VelocityWaypoint<RobotVelocity>> &waypoints,
-      const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, Affine ee_frame = Affine::Identity());
+      const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, Affine ee_frame = Affine::Identity(),
+      CartesianAxes axes = CartesianAxes::kBase);
 
   /**
    * @brief The end-effector frame for which the targets are defined.
    */
   [[nodiscard]] const Affine &ee_frame() const { return ee_frame_; }
+
+  /** Axes of the target twists. */
+  [[nodiscard]] CartesianAxes axes() const { return axes_; }
 
  protected:
   void checkWaypoint(const VelocityWaypoint<RobotVelocity> &waypoint) const override;
@@ -61,7 +68,11 @@ class CartesianVelocityWaypointMotion : public VelocityWaypointMotion<franka::Ca
   [[nodiscard]] std::tuple<Vector7d, Vector7d, Vector7d> getDesiredState(const RobotState &robot_state) const override;
 
  private:
+  [[nodiscard]] std::pair<Vector7d, Vector7d> plannerState(
+      const RobotState &state, const RobotVelocity &velocity) const;
+
   Affine ee_frame_;
+  CartesianAxes axes_;
   double last_elbow_pos_{};
   double last_elbow_vel_{};
 

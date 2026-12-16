@@ -3435,6 +3435,19 @@ Returns:
 
 )doc";
 
+static const char *mkd_doc_franky_CartesianAxes =
+    R"doc(Axes in which Cartesian offsets and velocities are expressed.
+
+A pure rotation leaves the controlled point's target position unchanged. End-effector axes include
+the ee_frame rotation. Relative offsets and their target velocities use the tool orientation at the
+start of the offset. In velocity control, end-effector axes turn with the commanded tool
+orientation.)doc";
+
+static const char *mkd_doc_franky_CartesianAxes_kBase = R"doc(Axes fixed to the robot base.)doc";
+
+static const char *mkd_doc_franky_CartesianAxes_kEndEffector =
+    R"doc(Axes of the controlled end-effector frame at the pose the target is measured from.)doc";
+
 static const char *mkd_doc_franky_CartesianImpedanceBase =
     R"doc(Base class for client-side cartesian impedance motions.
 
@@ -3712,6 +3725,10 @@ static const char *mkd_doc_franky_CartesianImpedanceMotion_Params =
 See also:
     CartesianImpedanceBase::Params)doc";
 
+static const char *mkd_doc_franky_CartesianImpedanceMotion_Params_axes =
+    R"doc(Axes of a relative target pose. End-effector axes if unset. Must not be set for an absolute target.
+The target twist always uses base axes.)doc";
+
 static const char *mkd_doc_franky_CartesianImpedanceMotion_Params_target_type =
     R"doc(The type of the target reference (relative or absolute).)doc";
 
@@ -3781,8 +3798,7 @@ static const char *mkd_doc_franky_CartesianMotion_CartesianMotion =
 Args:
     target: The target Cartesian state.
     reference_type: The reference type (absolute or relative). An absolute target is defined in the
-                    robot's base frame, a relative target is defined in the current end-effector
-                    frame.
+                    robot's base frame, a relative target uses the end-effector axes by default.
     relative_dynamics_factor: The relative dynamics factor for this motion. The factor will get
                               multiplied with the robot's global dynamics factor to get the actual
                               dynamics factor for this motion.
@@ -3790,6 +3806,12 @@ Args:
                           last target.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    axes: The axes of relative offsets and their target velocities. End-effector axes if unset.
+          Absolute targets always use the base axes, so setting this without a relative target is an
+          error.
+
+Raises:
+    std::invalid_argument: if axes is set but no target is relative.
 
 )doc";
 
@@ -3888,6 +3910,8 @@ Args:
                               dynamics factor for this motion.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    axes: The axes of the target twists. End-effector axes turn with the commanded tool orientation
+          throughout the motion.
 
 )doc";
 
@@ -3904,8 +3928,14 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_CartesianVeloc
                               dynamics factor for this motion.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    axes: The axes of the target twists. End-effector axes turn with the commanded tool orientation
+          throughout the motion.
 
 )doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_axes = R"doc(Axes of the target twists.)doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_axes_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_checkWaypoint = R"doc()doc";
 
@@ -3926,6 +3956,8 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_last_elbow_pos
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_last_elbow_vel = R"doc()doc";
 
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_plannerState = R"doc()doc";
+
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_setNewWaypoint = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_vec_cart_rot_elbow = R"doc()doc";
@@ -3945,8 +3977,19 @@ static const char *mkd_doc_franky_CartesianWaypointMotion_CartesianWaypointMotio
                           holding the last target.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    axes: The axes of relative offsets and their target velocities. End-effector axes if unset.
+          Absolute targets always use the base axes, so setting this without a relative target is an
+          error.
+
+Raises:
+    std::invalid_argument: if axes is set but no target is relative.
 
 )doc";
+
+static const char *mkd_doc_franky_CartesianWaypointMotion_axes =
+    R"doc(Axes of relative offsets and their target velocities. End-effector axes if unset.)doc";
+
+static const char *mkd_doc_franky_CartesianWaypointMotion_axes_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianWaypointMotion_ee_frame =
     R"doc(The end-effector frame for which the targets are defined.)doc";
