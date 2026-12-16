@@ -129,6 +129,37 @@ def test_joint_velocity_control():
 
 
 @pytest.mark.timeout(20)
+def test_cartesian_waypoint_target_velocity():
+    # Two collinear steps. The arm should pass through the first at 5 cm/s.
+    step = franky.Affine([0, 0, 0.03])
+    middle = franky.CartesianState(pose=step, velocity=franky.Twist([0, 0, 0.05]))
+    motion = franky.CartesianWaypointMotion(
+        [
+            franky.CartesianWaypoint(target, franky.ReferenceType.Relative)
+            for target in (middle, step)
+        ]
+    )
+    samples = []
+
+    def record(state, time_step, rel_time, abs_time, command):
+        samples.append((rel_time.to_sec(), command.O_T_EE[14]))
+
+    motion.register_callback(record)
+    with sim_server_context() as server:
+        robot = make_robot(server.hostname)
+        start = robot.state.O_T_EE_c.matrix
+        robot.move(motion)
+
+    # Differentiate commanded base Z across the waypoint, avoiding tracking lag.
+    direction = start[2, 2]
+    times, z = np.array(samples).T
+    i = np.argmin(abs(z - (start[2, 3] + direction * 0.03)))
+    assert 5 <= i < len(z) - 5
+    speed = (z[i + 5] - z[i - 5]) / (times[i + 5] - times[i - 5])
+    assert speed == pytest.approx(direction * 0.05, abs=0.01)
+
+
+@pytest.mark.timeout(20)
 def test_cartesian_position_control():
     """
     Move the end-effector to six absolute Cartesian targets that offset the
